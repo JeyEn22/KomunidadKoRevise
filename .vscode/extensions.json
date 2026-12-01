@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",
+    "xdebug.php-debug",
+    "cweijan.vscode-mysql-client2",
+    "EditorConfig.EditorConfig",
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github"
+  ]
+}
