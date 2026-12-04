@@ -2,7 +2,7 @@
   "recommendations": [
     "bmewburn.vscode-intelephense-client",
     "xdebug.php-debug",
-    "cweijan.vscode-mysql-client2",
+    "ms-ossdata.vscode-postgresql",
     "EditorConfig.EditorConfig",
     "eamodio.gitlens",
     "github.vscode-pull-request-github"

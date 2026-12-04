@@ -45,18 +45,62 @@ final class Database
             return self::$connection;
         }
 
-        $host = self::env('DB_HOST', '127.0.0.1');
-        $port = self::env('DB_PORT', '3306');
-        $database = self::env('DB_DATABASE', 'komunidadko');
-        $username = self::env('DB_USERNAME', 'root');
-        $password = self::env('DB_PASSWORD', '');
+        $driver = self::env('DB_CONNECTION', 'pgsql');
+        if ($driver !== 'pgsql') {
+            throw new RuntimeException('Only PostgreSQL connections are supported.');
+        }
 
-        $dsn = sprintf(
-            'mysql:host=%s;port=%s;dbname=%s;charset=utf8',
-            $host,
-            $port,
-            $database
-        );
+        $databaseUrl = self::env('DATABASE_URL');
+        if ($databaseUrl !== null && $databaseUrl !== '') {
+            $parts = parse_url($databaseUrl);
+            if (
+                $parts === false
+                || !in_array($parts['scheme'] ?? '', ['postgres', 'postgresql'], true)
+                || empty($parts['host'])
+                || empty($parts['path'])
+                || !isset($parts['user'], $parts['pass'])
+            ) {
+                throw new RuntimeException('DATABASE_URL must be a valid PostgreSQL connection URL.');
+            }
+
+            parse_str($parts['query'] ?? '', $query);
+            $sslMode = $query['sslmode'] ?? 'require';
+            if (!in_array($sslMode, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
+                throw new RuntimeException('DATABASE_URL contains an unsupported sslmode.');
+            }
+
+            $dsn = sprintf(
+                'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
+                $parts['host'],
+                $parts['port'] ?? '5432',
+                ltrim($parts['path'], '/'),
+                $sslMode
+            );
+            if (isset($query['channel_binding'])) {
+                if (!in_array($query['channel_binding'], ['disable', 'prefer', 'require'], true)) {
+                    throw new RuntimeException('DATABASE_URL contains an unsupported channel_binding mode.');
+                }
+                $dsn .= ';channel_binding=' . $query['channel_binding'];
+            }
+            $username = rawurldecode($parts['user']);
+            $password = rawurldecode($parts['pass']);
+        } else {
+            $host = self::env('DB_HOST', '127.0.0.1');
+            $port = self::env('DB_PORT', '5432');
+            $database = self::env('DB_DATABASE', 'komunidadko');
+            $username = self::env('DB_USERNAME', 'postgres');
+            $password = self::env('DB_PASSWORD');
+            if ($password === null || $password === '') {
+                throw new RuntimeException('DB_PASSWORD is not configured.');
+            }
+
+            $dsn = sprintf(
+                'pgsql:host=%s;port=%s;dbname=%s',
+                $host,
+                $port,
+                $database
+            );
+        }
 
         self::$connection = new PDO($dsn, $username, $password, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -70,16 +114,17 @@ final class Database
     public static function test(): array
     {
         $pdo = self::connection();
-        $version = $pdo->query('SELECT VERSION() AS version')->fetchColumn();
+        $version = $pdo->query('SELECT version() AS version')->fetchColumn();
         $tableCount = (int) $pdo->query(
-            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'komunidadko'"
+            "SELECT COUNT(*) FROM information_schema.tables
+             WHERE table_schema = current_schema() AND table_type = 'BASE TABLE'"
         )->fetchColumn();
         $moduleCount = (int) $pdo->query('SELECT COUNT(*) FROM hoa_modules')->fetchColumn();
 
         return [
             'connected' => true,
-            'database' => self::env('DB_DATABASE', 'komunidadko'),
-            'mysql_version' => $version,
+            'database' => $pdo->query('SELECT current_database()')->fetchColumn(),
+            'postgres_version' => $version,
             'table_count' => $tableCount,
             'module_count' => $moduleCount,
         ];
