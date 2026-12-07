@@ -1,0 +1,306 @@
+.portal-content {
+  min-width: 0;
+}
+.portal-topbar {
+  height: 63px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 34px;
+  border-bottom: 1px solid #e7eae3;
+  background: #fff;
+}
+.portal-topbar > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #4c5c4d;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+.crumb-dot {
+  color: #c4c9c1;
+}
+.demo-tag {
+  color: #9a7550;
+  font-size: var(--font-size-caption);
+  letter-spacing: .7px;
+}
+.portal-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.portal-bell {
+  position: relative;
+  margin-right: 7px;
+  color: #7c8b7c;
+  font-size: var(--font-size-body);
+}
+.portal-bell i {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bf7654;
+}
+.user-initial {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9d8c4;
+  color: #664a38;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+.portal-user b, .portal-user small {
+  display: block;
+}
+.portal-user b {
+  color: #425045;
+  font-size: var(--font-size-caption);
+}
+.portal-user small {
+  margin-top: 3px;
+  color: #8b958b;
+  font-size: var(--font-size-caption);
+}
+.portal-page {
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 35px 36px 45px;
+}
+.portal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+.portal-heading h1 {
+  margin: 0 0 6px;
+  color: #24392b;
+  font: 700 var(--font-size-subtitle) 'Manrope', sans-serif;
+  letter-spacing: -.8px;
+}
+.portal-heading p {
+  margin: 0;
+  color: #849084;
+  font-size: var(--font-size-caption);
+}
+.portal-heading .button {
+  min-height: 37px;
+  padding: 0 13px;
+  font-size: var(--font-size-caption);
+}
+.portal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+.portal-stat {
+  padding: 17px;
+  border: 1px solid #e8ebe5;
+  border-radius: 8px;
+  background: white;
+}
+.portal-stat-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #7d8a7c;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.stat-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #e9efe5;
+  color: #5d8156;
+  font-size: var(--font-size-small);
+}
+.portal-stat strong {
+  display: block;
+  margin: 13px 0 4px;
+  color: #314a37;
+  font: 700 var(--font-size-subtitle) 'Manrope', sans-serif;
+}
+.portal-stat small {
+  color: #8c968b;
+  font-size: var(--font-size-caption);
+}
+.portal-panels {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 13px;
+  margin-top: 14px;
+}
+.portal-panel {
+  padding: 18px;
+  border: 1px solid #e8ebe5;
+  border-radius: 8px;
+  background: #fff;
+}
+.portal-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+.portal-panel-header h2 {
+  margin: 0;
+  color: #35463a;
+  font: 700 var(--font-size-small) 'Manrope', sans-serif;
+}
+.portal-panel-header a {
+  color: var(--green);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+.invoice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid #edf0eb;
+}
+.invoice-row div b, .invoice-row div small {
+  display: block;
+}
+.invoice-row b {
+  color: #4d5c4e;
+  font-size: var(--font-size-caption);
+}
+.invoice-row small {
+  margin-top: 4px;
+  color: #929a91;
+  font-size: var(--font-size-caption);
+}
+.invoice-amount {
+  color: #3f5e45;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+.invoice-status {
+  padding: 5px 7px;
+  border-radius: 15px;
+  background: #fbf0df;
+  color: #9c7345;
+  font-size: var(--font-size-caption);
+}
+.update-card {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #edf0eb;
+}
+.update-icon {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #e7efe4;
+  color: #5e8158;
+}
+.update-card b, .update-card small {
+  display: block;
+}
+.update-card b {
+  color: #465548;
+  font-size: var(--font-size-caption);
+}
+.update-card small {
+  margin-top: 4px;
+  color: #90998f;
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+}
+.portal-activity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.activity-card {
+  padding: 13px;
+  border: 1px solid #e8ebe5;
+  border-radius: 7px;
+  background: white;
+}
+.activity-card small {
+  color: #849083;
+  font-size: var(--font-size-caption);
+}
+.activity-card b {
+  display: block;
+  margin: 7px 0 4px;
+  color: #445548;
+  font-size: var(--font-size-caption);
+}
+.activity-card span {
+  color: #929b92;
+  font-size: var(--font-size-caption);
+}
+.portal-demo-footer {
+  padding: 13px 30px 18px;
+  color: #9aa298;
+  text-align: center;
+  font-size: var(--font-size-caption);
+}
+.demo-list {
+  margin-top: 22px;
+  border: 1px solid #e6eae3;
+  border-radius: 8px;
+  background: white;
+}
+.demo-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 17px;
+  border-bottom: 1px solid #edf0eb;
+}
+.demo-list-row:last-child {
+  border-bottom: 0;
+}
+.demo-list-row strong, .demo-list-row small {
+  display: block;
+}
+.demo-list-row strong {
+  color: #405144;
+  font-size: var(--font-size-caption);
+}
+.demo-list-row small {
+  margin-top: 4px;
+  color: #899388;
+  font-size: var(--font-size-caption);
+}
+.demo-list-tag {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #edf2e8;
+  color: #54744f;
+  font-size: var(--font-size-caption);
+}
+.demo-placeholder {
+  margin-top: 20px;
+  padding: 28px;
+  border: 1px dashed #dbe1d8;
+  border-radius: 8px;
+  color: #7f8b7f;
+  text-align: center;
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+

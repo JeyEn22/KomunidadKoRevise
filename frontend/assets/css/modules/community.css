@@ -1,0 +1,199 @@
+/* 07. Community profile */
+.community-page {
+  min-height: 75vh;
+}
+.community-hero {
+  position: relative;
+  min-height: clamp(24rem, 34vw, 32rem);
+  padding: clamp(3rem, 5vw, 5rem) max(calc((100vw - var(--content-width))/2), var(--page-gutter));
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  background: #e8efdf;
+}
+.community-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.community-hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(19,47,34,.76), rgba(19,47,34,.15) 70%), linear-gradient(0deg, rgba(18,43,32,.48), transparent 58%);
+  content: '';
+}
+.community-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(var(--content-width), 100%);
+  margin: 0 auto;
+  color: white;
+}
+.back-link {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 44px;
+  color: rgba(255,255,255,.85);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+.community-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6e5c7;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.community-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9e78e;
+}
+.community-hero h1 {
+  margin: 12px 0 8px;
+  font: 700 var(--font-size-display)/1.05 'Manrope', sans-serif;
+  letter-spacing: -.05em;
+}
+.community-hero .community-address {
+  color: rgba(255,255,255,.82);
+  font-size: var(--font-size-small);
+}
+.community-main {
+  width: min(1200px, calc(100% - var(--page-gutter) - var(--page-gutter)));
+  margin: 0 auto;
+  padding: 50px 0 88px;
+}
+.community-profile-top {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  align-items: center;
+  gap: 50px;
+  padding-bottom: 43px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-title {
+  margin: 0 0 11px;
+  font: 700 var(--font-size-subtitle) 'Manrope', sans-serif;
+  letter-spacing: -.8px;
+}
+.profile-description {
+  max-width: 650px;
+  margin: 0;
+  color: #727e74;
+  font-size: var(--font-size-small);
+  line-height: 1.8;
+}
+.profile-cta {
+  padding: 21px;
+  border: 1px solid #e0e6dc;
+  border-radius: 10px;
+  background: #fffefa;
+}
+.profile-cta b {
+  display: block;
+  font: 700 var(--font-size-medium) 'Manrope', sans-serif;
+}
+.profile-cta p {
+  margin: 6px 0 14px;
+  color: #7f897e;
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+.profile-cta .button {
+  width: 100%;
+  min-height: 43px;
+  font-size: var(--font-size-caption);
+}
+.community-info-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 50px;
+  padding-top: 40px;
+}
+.community-info-grid h3 {
+  margin: 0 0 16px;
+  font: 700 var(--font-size-card-title) 'Manrope', sans-serif;
+}
+.amenity-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e5e9e1;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #526250;
+  font-size: var(--font-size-caption);
+}
+.amenity span {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #e9efe2;
+  color: #678458;
+  font-size: var(--font-size-small);
+}
+.community-contact {
+  padding: 19px;
+  border-radius: 9px;
+  background: #e9eee4;
+}
+.community-contact p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(73,98,72,.13);
+  color: #637065;
+  font-size: var(--font-size-caption);
+}
+.community-contact p:last-child {
+  border: 0;
+}
+.community-contact b {
+  color: #344a39;
+}
+.community-profile-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 43px;
+  padding: 25px 28px;
+  border-radius: 9px;
+  background: var(--green-deep);
+  color: white;
+}
+.community-profile-banner h3 {
+  margin: 0 0 5px;
+  font: 700 var(--font-size-card-title) 'Manrope', sans-serif;
+}
+.community-profile-banner p {
+  margin: 0;
+  color: #bfccbe;
+  font-size: var(--font-size-caption);
+}
+.community-profile-banner .button {
+  flex: 0 0 auto;
+  min-height: 43px;
+  font-size: var(--font-size-caption);
+}
+.community-profile-note {
+  margin: 16px 0 0;
+  color: #859087;
+  font-size: var(--font-size-caption);
+}
+

@@ -1,0 +1,246 @@
+/* 06. HOA onboarding and footer */
+.hoa-section {
+  width: min(var(--content-width), calc(100% - var(--page-gutter) - var(--page-gutter)));
+  margin: 0 auto;
+  padding: 50px 0 var(--section-space);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+}
+.hoa-illustration {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e9eee2;
+}
+.hoa-orbit {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(94,125,85,.22);
+  border-radius: 50%;
+}
+.orbit-two {
+  width: 385px;
+  height: 385px;
+  border-style: dashed;
+  opacity: .8;
+}
+.hoa-home {
+  position: relative;
+  z-index: 2;
+  width: 188px;
+  height: 142px;
+  margin-top: 42px;
+}
+.home-roof {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 0;
+  height: 0;
+  border-right: 92px solid transparent;
+  border-bottom: 80px solid #a3694b;
+  border-left: 92px solid transparent;
+}
+.home-body {
+  position: absolute;
+  top: 69px;
+  left: 18px;
+  width: 152px;
+  height: 102px;
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow: 0 13px 20px rgba(51,72,48,.1);
+}
+.home-door {
+  position: absolute;
+  z-index: 2;
+  top: 117px;
+  left: 78px;
+  width: 35px;
+  height: 54px;
+  border-radius: 3px 3px 0 0;
+  background: #527257;
+}
+.home-door::after {
+  position: absolute;
+  right: 6px;
+  top: 27px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ead9aa;
+  content: '';
+}
+.home-window {
+  position: absolute;
+  z-index: 2;
+  top: 93px;
+  width: 25px;
+  height: 26px;
+  border: 4px solid #f8edda;
+  background: #b7cfc2;
+}
+.home-window.one {
+  left: 37px;
+}
+.home-window.two {
+  right: 37px;
+}
+.hoa-leaf {
+  position: absolute;
+  z-index: 2;
+  color: #8ca768;
+  font-size: var(--font-size-heading);
+}
+.leaf-one {
+  top: 67px;
+  left: 20%;
+}
+.leaf-two {
+  right: 22%;
+  bottom: 81px;
+  color: #bd9870;
+}
+.hoa-people {
+  position: absolute;
+  z-index: 3;
+  bottom: 44px;
+  left: calc(50% - 38px);
+  display: flex;
+  align-items: end;
+  gap: 9px;
+}
+.hoa-people i {
+  position: relative;
+  width: 15px;
+  height: 29px;
+  border-radius: 8px 8px 3px 3px;
+  background: #b77c60;
+}
+.hoa-people i::before {
+  position: absolute;
+  top: -12px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d19b77;
+  content: '';
+}
+.hoa-people i:nth-child(2) {
+  height: 35px;
+  background: #4d7459;
+}
+.hoa-people i:nth-child(3) {
+  height: 26px;
+  background: #d2ae72;
+}
+.hoa-people i:nth-child(3)::before {
+  background: #845943;
+}
+.hoa-copy {
+  max-width: 520px;
+}
+.hoa-copy h2 {
+  margin-bottom: 17px;
+}
+.hoa-copy > p {
+  max-width: 465px;
+  color: #747e74;
+  font-size: var(--font-size-small);
+  line-height: 1.8;
+}
+.hoa-benefits {
+  margin: 25px 0 24px;
+}
+.hoa-benefits > div {
+  display: flex;
+  gap: 13px;
+  padding: 13px 0;
+  border-top: 1px solid #e1e5dc;
+}
+.hoa-benefits > div > span {
+  padding-top: 2px;
+  color: #9aac83;
+  font: var(--font-size-medium) Georgia, serif;
+}
+.hoa-benefits p {
+  margin: 0;
+}
+.hoa-benefits b, .hoa-benefits small {
+  display: block;
+}
+.hoa-benefits b {
+  color: #35463a;
+  font-size: var(--font-size-small);
+}
+.hoa-benefits small {
+  margin-top: 4px;
+  color: #869087;
+  font-size: var(--font-size-caption);
+}
+.hoa-copy .button {
+  min-height: 48px;
+  font-size: var(--font-size-small);
+}
+.hoa-footnote {
+  margin-top: 13px;
+  font-size: var(--font-size-caption) !important;
+}
+
+.closing-cta {
+  position: relative;
+  min-height: 269px;
+  padding: 60px max(calc((100vw - var(--content-width))/2), var(--page-gutter));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  background: var(--green-deep);
+  color: white;
+}
+.closing-copy, .closing-action {
+  position: relative;
+  z-index: 2;
+}
+.eyebrow-light {
+  color: #b9c9b4;
+}
+.closing-copy h2 {
+  margin-top: 15px;
+  color: white;
+}
+.closing-copy h2 em {
+  color: #c9dfa0;
+}
+.closing-action {
+  max-width: 310px;
+  margin-right: 12%;
+}
+.closing-action p {
+  margin-bottom: 17px;
+  color: #c3d0c3;
+  font-size: var(--font-size-small);
+  line-height: 1.65;
+}
+.closing-action small {
+  display: block;
+  margin-top: 9px;
+  color: #9cb09e;
+  font-size: var(--font-size-caption);
+}
+.closing-pattern {
+  position: absolute;
+  right: -20px;
+  bottom: -114px;
+  color: rgba(255,255,255,.035);
+  font: 800 var(--font-size-pattern)/1 'Manrope', sans-serif;
+  letter-spacing: -.08em;
+}
+

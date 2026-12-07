@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* 01. Foundations: colors, layout, and responsive type */
+:root {
+  --ink: #1d2b24;
+  --ink-soft: #44534a;
+  --green: #2f5e45;
+  --green-dark: #193b2e;
+  --green-deep: #17362b;
+  --mint: #e8efe7;
+  --lime: #d7ed9b;
+  --cream: #f6f7f2;
+  --paper: #fffefa;
+  --sand: #eee9dc;
+  --line: #e1e4dc;
+  --muted: #78827a;
+  --rust: #b16b4d;
+  --shadow: 0 24px 70px rgba(27, 55, 39, .13);
+  --content-width: 1520px;
+  --page-gutter: clamp(1.125rem, 4vw, 4rem);
+  --header-height: clamp(4.5rem, calc(4rem + 1vw), 6rem);
+  --hero-top-space: 4rem;
+  --section-space: clamp(4rem, 6vw, 7.5rem);
+  --font-size-caption: clamp(.6875rem, calc(.66rem + .12vw), .8125rem);
+  --font-size-small: clamp(.75rem, calc(.7rem + .16vw), .9375rem);
+  --font-size-medium: clamp(.875rem, calc(.83rem + .18vw), 1.0625rem);
+  --font-size-body: clamp(1rem, calc(.96rem + .25vw), 1.2rem);
+  --font-size-lead: clamp(1.125rem, calc(1.03rem + .3vw), 1.5rem);
+  --font-size-subtitle: clamp(1.25rem, calc(1.1rem + .6vw), 1.75rem);
+  --font-size-card-title: clamp(1.125rem, calc(1.05rem + .35vw), 1.5rem);
+  --font-size-heading: clamp(2rem, calc(1.4rem + 1.8vw), 3.5rem);
+  --font-size-display: clamp(2.75rem, calc(2.15rem + 2.7vw), 5rem);
+  --font-size-pattern: clamp(15rem, 24vw, 26.25rem);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 100%;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+

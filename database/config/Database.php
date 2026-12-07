@@ -46,13 +46,13 @@ final class Database
         }
 
         $host = self::env('DB_HOST', '127.0.0.1');
-        $port = self::env('DB_PORT', '3306');
+        $port = self::env('DB_PORT', '5432');
         $database = self::env('DB_DATABASE', 'komunidadko');
-        $username = self::env('DB_USERNAME', 'root');
+        $username = self::env('DB_USERNAME', 'postgres');
         $password = self::env('DB_PASSWORD', '');
 
         $dsn = sprintf(
-            'mysql:host=%s;port=%s;dbname=%s;charset=utf8',
+            'pgsql:host=%s;port=%s;dbname=%s',
             $host,
             $port,
             $database
@@ -72,14 +72,14 @@ final class Database
         $pdo = self::connection();
         $version = $pdo->query('SELECT VERSION() AS version')->fetchColumn();
         $tableCount = (int) $pdo->query(
-            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'komunidadko'"
+            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'"
         )->fetchColumn();
         $moduleCount = (int) $pdo->query('SELECT COUNT(*) FROM hoa_modules')->fetchColumn();
 
         return [
             'connected' => true,
             'database' => self::env('DB_DATABASE', 'komunidadko'),
-            'mysql_version' => $version,
+            'database_version' => $version,
             'table_count' => $tableCount,
             'module_count' => $moduleCount,
         ];

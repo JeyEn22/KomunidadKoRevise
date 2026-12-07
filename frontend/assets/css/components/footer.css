@@ -1,0 +1,59 @@
+.site-footer {
+  padding: 47px max(calc((100vw - var(--content-width))/2), var(--page-gutter)) 18px;
+  background: #102b21;
+  color: #eef2e8;
+}
+.footer-main {
+  position: relative;
+  min-height: 136px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.3fr;
+  align-items: start;
+  gap: 35px;
+}
+.brand-footer {
+  color: white;
+}
+.brand-footer .brand-mark svg {
+  color: #bcd18e;
+}
+.brand-footer .brand-name span {
+  color: #bcd18e;
+}
+.footer-main > p {
+  color: #bdc9bc;
+  font-size: var(--font-size-small);
+  line-height: 1.7;
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.footer-links a {
+  color: #c8d2c4;
+  font-size: var(--font-size-caption);
+}
+.footer-links a:hover {
+  color: white;
+}
+.footer-mark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #bcd18e;
+  font-size: var(--font-size-subtitle);
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 17px;
+  border-top: 1px solid rgba(231,239,222,.14);
+  color: #82988a;
+  font-size: var(--font-size-caption);
+}
+.footer-bottom b {
+  margin-left: 4px;
+  color: #cc987b;
+}
+

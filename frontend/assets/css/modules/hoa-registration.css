@@ -1,0 +1,646 @@
+/* HOA registration flow */
+.view-hoa-registration {
+min-height: calc(100vh - var(--header-height));
+background:
+  radial-gradient(ellipse at 88% 4%, rgba(216, 232, 198, .34), transparent 34rem),
+  #f6f7f2;
+}
+.hoa-registration-shell {
+width: min(940px, calc(100% - var(--page-gutter) - var(--page-gutter)));
+margin: 0 auto;
+padding: 38px 0 84px;
+}
+.hoa-registration-shell > .back-link {
+display: inline-flex;
+margin: 0 0 26px;
+color: #647568;
+font-size: var(--font-size-small);
+}
+.hoa-registration-heading {
+max-width: 650px;
+margin: 0 auto 34px;
+text-align: center;
+}
+.hoa-registration-heading .eyebrow {
+color: var(--green);
+font-weight: 700;
+letter-spacing: .11em;
+text-transform: uppercase;
+}
+.hoa-registration-heading h1 {
+margin: 10px 0;
+font: 800 var(--font-size-heading)/1.12 'Manrope', sans-serif;
+letter-spacing: -1.6px;
+}
+.hoa-registration-heading h1 em,
+.hoa-status-screen h2 em {
+color: var(--green);
+font: italic 400 var(--font-size-heading) Georgia, serif;
+}
+.hoa-registration-heading p {
+margin: 0;
+color: #748075;
+font-size: var(--font-size-small);
+line-height: 1.7;
+}
+.hoa-registration-form {
+overflow: hidden;
+border: 1px solid #e3e8df;
+border-radius: 14px;
+background: #fffefa;
+box-shadow: 0 16px 48px rgba(27, 55, 39, .07);
+}
+.hoa-progress {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 21px 34px;
+border-bottom: 1px solid #edf0e9;
+background: #fcfcf8;
+}
+.hoa-progress-step {
+display: flex;
+align-items: center;
+gap: 10px;
+color: #929b91;
+font-size: var(--font-size-caption);
+}
+.hoa-progress-step > span {
+width: 31px;
+height: 31px;
+display: grid;
+place-items: center;
+border: 1px solid #dfe5dc;
+border-radius: 50%;
+background: white;
+font-size: var(--font-size-caption);
+font-weight: 700;
+}
+.hoa-progress-step.active,
+.hoa-progress-step.complete {
+color: var(--green-dark);
+}
+.hoa-progress-step.active > span,
+.hoa-progress-step.complete > span {
+border-color: var(--green);
+background: var(--green);
+color: white;
+}
+.hoa-progress > i {
+width: 54px;
+height: 1px;
+background: #dfe5dc;
+}
+.hoa-panel {
+min-width: 0;
+margin: 0;
+padding: 0 34px 30px;
+border: 0;
+}
+.hoa-form-section,
+.hoa-review-section {
+padding: 27px 0;
+border-bottom: 1px solid #edf0e9;
+}
+.hoa-section-heading {
+display: flex;
+align-items: flex-start;
+gap: 13px;
+margin-bottom: 21px;
+}
+.hoa-section-heading > span {
+flex: 0 0 31px;
+width: 31px;
+height: 31px;
+display: grid;
+place-items: center;
+border-radius: 9px;
+background: #edf2e8;
+color: var(--green);
+font-size: var(--font-size-caption);
+font-weight: 800;
+}
+.hoa-section-heading h2 {
+margin: 0 0 4px;
+font: 700 var(--font-size-medium) 'Manrope', sans-serif;
+}
+.hoa-section-heading p {
+margin: 0;
+color: #7d887d;
+font-size: var(--font-size-caption);
+line-height: 1.6;
+}
+.hoa-field-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 17px 19px;
+}
+.hoa-field {
+position: relative;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 7px;
+color: #425348;
+font-size: var(--font-size-caption);
+font-weight: 700;
+}
+.hoa-field > span {
+position: absolute;
+top: 0;
+right: 0;
+color: #a74d3e;
+}
+.hoa-field > small {
+position: absolute;
+top: 0;
+right: 0;
+color: #879187;
+font-size: 10px;
+font-weight: 500;
+}
+.hoa-field input,
+.hoa-field select {
+width: 100%;
+min-height: 45px;
+padding: 0 12px;
+border: 1px solid #dfe5dc;
+border-radius: 6px;
+background: #fff;
+color: var(--ink);
+font-size: var(--font-size-small);
+font-weight: 400;
+}
+.hoa-field input:focus,
+.hoa-field select:focus {
+border-color: #7fa276;
+outline: 3px solid rgba(127, 162, 118, .16);
+}
+.hoa-field-full {
+grid-column: 1 / -1;
+}
+.hoa-subdivision-summary {
+display: grid;
+grid-template-columns: 1fr 1.25fr;
+gap: 17px;
+margin-top: 21px;
+padding: 16px;
+border: 1px solid #e4e9e1;
+border-radius: 8px;
+background: #f8faf5;
+}
+.hoa-subdivision-summary > div {
+min-width: 0;
+}
+.hoa-subdivision-summary span {
+display: block;
+margin-bottom: 5px;
+color: #8a9489;
+font-size: 9px;
+font-weight: 800;
+letter-spacing: .09em;
+}
+.hoa-subdivision-summary b {
+display: block;
+color: #394d3e;
+font-size: var(--font-size-caption);
+line-height: 1.5;
+overflow-wrap: anywhere;
+}
+.hoa-document-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 13px;
+}
+.hoa-document-card {
+min-width: 0;
+padding: 15px;
+border: 1px solid #e3e8e0;
+border-radius: 8px;
+background: #fff;
+}
+.hoa-document-wide {
+grid-column: 1 / -1;
+}
+.hoa-upload-label {
+min-height: 43px;
+display: block;
+margin-bottom: 10px;
+color: #45554a;
+font-size: var(--font-size-caption);
+font-weight: 700;
+line-height: 1.5;
+}
+.hoa-upload-label > span {
+color: #a74d3e;
+}
+.hoa-upload-label > span[hidden] {
+display: none;
+}
+.hoa-upload-label small {
+display: block;
+margin-top: 3px;
+color: #899288;
+font-size: 10px;
+font-weight: 500;
+}
+.hoa-document-card input[type="file"] {
+width: 100%;
+color: #6f7d71;
+font-size: 10px;
+}
+.hoa-document-card input[type="file"]::file-selector-button {
+min-height: 34px;
+margin-right: 9px;
+padding: 0 10px;
+border: 1px solid #dfe5dc;
+border-radius: 5px;
+background: #f7f9f4;
+color: #405b46;
+font: 700 10px 'DM Sans', sans-serif;
+cursor: pointer;
+}
+.hoa-file-preview {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 9px;
+margin-top: 12px;
+padding: 9px;
+border-radius: 6px;
+background: #f4f7f1;
+color: #4c6850;
+font-size: var(--font-size-caption);
+}
+.hoa-file-preview.is-invalid {
+border: 1px solid #eac7bd;
+background: #fff5f1;
+color: #9c4a3a;
+}
+.hoa-file-name {
+min-width: 0;
+flex: 1 1 130px;
+overflow-wrap: anywhere;
+}
+.hoa-file-preview img {
+max-width: 95px;
+max-height: 70px;
+object-fit: contain;
+border: 1px solid #dfe5dc;
+border-radius: 4px;
+background: white;
+}
+.hoa-file-preview a {
+color: var(--green);
+font-weight: 700;
+text-decoration: underline;
+}
+.hoa-file-remove {
+padding: 5px 8px;
+border: 1px solid #dfe5dc;
+border-radius: 5px;
+background: white;
+color: #6e766e;
+font-size: 10px;
+cursor: pointer;
+}
+.hoa-document-rules {
+margin: 12px 0 0;
+color: #788378;
+font-size: 10px;
+line-height: 1.6;
+}
+.hoa-actions {
+display: flex;
+justify-content: flex-end;
+gap: 11px;
+padding-top: 24px;
+}
+.hoa-actions .button {
+min-height: 46px;
+}
+.hoa-actions-split {
+justify-content: space-between;
+}
+.hoa-review-section h3 {
+margin: 0;
+font: 700 var(--font-size-small) 'Manrope', sans-serif;
+}
+.hoa-review-title {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 15px;
+}
+.hoa-review-title button {
+padding: 5px 0 5px 10px;
+border: 0;
+background: transparent;
+color: var(--green);
+font-size: var(--font-size-caption);
+font-weight: 700;
+cursor: pointer;
+}
+.hoa-review-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 14px 20px;
+margin: 0;
+}
+.hoa-review-grid > div {
+min-width: 0;
+}
+.hoa-review-grid dt {
+margin-bottom: 3px;
+color: #879187;
+font-size: 10px;
+}
+.hoa-review-grid dd {
+margin: 0;
+color: #3e4f43;
+font-size: var(--font-size-caption);
+font-weight: 600;
+overflow-wrap: anywhere;
+}
+.hoa-review-full {
+grid-column: 1 / -1;
+}
+.hoa-review-documents {
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.hoa-review-documents li {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 9px 0;
+border-top: 1px solid #eff1ec;
+color: #667368;
+font-size: var(--font-size-caption);
+}
+.hoa-review-documents b {
+color: #435c47;
+text-align: right;
+overflow-wrap: anywhere;
+}
+.hoa-agreement {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin: 22px 0 0;
+color: #68756a;
+font-size: var(--font-size-caption);
+line-height: 1.6;
+}
+.hoa-agreement input {
+flex: 0 0 17px;
+width: 17px;
+height: 17px;
+margin: 2px 0 0;
+accent-color: var(--green);
+}
+.hoa-submit-error {
+color: #a64c3c;
+font-size: var(--font-size-caption);
+}
+.hoa-status-screen {
+padding: 43px 48px 48px;
+text-align: center;
+}
+.hoa-status-mark {
+width: 50px;
+height: 50px;
+display: grid;
+place-items: center;
+margin: 0 auto 18px;
+border-radius: 50%;
+background: #e9f1e4;
+color: var(--green);
+font-size: 24px;
+font-weight: 700;
+}
+.hoa-status-screen h2 {
+margin: 8px 0;
+font: 800 var(--font-size-heading)/1.1 'Manrope', sans-serif;
+letter-spacing: -1.4px;
+}
+.hoa-status-screen h2 em {
+font-size: var(--font-size-heading);
+}
+.hoa-status-screen > p {
+max-width: 590px;
+margin: 0 auto 22px;
+color: #748075;
+font-size: var(--font-size-small);
+line-height: 1.7;
+}
+.hoa-status-screen > p strong {
+color: #4b5c4d;
+overflow-wrap: anywhere;
+}
+.hoa-status-card {
+padding: 20px;
+border: 1px solid #e2e8de;
+border-radius: 9px;
+background: #fbfcf8;
+text-align: left;
+}
+.hoa-status-current {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+color: #839082;
+font-size: 9px;
+font-weight: 800;
+letter-spacing: .08em;
+}
+.hoa-status-current b {
+color: #5a794e;
+font-size: var(--font-size-caption);
+letter-spacing: 0;
+}
+.hoa-status-current i {
+width: 7px;
+height: 7px;
+display: inline-block;
+margin-right: 4px;
+border-radius: 50%;
+background: #92ae67;
+}
+.hoa-status-list {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 7px;
+margin: 15px 0;
+}
+.hoa-status-list span {
+padding: 8px 5px;
+border: 1px solid #e7ebe4;
+border-radius: 5px;
+color: #838d83;
+font-size: 9px;
+text-align: center;
+}
+.hoa-status-list .current {
+border-color: #d1dfc7;
+background: #edf3e8;
+color: #55744b;
+font-weight: 700;
+}
+.hoa-status-card > p,
+.hoa-next-steps > p {
+margin: 0;
+color: #7b867b;
+font-size: var(--font-size-caption);
+line-height: 1.6;
+}
+.hoa-next-steps {
+margin: 19px 0;
+padding: 17px 20px;
+border-radius: 8px;
+background: #f1f4ed;
+color: #536253;
+text-align: left;
+}
+.hoa-next-steps > b {
+font-size: var(--font-size-small);
+}
+.hoa-next-steps ol {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 5px 20px;
+margin: 10px 0;
+padding-left: 20px;
+font-size: var(--font-size-caption);
+}
+.hoa-preview-note {
+font-size: var(--font-size-caption) !important;
+}
+.hoa-context-error {
+max-width: 640px;
+margin: 0 auto;
+padding: 28px;
+border: 1px solid #e3e8df;
+border-radius: 12px;
+background: #fffefa;
+text-align: center;
+}
+.hoa-context-error h2 {
+margin: 0;
+font: 700 var(--font-size-card-title) 'Manrope', sans-serif;
+}
+.hoa-context-error p {
+color: #748075;
+font-size: var(--font-size-small);
+}
+.hoa-context-error .button {
+min-height: 43px;
+}
+
+
+
+@media (max-width: 760px) {
+.hoa-registration-shell {
+  width: calc(100% - 32px);
+  padding: 24px 0 54px;
+}
+.hoa-registration-heading {
+  margin-bottom: 24px;
+}
+.hoa-registration-heading h1 {
+  font-size: var(--font-size-subtitle);
+  letter-spacing: -.8px;
+}
+.hoa-progress {
+  gap: 9px;
+  padding: 15px;
+}
+.hoa-progress-step {
+  gap: 7px;
+  font-size: 10px;
+}
+.hoa-progress-step > span {
+  flex-basis: 27px;
+  width: 27px;
+  height: 27px;
+}
+.hoa-progress > i {
+  flex: 1;
+  width: auto;
+}
+.hoa-panel {
+  padding: 0 17px 20px;
+}
+.hoa-form-section,
+.hoa-review-section {
+  padding: 21px 0;
+}
+.hoa-field-grid,
+.hoa-document-grid,
+.hoa-subdivision-summary,
+.hoa-review-grid {
+  grid-template-columns: 1fr;
+}
+.hoa-field-full,
+.hoa-document-wide,
+.hoa-review-full {
+  grid-column: auto;
+}
+.hoa-status-screen {
+  padding: 30px 17px;
+}
+.hoa-status-screen h2 {
+  font-size: var(--font-size-subtitle);
+  letter-spacing: -.7px;
+}
+.hoa-status-screen h2 em {
+  font-size: var(--font-size-subtitle);
+}
+.hoa-status-list {
+  grid-template-columns: repeat(2, 1fr);
+}
+.hoa-next-steps ol {
+  grid-template-columns: 1fr;
+}
+.hoa-review-documents li {
+  flex-direction: column;
+  gap: 3px;
+}
+.hoa-review-documents b {
+  text-align: left;
+}
+.hoa-actions .button {
+  min-height: 42px;
+  padding: 0 13px;
+  font-size: var(--font-size-caption);
+}
+}
+
+.text-small {
+  font-size: var(--font-size-small);
+}
+.text-medium {
+  font-size: var(--font-size-medium);
+}
+.text-body {
+  font-size: var(--font-size-body);
+}
+.text-lead {
+  font-size: var(--font-size-lead);
+}
+.text-subtitle {
+  font-size: var(--font-size-subtitle);
+}
+.text-heading {
+  font-size: var(--font-size-heading);
+}
+.text-display {
+  font-size: var(--font-size-display);
+}
+
+/* 02. Global defaults and accessibility */
+
+/* 06. Subdivision owner registration */

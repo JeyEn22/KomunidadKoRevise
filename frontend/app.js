@@ -212,7 +212,7 @@ function renderCommunityDetail(community) {
         </div>
         <aside class="profile-cta">
           <b>Already part of this community?</b>
-          <p>Homeowners and guards access their portal with an invitation from their HOA.</p>
+          <p>Homeowners, tenants, and security staff access their portal with an invitation from their HOA.</p>
           <button class="button button-dark" type="button" data-open-login>Member sign in <span>→</span></button>
         </aside>
       </div>
@@ -279,28 +279,55 @@ function renderPortalTab(tabName, community) {
 
 const homePage = document.querySelector('[data-page="home"]');
 const communityPage = document.querySelector('[data-page="community"]');
+const registrationPage = document.querySelector('[data-page="registration"]');
+const hoaRegistrationPage = document.querySelector('[data-page="hoa-register"]');
 const portalPage = document.querySelector('[data-page="portal"]');
+const privacyPage = document.querySelector('[data-page="privacy"]');
+const termsPage = document.querySelector('[data-page="terms"]');
 const detailMount = document.querySelector('#community-detail');
 const portalMount = document.querySelector('#portal-page');
 const loginDialog = document.querySelector('#login-dialog');
+const registrationForm = document.querySelector('#registration-form');
+const hoaForm = document.querySelector('[data-hoa-form]');
+const registrationError = document.querySelector('#registration-error');
+const subdivisionList = document.querySelector('#subdivision-list');
+const subdivisionTemplate = document.querySelector('#subdivision-template');
+let registrationStep = 1;
+const registrationFileUrls = new Map();
+const locationRequestCache = new Map();
+let nextSubdivisionId = 0;
 let activeCommunity = communities[0];
 let activeDemoTab = 'overview';
 
 function currentRoute() {
   const raw = decodeURIComponent(window.location.hash.slice(1));
   const [route, value] = raw.split('/');
+  const hashTarget = document.getElementById(route);
+  const legalView = hashTarget?.closest('.view-legal');
+  if (legalView) return { page: legalView.dataset.page };
+  if (route === 'register') return { page: 'registration' };
+  if (route === 'hoa-register') return { page: 'hoa-register', slug: value };
   if (route === 'demo-portal' && value) return { page: 'portal', slug: value };
+  if (route === 'demo-portal') return { page: 'portal', slug: communities[0].slug };
   if (route === 'community' && value) return { page: 'community', slug: value };
   if (route === 'demo') return { page: 'portal', slug: communities[0].slug };
+  if (route === 'privacy') return { page: 'privacy' };
+  if (route === 'terms') return { page: 'terms' };
   return { page: 'home' };
 }
 
 function renderRoute() {
   const route = currentRoute();
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  const hashTarget = document.getElementById(hash);
   const community = getCommunity(route.slug) || communities[0];
   homePage.hidden = route.page !== 'home';
   communityPage.hidden = route.page !== 'community';
+  registrationPage.hidden = route.page !== 'registration';
+  hoaRegistrationPage.hidden = route.page !== 'hoa-register';
   portalPage.hidden = route.page !== 'portal';
+  privacyPage.hidden = route.page !== 'privacy';
+  termsPage.hidden = route.page !== 'terms';
   if (route.page === 'community') {
     activeCommunity = community;
     detailMount.innerHTML = renderCommunityDetail(community);
@@ -312,12 +339,43 @@ function renderRoute() {
     document.querySelector('#portal-breadcrumb').textContent = demoTabs[activeDemoTab]?.title || 'Overview';
     portalMount.innerHTML = renderPortalTab(activeDemoTab, community);
     document.title = `Community portal demo — ${community.name}`;
+  } else if (route.page === 'registration') {
+    document.title = 'Subdivision owner registration — KomunidadKo';
+  } else if (route.page === 'hoa-register') {
+    const selectedCommunity = route.slug ? getCommunity(route.slug) : null;
+    document.querySelector('[data-hoa-context-error]').hidden = Boolean(selectedCommunity);
+    hoaForm.hidden = !selectedCommunity;
+    if (selectedCommunity) {
+      activeCommunity = selectedCommunity;
+      resetHoaApplication(selectedCommunity);
+      document.title = `Register HOA — ${selectedCommunity.name} | KomunidadKo`;
+    } else {
+      document.title = 'Select a subdivision — KomunidadKo';
+    }
+  } else if (route.page === 'privacy') {
+    document.title = 'Privacy Policy — KomunidadKo';
+    if (!privacyPage.contains(hashTarget)) {
+      privacyPage.querySelector('h1').focus({ preventScroll: true });
+    }
+  } else if (route.page === 'terms') {
+    document.title = 'Terms and Conditions — KomunidadKo';
+    if (!termsPage.contains(hashTarget)) {
+      termsPage.querySelector('h1').focus({ preventScroll: true });
+    }
   } else {
     document.title = 'KomunidadKo — Your community, connected';
   }
   document.querySelector('.primary-nav')?.classList.remove('is-open');
   document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (route.page === 'home' && homePage.contains(hashTarget)) {
+    hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+  } else if (route.page === 'privacy' && privacyPage.contains(hashTarget)) {
+    hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+  } else if (route.page === 'terms' && termsPage.contains(hashTarget)) {
+    hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 function filterCommunities(query = '') {
@@ -344,10 +402,679 @@ document.querySelector('#clear-search').addEventListener('click', () => {
   document.querySelector('#community-query').focus();
 });
 
+function showRegistrationError(message) {
+  registrationError.textContent = message;
+  registrationError.hidden = false;
+}
+
+function clearRegistrationError() {
+  registrationError.textContent = '';
+  registrationError.hidden = true;
+}
+
+function updateLocationStatus(card, message, options = {}) {
+  const status = card.querySelector('[data-location-status]');
+  status.textContent = message;
+  status.classList.toggle('is-error', Boolean(options.isError));
+  const retryButton = card.querySelector('[data-retry-locations]');
+  retryButton.hidden = !options.retry;
+  retryButton._retry = options.retry || null;
+}
+
+function resetLocationSelect(select, message) {
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = message;
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  select.replaceChildren(placeholder);
+  select.disabled = true;
+}
+
+function populateLocationSelect(select, items, placeholderText) {
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = placeholderText;
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  select.replaceChildren(placeholder);
+  items.forEach((item) => {
+    const option = document.createElement('option');
+    option.value = item.code;
+    option.textContent = item.name;
+    if (item.isRegion) option.dataset.region = 'true';
+    select.append(option);
+  });
+  select.disabled = items.length === 0;
+}
+
+async function fetchLocationItems(url) {
+  if (!locationRequestCache.has(url)) {
+    const request = fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`Location service returned ${response.status}.`);
+      return response.json();
+    }).then((items) => {
+      if (!Array.isArray(items)) throw new Error('Location service returned invalid data.');
+      return items.sort((first, second) => first.name.localeCompare(second.name));
+    });
+    locationRequestCache.set(url, request);
+  }
+  try {
+    return await locationRequestCache.get(url);
+  } catch (error) {
+    locationRequestCache.delete(url);
+    throw error;
+  }
+}
+
+async function loadProvinces(card) {
+  const provinceSelect = card.querySelector('[data-location-field="province"]');
+  const citySelect = card.querySelector('[data-location-field="city"]');
+  const barangaySelect = card.querySelector('[data-location-field="barangay"]');
+  provinceSelect.disabled = true;
+  provinceSelect.innerHTML = '<option value="">Loading provinces…</option>';
+  resetLocationSelect(citySelect, 'Select a province first');
+  resetLocationSelect(barangaySelect, 'Select a city / municipality first');
+  updateLocationStatus(card, 'Loading provinces and Metro Manila…');
+  try {
+    const provinces = await fetchLocationItems('https://psgc.gitlab.io/api/provinces/');
+    populateLocationSelect(provinceSelect, [
+      ...provinces,
+      { code: '130000000', name: 'Metro Manila (NCR)', isRegion: true },
+    ], 'Select a province or area');
+    updateLocationStatus(card, 'Select a province or Metro Manila to see its cities and municipalities.');
+  } catch (error) {
+    resetLocationSelect(provinceSelect, 'Could not load provinces');
+    updateLocationStatus(card, 'Could not load location data. Check your connection and try again.', {
+      isError: true,
+      retry: () => loadProvinces(card),
+    });
+  }
+}
+
+async function loadCities(card, provinceCode, isRegion) {
+  const requestId = Number(card.dataset.cityLoadId || 0) + 1;
+  card.dataset.cityLoadId = requestId;
+  const citySelect = card.querySelector('[data-location-field="city"]');
+  const barangaySelect = card.querySelector('[data-location-field="barangay"]');
+  resetLocationSelect(citySelect, 'Loading cities / municipalities…');
+  resetLocationSelect(barangaySelect, 'Select a city / municipality first');
+  updateLocationStatus(card, 'Loading cities and municipalities…');
+  const collection = isRegion ? 'regions' : 'provinces';
+  const url = `https://psgc.gitlab.io/api/${collection}/${encodeURIComponent(provinceCode)}/cities-municipalities/`;
+
+  try {
+    const cities = await fetchLocationItems(url);
+    if (requestId !== Number(card.dataset.cityLoadId) || card.querySelector('[data-location-field="province"]').value !== provinceCode) return;
+    populateLocationSelect(citySelect, cities, 'Select a city / municipality');
+    updateLocationStatus(card, cities.length
+      ? 'Select a city or municipality to see its barangays.'
+      : 'No cities or municipalities were found for this selection.');
+  } catch (error) {
+    if (requestId !== Number(card.dataset.cityLoadId)) return;
+    resetLocationSelect(citySelect, 'Could not load cities / municipalities');
+    updateLocationStatus(card, 'Could not load cities and municipalities. Check your connection and try again.', {
+      isError: true,
+      retry: () => loadCities(card, provinceCode, isRegion),
+    });
+  }
+}
+
+async function loadBarangays(card, cityCode) {
+  const requestId = Number(card.dataset.barangayLoadId || 0) + 1;
+  card.dataset.barangayLoadId = requestId;
+  const barangaySelect = card.querySelector('[data-location-field="barangay"]');
+  resetLocationSelect(barangaySelect, 'Loading barangays…');
+  updateLocationStatus(card, 'Loading barangays…');
+  const url = `https://psgc.gitlab.io/api/cities-municipalities/${encodeURIComponent(cityCode)}/barangays/`;
+
+  try {
+    const barangays = await fetchLocationItems(url);
+    if (requestId !== Number(card.dataset.barangayLoadId) || card.querySelector('[data-location-field="city"]').value !== cityCode) return;
+    populateLocationSelect(barangaySelect, barangays, 'Select a barangay');
+    updateLocationStatus(card, barangays.length
+      ? 'Select a barangay, then enter the street or house number.'
+      : 'No barangays were found for this selection.');
+  } catch (error) {
+    if (requestId !== Number(card.dataset.barangayLoadId)) return;
+    resetLocationSelect(barangaySelect, 'Could not load barangays');
+    updateLocationStatus(card, 'Could not load barangays. Check your connection and try again.', {
+      isError: true,
+      retry: () => loadBarangays(card, cityCode),
+    });
+  }
+}
+
+function setRegistrationStep(step) {
+  registrationStep = step;
+  registrationForm.querySelectorAll('[data-step-panel]').forEach((panel) => {
+    panel.hidden = Number(panel.dataset.stepPanel) !== step;
+  });
+  registrationForm.querySelectorAll('[data-step-indicator]').forEach((indicator) => {
+    const indicatorStep = Number(indicator.dataset.stepIndicator);
+    indicator.classList.toggle('is-current', indicatorStep === step);
+    indicator.classList.toggle('is-complete', indicatorStep < step);
+    if (indicatorStep === step) indicator.setAttribute('aria-current', 'step');
+    else indicator.removeAttribute('aria-current');
+  });
+  clearRegistrationError();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updatePasswordMatch() {
+  const password = registrationForm.elements.password;
+  const confirmation = registrationForm.elements.confirmPassword;
+  confirmation.setCustomValidity(
+    confirmation.value && confirmation.value !== password.value
+      ? 'Passwords do not match.'
+      : '',
+  );
+}
+
+function validateRegistrationStep(step) {
+  const panel = registrationForm.querySelector(`[data-step-panel="${step}"]`);
+  const fields = [...panel.querySelectorAll('input, textarea, select')];
+  if (step === 1) updatePasswordMatch();
+  const invalidField = fields.find((field) => field.required && !field.checkValidity());
+  if (invalidField) {
+    showRegistrationError(invalidField.validationMessage || 'Please complete the required fields.');
+    invalidField.reportValidity();
+    return false;
+  }
+  return true;
+}
+
+function updateRegistrationReview() {
+  ['fullName', 'email', 'phone'].forEach((name) => {
+    const output = registrationForm.querySelector(`[data-review="${name}"]`);
+    output.textContent = registrationForm.elements[name].value.trim();
+  });
+  const review = document.querySelector('#registration-review-subdivisions');
+  review.replaceChildren(...[...subdivisionList.children].map((card, index) => {
+    const subdivision = document.createElement('article');
+    subdivision.className = 'registration-review-subdivision';
+    const name = document.createElement('h4');
+    name.textContent = `${index + 1}. ${card.querySelector('[data-subdivision-field="name"]').value.trim()}`;
+    const address = document.createElement('p');
+    address.textContent = getSubdivisionAddress(card);
+    const role = document.createElement('p');
+    const isRepresentative = card.querySelector('[data-applicant-role]:checked')?.value === 'representative';
+    role.textContent = `Applicant: ${isRepresentative ? 'Authorized representative' : 'Subdivision owner'}`;
+    subdivision.append(name, address, role);
+    return subdivision;
+  }));
+  ['ownerId', 'ownershipProof'].forEach((key) => {
+    const file = registrationForm.querySelector(`[data-file-key="${key}"]`).files[0];
+    registrationForm.querySelector(`[data-review-file="${key}"]`).textContent = file ? file.name : 'Not uploaded';
+  });
+  const hasRepresentative = [...subdivisionList.children].some((card) =>
+    card.querySelector('[data-applicant-role]:checked')?.value === 'representative');
+  const authorizationReview = registrationForm.querySelector('[data-review-authorization]');
+  authorizationReview.hidden = !hasRepresentative;
+  const authorizationFile = registrationForm.querySelector('[data-file-key="authorizationProof"]').files[0];
+  registrationForm.querySelector('[data-review-file="authorizationProof"]').textContent = authorizationFile
+    ? authorizationFile.name
+    : 'Not uploaded';
+}
+
+function getSubdivisionAddress(card) {
+  return [
+    card.querySelector('[data-subdivision-field="street"]').value.trim(),
+    card.querySelector('[data-location-field="barangay"]').selectedOptions[0]?.textContent,
+    card.querySelector('[data-location-field="city"]').selectedOptions[0]?.textContent,
+    card.querySelector('[data-location-field="province"]').selectedOptions[0]?.textContent,
+  ].filter(Boolean).join(', ');
+}
+
+function createSubdivisionCard() {
+  const card = subdivisionTemplate.content.firstElementChild.cloneNode(true);
+  const index = nextSubdivisionId++;
+  card.dataset.subdivisionId = index;
+  card.querySelectorAll('[data-subdivision-field]').forEach((field) => {
+    field.name = `subdivisions[${index}][${field.dataset.subdivisionField}]`;
+  });
+  card.querySelectorAll('[data-location-field]').forEach((field) => {
+    field.name = `subdivisions[${index}][${field.dataset.locationField}]`;
+  });
+  card.querySelectorAll('[data-applicant-role]').forEach((field) => {
+    field.name = `subdivisions[${index}][applicantRole]`;
+  });
+  card.querySelector('.subdivision-number').textContent = `SUBDIVISION ${subdivisionList.children.length + 1}`;
+  subdivisionList.append(card);
+  refreshSubdivisionControls();
+  loadProvinces(card);
+  return card;
+}
+
+function refreshSubdivisionControls() {
+  const count = subdivisionList.children.length;
+  document.querySelector('#subdivision-count').textContent = `${count} subdivision${count === 1 ? '' : 's'}`;
+  [...subdivisionList.children].forEach((card, index) => {
+    card.querySelector('.subdivision-number').textContent = `SUBDIVISION ${index + 1}`;
+    card.querySelector('[data-remove-subdivision]').hidden = count === 1;
+  });
+}
+
+function updateAuthorizationDocumentVisibility() {
+  const isRepresentative = [...subdivisionList.children].some((card) =>
+    card.querySelector('[data-applicant-role]:checked')?.value === 'representative');
+  const authorizationCard = registrationForm.querySelector('.registration-authorization-card');
+  authorizationCard.hidden = !isRepresentative;
+  authorizationCard.querySelector('input[type="file"]').required = isRepresentative;
+}
+
+function isAllowedRegistrationFile(file) {
+  const extension = file.name.split('.').pop().toLowerCase();
+  const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
+  const allowedMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+  return allowedExtensions.includes(extension)
+    && (!file.type || allowedMimeTypes.includes(file.type.toLowerCase()));
+}
+
+function renderRegistrationFile(input, file) {
+  const name = input.dataset.fileKey || input.name;
+  const card = input.closest('[data-upload-card]');
+  const preview = card.querySelector('[data-file-preview]');
+  const button = card.querySelector('[data-browse-file]');
+  const previousUrl = registrationFileUrls.get(name);
+  if (previousUrl) URL.revokeObjectURL(previousUrl);
+  preview.replaceChildren();
+  preview.hidden = false;
+  card.classList.add('has-file');
+  button.textContent = 'Replace';
+
+  if (file.type.startsWith('image/') || /\.(jpg|jpeg|png)$/i.test(file.name)) {
+    const image = document.createElement('img');
+    const url = URL.createObjectURL(file);
+    registrationFileUrls.set(name, url);
+    image.src = url;
+    image.alt = `Preview of ${file.name}`;
+    preview.append(image);
+  } else {
+    const fileMark = document.createElement('span');
+    fileMark.className = 'preview-file-mark';
+    fileMark.textContent = 'PDF';
+    preview.append(fileMark);
+  }
+  const fileName = document.createElement('span');
+  fileName.className = 'preview-file-name';
+  fileName.textContent = file.name;
+  preview.append(fileName);
+
+  const removeButton = document.createElement('button');
+  removeButton.className = 'upload-remove';
+  removeButton.type = 'button';
+  removeButton.dataset.removeFile = name;
+  removeButton.dataset.subdivisionId = input.dataset.subdivisionId || '';
+  removeButton.dataset.subdivisionFile = input.dataset.subdivisionFile || '';
+  removeButton.textContent = 'Remove';
+  removeButton.setAttribute('aria-label', `Remove ${file.name}`);
+  preview.append(removeButton);
+}
+
+registrationForm.addEventListener('input', (event) => {
+  if (event.target.name === 'password' || event.target.name === 'confirmPassword') {
+    updatePasswordMatch();
+  }
+  if (!registrationError.hidden) clearRegistrationError();
+});
+
+registrationForm.addEventListener('change', (event) => {
+  const input = event.target;
+  if (input.matches('[data-location-field="province"]')) {
+    clearRegistrationError();
+    const selectedOption = input.selectedOptions[0];
+    if (selectedOption) loadCities(input.closest('[data-subdivision-card]'), input.value, selectedOption.dataset.region === 'true');
+    return;
+  }
+  if (input.matches('[data-location-field="city"]')) {
+    clearRegistrationError();
+    if (input.value) loadBarangays(input.closest('[data-subdivision-card]'), input.value);
+    return;
+  }
+  if (input.matches('[data-applicant-role]')) {
+    updateAuthorizationDocumentVisibility();
+    clearRegistrationError();
+    return;
+  }
+  if (input.type !== 'file') return;
+
+  const file = input.files[0];
+  if (!file) return;
+  if (!isAllowedRegistrationFile(file)) {
+    input.value = '';
+    showRegistrationError('Please upload a PDF, JPG, or PNG file.');
+    input.focus();
+    return;
+  }
+  clearRegistrationError();
+  renderRegistrationFile(input, file);
+});
+
+registrationForm.addEventListener('click', (event) => {
+  const addSubdivisionButton = event.target.closest('#add-subdivision');
+  if (addSubdivisionButton) {
+    createSubdivisionCard();
+    return;
+  }
+
+  const removeSubdivisionButton = event.target.closest('[data-remove-subdivision]');
+  if (removeSubdivisionButton) {
+    const card = removeSubdivisionButton.closest('[data-subdivision-card]');
+    card.querySelectorAll('[data-file-key]').forEach((input) => {
+      const url = registrationFileUrls.get(input.dataset.fileKey);
+      if (url) URL.revokeObjectURL(url);
+      registrationFileUrls.delete(input.dataset.fileKey);
+    });
+    card.remove();
+    refreshSubdivisionControls();
+    updateAuthorizationDocumentVisibility();
+    clearRegistrationError();
+    return;
+  }
+
+  const retryButton = event.target.closest('[data-retry-locations]');
+  if (retryButton) {
+    if (retryButton._retry) retryButton._retry();
+    return;
+  }
+
+  const browseButton = event.target.closest('[data-browse-file]');
+  if (browseButton) {
+    if (browseButton.dataset.fileKey) {
+      registrationForm.querySelector(`input[data-file-key="${browseButton.dataset.fileKey}"]`).click();
+    } else {
+      registrationForm.querySelector('#owner-id-file').click();
+    }
+    return;
+  }
+
+  const removeButton = event.target.closest('[data-remove-file]');
+  if (removeButton) {
+    const name = removeButton.dataset.removeFile;
+    const input = registrationForm.querySelector(`input[data-file-key="${name}"]`);
+    input.value = '';
+    const preview = input.closest('[data-upload-card]').querySelector('[data-file-preview]');
+    const card = input.closest('[data-upload-card]');
+    const url = registrationFileUrls.get(name);
+    if (url) URL.revokeObjectURL(url);
+    registrationFileUrls.delete(name);
+    preview.replaceChildren();
+    preview.hidden = true;
+    card.classList.remove('has-file');
+    card.querySelector('[data-browse-file]').textContent = 'Choose file';
+    clearRegistrationError();
+    return;
+  }
+
+  const nextButton = event.target.closest('[data-next-step]');
+  if (nextButton) {
+    if (validateRegistrationStep(registrationStep)) {
+      if (Number(nextButton.dataset.nextStep) === 3) updateRegistrationReview();
+      setRegistrationStep(Number(nextButton.dataset.nextStep));
+    }
+    return;
+  }
+
+  const previousButton = event.target.closest('[data-previous-step]');
+  if (previousButton) {
+    setRegistrationStep(Number(previousButton.dataset.previousStep));
+    return;
+  }
+
+  const editButton = event.target.closest('[data-edit-step]');
+  if (editButton) setRegistrationStep(Number(editButton.dataset.editStep));
+});
+
+registrationForm.querySelectorAll('.registration-owner-document [data-upload-card]').forEach((card) => {
+  const key = card.dataset.uploadCard;
+  card.querySelector('input[type="file"]').dataset.fileKey = key;
+  card.querySelector('[data-browse-file]').dataset.fileKey = key;
+});
+createSubdivisionCard();
+
+registrationForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  updateRegistrationReview();
+  registrationForm.querySelector('.registration-success').hidden = false;
+  registrationForm.querySelectorAll('[data-step-panel]').forEach((panel) => {
+    panel.hidden = true;
+  });
+  registrationForm.querySelector('[data-success-email]').textContent = registrationForm.elements.email.value.trim();
+  document.querySelector('.registration-steps').hidden = true;
+  clearRegistrationError();
+  registrationForm.querySelector('.registration-success').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const hoaFileUrls = new Map();
+let hoaRegistrationStep = 1;
+
+function resetHoaApplication(community) {
+  hoaFileUrls.forEach((url) => URL.revokeObjectURL(url));
+  hoaFileUrls.clear();
+  hoaForm.reset();
+  hoaForm.hidden = false;
+  hoaForm.querySelector('[data-hoa-status]').hidden = true;
+  hoaForm.querySelectorAll('[data-hoa-preview]').forEach((preview) => {
+    preview.hidden = true;
+    preview.replaceChildren();
+  });
+  hoaForm.querySelector('[data-hoa-subdivision-name]').textContent = community.name;
+  hoaForm.querySelector('[data-hoa-subdivision-address]').textContent = community.address;
+  document.querySelector('[data-hoa-back]').href = `#community/${encodeURIComponent(community.slug)}`;
+  setHoaRegistrationStep(1);
+  updateHoaDocumentRequirements();
+}
+
+function setHoaRegistrationStep(step) {
+  hoaRegistrationStep = step;
+  hoaForm.querySelectorAll('[data-hoa-step]').forEach((panel) => {
+    panel.hidden = Number(panel.dataset.hoaStep) !== step;
+  });
+  hoaForm.querySelectorAll('[data-hoa-progress]').forEach((item) => {
+    const itemStep = Number(item.dataset.hoaProgress);
+    item.classList.toggle('active', itemStep === step);
+    item.classList.toggle('complete', itemStep < step);
+  });
+  hoaForm.querySelector('[data-hoa-submit-error]').hidden = true;
+}
+
+function updateHoaDocumentRequirements() {
+  const isRegistered = hoaForm.elements.registrationStatus.value === 'DHSUD Registered';
+  const needsAuthorization = ['Authorized Representative', 'Other Officer'].includes(hoaForm.elements.position.value);
+  const requirements = {
+    dhsudCertificate: isRegistered,
+    gis: isRegistered,
+    boardResolution: needsAuthorization,
+  };
+  Object.entries(requirements).forEach(([key, required]) => {
+    const input = hoaForm.querySelector(`[data-hoa-document="${key}"]`);
+    const mark = hoaForm.querySelector(`[data-hoa-required-mark="${key}"]`);
+    const hint = hoaForm.querySelector(`[data-hoa-document-hint="${key}"]`);
+    input.required = required;
+    mark.hidden = !required;
+    if (key === 'dhsudCertificate' || key === 'gis') {
+      hint.textContent = required ? 'Required for DHSUD-registered HOAs' : 'Optional for HOAs not yet registered';
+    } else {
+      hint.textContent = required
+        ? 'Required for this applicant position'
+        : 'Optional for the selected applicant position';
+    }
+  });
+}
+
+function setHoaReview() {
+  const value = (name) => hoaForm.elements[name].value.trim();
+  const fields = {
+    applicant: `${value('firstName')} ${value('lastName')}`,
+    email: value('email'),
+    phone: value('phone'),
+    position: value('position'),
+    hoaName: value('hoaName'),
+    registrationStatus: value('registrationStatus'),
+    dateEstablished: value('dateEstablished')
+      ? new Date(`${value('dateEstablished')}T00:00:00`).toLocaleDateString()
+      : 'Not provided',
+    subdivisionName: hoaForm.querySelector('[data-hoa-subdivision-name]').textContent,
+    subdivisionAddress: hoaForm.querySelector('[data-hoa-subdivision-address]').textContent,
+  };
+  Object.entries(fields).forEach(([key, text]) => {
+    hoaForm.querySelector(`[data-hoa-review="${key}"]`).textContent = text || '—';
+  });
+  ['dhsudCertificate', 'gis', 'boardResolution'].forEach((key) => {
+    const input = hoaForm.querySelector(`[data-hoa-document="${key}"]`);
+    const file = input.files[0];
+    const output = hoaForm.querySelector(`[data-hoa-review-file="${key}"]`);
+    output.textContent = file ? file.name : input.required ? 'Required — not uploaded' : 'Not uploaded (optional)';
+  });
+}
+
+function renderHoaFilePreview(key, file) {
+  const preview = hoaForm.querySelector(`[data-hoa-preview="${key}"]`);
+  const oldUrl = hoaFileUrls.get(key);
+  if (oldUrl) URL.revokeObjectURL(oldUrl);
+  preview.replaceChildren();
+  preview.hidden = false;
+  preview.classList.remove('is-invalid');
+
+  if (!file) {
+    preview.hidden = true;
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  hoaFileUrls.set(key, url);
+  const fileLabel = document.createElement('span');
+  fileLabel.className = 'hoa-file-name';
+  fileLabel.textContent = file.name;
+  preview.append(fileLabel);
+  if (file.type.startsWith('image/')) {
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = `Preview of ${file.name}`;
+    preview.append(image);
+  } else {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Preview PDF';
+    preview.append(link);
+  }
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'hoa-file-remove';
+  remove.dataset.removeHoaFile = key;
+  remove.textContent = 'Remove';
+  preview.append(remove);
+}
+
+hoaForm.elements.registrationStatus.addEventListener('change', updateHoaDocumentRequirements);
+hoaForm.elements.position.addEventListener('change', updateHoaDocumentRequirements);
+hoaForm.querySelectorAll('[data-hoa-document]').forEach((input) => {
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) {
+      renderHoaFilePreview(input.dataset.hoaDocument, null);
+      return;
+    }
+    const extension = file.name.split('.').pop().toLowerCase();
+    if (!['pdf', 'jpg', 'jpeg', 'png'].includes(extension) || file.size > 10 * 1024 * 1024) {
+      input.value = '';
+      const preview = hoaForm.querySelector(`[data-hoa-preview="${input.dataset.hoaDocument}"]`);
+      const oldUrl = hoaFileUrls.get(input.dataset.hoaDocument);
+      if (oldUrl) URL.revokeObjectURL(oldUrl);
+      hoaFileUrls.delete(input.dataset.hoaDocument);
+      preview.replaceChildren();
+      preview.hidden = false;
+      preview.classList.add('is-invalid');
+      preview.textContent = file.size > 10 * 1024 * 1024
+        ? 'File exceeds the 10 MB limit. Choose a smaller file.'
+        : 'Unsupported file type. Choose a PDF, JPG, or PNG.';
+      return;
+    }
+    renderHoaFilePreview(input.dataset.hoaDocument, file);
+  });
+});
+
+hoaForm.addEventListener('click', (event) => {
+  const removeButton = event.target.closest('[data-remove-hoa-file]');
+  if (removeButton) {
+    const input = hoaForm.querySelector(`[data-hoa-document="${removeButton.dataset.removeHoaFile}"]`);
+    input.value = '';
+    renderHoaFilePreview(removeButton.dataset.removeHoaFile, null);
+    return;
+  }
+  if (event.target.closest('[data-hoa-next]')) {
+    updateHoaDocumentRequirements();
+    const firstInvalid = [...hoaForm.querySelectorAll('[data-hoa-step="1"] input, [data-hoa-step="1"] select')]
+      .find((field) => !field.checkValidity());
+    if (firstInvalid) {
+      firstInvalid.reportValidity();
+      return;
+    }
+    setHoaReview();
+    setHoaRegistrationStep(2);
+    hoaForm.querySelector('[data-hoa-step="2"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (event.target.closest('[data-hoa-edit], [data-hoa-back-step]')) {
+    setHoaRegistrationStep(1);
+    hoaForm.querySelector('[data-hoa-step="1"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+hoaForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (hoaRegistrationStep !== 2) return;
+  const agreement = hoaForm.elements.agreement;
+  if (!agreement.checkValidity()) {
+    agreement.reportValidity();
+    return;
+  }
+  setHoaReview();
+  hoaForm.querySelector('[data-hoa-status-name]').textContent = hoaForm.elements.hoaName.value.trim();
+  hoaForm.querySelector('[data-hoa-status-email]').textContent = hoaForm.elements.email.value.trim();
+  hoaForm.querySelectorAll('[data-hoa-step]').forEach((panel) => { panel.hidden = true; });
+  hoaForm.querySelector('[data-hoa-status]').hidden = false;
+  hoaFileUrls.forEach((url) => URL.revokeObjectURL(url));
+  hoaFileUrls.clear();
+  hoaForm.querySelectorAll('[data-hoa-document]').forEach((input) => { input.value = ''; });
+  hoaForm.querySelectorAll('[data-hoa-progress]').forEach((item) => {
+    item.classList.toggle('complete', Number(item.dataset.hoaProgress) <= 2);
+    item.classList.remove('active');
+  });
+  hoaForm.querySelector('[data-hoa-status]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 document.addEventListener('click', (event) => {
+  const entryAction = event.target.closest('[data-entry-action]');
+  if (entryAction) {
+    event.preventDefault();
+    if (entryAction.dataset.entryAction === 'hoa-register') {
+      const route = currentRoute();
+      loginDialog.close();
+      window.location.hash = route.page === 'community'
+        ? `hoa-register/${encodeURIComponent(route.slug)}`
+        : 'communities';
+      return;
+    }
+    const role = entryAction.textContent.trim();
+    const info = document.querySelector('[data-login-role-info]');
+    info.querySelector('b').textContent = `${role} access`;
+    info.querySelector('small').textContent = 'Use the secure invitation link sent by your HOA to access your portal. This preview does not collect login details.';
+    loginDialog.querySelectorAll('[data-entry-action]').forEach((button) => {
+      button.classList.toggle('selected', button === entryAction);
+    });
+    return;
+  }
+
   const loginTrigger = event.target.closest('[data-open-login], [href="#community-login"]');
   if (loginTrigger) {
     event.preventDefault();
+    const info = document.querySelector('[data-login-role-info]');
+    info.querySelector('b').textContent = 'Portal access';
+    info.querySelector('small').textContent = 'Homeowners, tenants, and security staff use an invitation link from their HOA. This preview does not collect login details.';
+    loginDialog.querySelectorAll('[data-entry-action]').forEach((button) => button.classList.remove('selected'));
     loginDialog.showModal();
     return;
   }
@@ -400,4 +1127,5 @@ window.addEventListener('keydown', (event) => {
 });
 
 filterCommunities();
+document.querySelector('[data-current-year]').textContent = String(new Date().getFullYear());
 renderRoute();

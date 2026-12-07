@@ -1,0 +1,126 @@
+.dialog-role-options {
+display: grid;
+gap: 8px;
+margin: 18px 0;
+}
+.dialog-role-option {
+min-height: 46px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding: 0 13px;
+border: 1px solid #e2e8df;
+border-radius: 7px;
+background: #fff;
+color: #425348;
+font-size: var(--font-size-caption);
+font-weight: 700;
+text-align: left;
+cursor: pointer;
+transition: background .15s ease, border-color .15s ease;
+}
+.dialog-role-option:hover,
+.dialog-role-option.selected {
+border-color: #a9bea0;
+background: #f2f6ee;
+}
+.dialog-role-option b {
+color: var(--green);
+font-size: var(--font-size-medium);
+}
+.dialog-role-register {
+border-color: #c9d8bd;
+background: #edf3e8;
+color: var(--green-dark);
+}
+.login-dialog .dialog-info {
+margin: 14px 0;
+}
+.login-dialog .dialog-done {
+margin-top: 2px;
+}
+
+/* 09. Dialogs and responsive layouts */
+.login-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 35px;
+  border: 1px solid #e5e9e2;
+  border-radius: 13px;
+  background: #fffefa;
+  color: var(--ink);
+  box-shadow: 0 30px 100px rgba(16,43,33,.3);
+}
+.login-dialog::backdrop {
+  background: rgba(21,42,30,.52);
+  backdrop-filter: blur(4px);
+}
+.dialog-close-form {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+.dialog-close {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #e8ebe4;
+  border-radius: 50%;
+  background: white;
+  color: #6b796b;
+  font-size: var(--font-size-card-title);
+  cursor: pointer;
+}
+.dialog-mark {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+  border-radius: 11px;
+  background: var(--green-dark);
+  color: #d9e8b3;
+  font: 800 var(--font-size-card-title) 'Manrope', sans-serif;
+}
+.login-dialog h2 {
+  margin: 12px 0;
+  font: 700 var(--font-size-subtitle)/1.1 'Manrope', sans-serif;
+  letter-spacing: -1.5px;
+}
+.login-dialog h2 em {
+  color: var(--green);
+  font: 400 italic var(--font-size-subtitle) Georgia, serif;
+}
+.login-dialog > p {
+  color: #788279;
+  font-size: var(--font-size-small);
+  line-height: 1.7;
+}
+.dialog-info {
+  display: flex;
+  gap: 11px;
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: #edf2e8;
+  color: #57754f;
+}
+.dialog-info > span:first-child {
+  font-size: var(--font-size-card-title);
+}
+.dialog-info b, .dialog-info small {
+  display: block;
+}
+.dialog-info b {
+  font-size: var(--font-size-caption);
+}
+.dialog-info small {
+  margin-top: 4px;
+  color: #788678;
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+}
+.dialog-done {
+  width: 100%;
+  min-height: 43px;
+}
+

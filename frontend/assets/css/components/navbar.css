@@ -1,0 +1,68 @@
+/* 03. Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(32, 54, 40, .08);
+  background: rgba(248, 249, 244, .92);
+  backdrop-filter: blur(18px);
+}
+.header-inner {
+  width: min(var(--content-width), calc(100% - var(--page-gutter) - var(--page-gutter)));
+  height: var(--header-height);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-dark);
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.brand-mark svg {
+  width: 100%;
+  color: var(--green);
+}
+.brand-name {
+  font: 800 var(--font-size-card-title)/1 'Manrope', sans-serif;
+  letter-spacing: -.9px;
+}
+.brand-name span {
+  color: #84a756;
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  margin-left: auto;
+}
+.primary-nav a, .login-link {
+  color: #536057;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  transition: color .2s ease;
+}
+.primary-nav a:hover, .login-link:hover {
+  color: var(--green);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.login-link span {
+  color: #8da165;
+  margin-left: 4px;
+}
+.menu-toggle {
+  display: none;
+}
