@@ -1,0 +1,116 @@
+<section class="dashboard-page" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY OVERVIEW</p>
+      <h1 id="page-title">Good morning, Maria <i class="bi bi-sun-fill greeting-icon" aria-hidden="true"></i></h1>
+      <p class="page-subtitle" data-community-welcome>A quick look at your community.</p>
+      <p class="page-subtitle"><span data-community-name>Aster Grove Residences</span> · <time datetime="2026-12-06">Sunday, December 6, 2026</time></p>
+    </div>
+    <div class="heading-actions">
+      <button class="btn btn-outline-secondary" type="button" data-toast="Dashboard report preview is ready."><i class="bi bi-download me-2" aria-hidden="true"></i>Export report</button>
+      <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#announcement-modal"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>New announcement</button>
+    </div>
+  </div>
+
+  <div class="row g-3 g-xl-4 stat-grid" aria-label="Community statistics">
+    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+      <div class="stat-top"><span class="stat-icon stat-icon-blue"><i class="bi bi-people" aria-hidden="true"></i></span><span class="stat-change positive"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 4.8%</span></div>
+      <p class="stat-label">Total residents</p><div class="stat-value">1,284</div><p class="stat-foot">Across 642 active households</p>
+    </div></article></div>
+    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+      <div class="stat-top"><span class="stat-icon stat-icon-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><span class="stat-attention">18% outstanding</span></div>
+      <p class="stat-label">Outstanding dues</p><div class="stat-value">₱ 184,200</div><p class="stat-foot">Across 116 household accounts</p>
+    </div></article></div>
+    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+      <div class="stat-top"><span class="stat-icon stat-icon-violet"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span><span class="stat-neutral">This month</span></div>
+      <p class="stat-label">Reservations this month</p><div class="stat-value">36</div><p class="stat-foot">5 reservations coming up</p>
+    </div></article></div>
+    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+      <div class="stat-top"><span class="stat-icon stat-icon-amber"><i class="bi bi-inbox" aria-hidden="true"></i></span><span class="stat-attention">3 new today</span></div>
+      <p class="stat-label">Open concerns</p><div class="stat-value">08</div><p class="stat-foot">2 requests are marked urgent</p>
+    </div></article></div>
+  </div>
+
+  <div class="row g-3 g-xl-4 dashboard-middle">
+    <div class="col-12 col-xl-8">
+      <section class="card chart-card h-100" aria-labelledby="collection-title">
+        <div class="card-header panel-header">
+          <div><h2 id="collection-title">Financial collection overview</h2><p>Monthly dues collected compared with outstanding balances</p></div>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span data-chart-year-label>2026</span></button>
+            <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" type="button" data-chart-year="2026">2026</button></li><li><button class="dropdown-item" type="button" data-chart-year="2025">2025</button></li></ul>
+          </div>
+        </div>
+        <div class="card-body chart-body"><div class="chart-summary"><strong>₱ 842,600</strong><span class="positive"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 8.2%</span><small>collected this month</small></div><div class="chart-wrap"><canvas id="dues-chart" role="img" aria-label="Chart comparing monthly dues collected and outstanding balances"></canvas></div></div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-4">
+      <section class="card collection-card h-100" aria-labelledby="collection-status-title">
+        <div class="card-header panel-header"><div><h2 id="collection-status-title">This month’s dues</h2><p>Collection status for November</p></div><i class="bi bi-pie-chart text-primary fs-5" aria-hidden="true"></i></div>
+        <div class="card-body collection-breakdown">
+          <div class="collection-total"><strong>₱ 1,026,800</strong><span>Total billed</span></div>
+          <div class="collection-progress" role="progressbar" aria-label="Dues collection completion" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <div class="collection-progress-label"><span>82% collected</span><strong>₱ 842,600</strong></div>
+          <div class="collection-progress-label outstanding-label"><span>Outstanding</span><strong>₱ 184,200</strong></div>
+          <button class="btn btn-outline-secondary w-100 mt-3" type="button" data-module-link="financial">Open dues management <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card quick-actions-card" aria-labelledby="quick-actions-title">
+    <div class="card-header panel-header"><div><h2 id="quick-actions-title">Quick actions</h2><p>Common tasks for your community team</p></div></div>
+    <div class="card-body pt-0"><div class="row g-2 g-lg-3 quick-action-grid">
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="residents"><span class="quick-action-icon tint-blue"><i class="bi bi-person-plus" aria-hidden="true"></i></span><span>Register resident</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="financial"><span class="quick-action-icon tint-teal"><i class="bi bi-cash-coin" aria-hidden="true"></i></span><span>Record payment</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-bs-toggle="modal" data-bs-target="#announcement-modal"><span class="quick-action-icon tint-amber"><i class="bi bi-megaphone" aria-hidden="true"></i></span><span>Post announcement</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="concerns"><span class="quick-action-icon tint-rose"><i class="bi bi-cone-striped" aria-hidden="true"></i></span><span>Review concern</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="reservations"><span class="quick-action-icon tint-violet"><i class="bi bi-calendar-plus" aria-hidden="true"></i></span><span>Reserve facility</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="visitors"><span class="quick-action-icon tint-sand"><i class="bi bi-person-walking" aria-hidden="true"></i></span><span>Register visitor</span></button></div>
+    </div></div>
+  </section>
+
+  <div class="row g-3 g-xl-4 dashboard-bottom">
+    <div class="col-12 col-xl-4">
+      <section class="card dashboard-panel h-100" aria-labelledby="announcements-title">
+        <div class="card-header panel-header"><div><h2 id="announcements-title">Latest announcements</h2><p>Recent community updates</p></div><button class="btn btn-link btn-sm fw-semibold p-0" type="button" data-module-link="announcements">View all</button></div>
+        <div class="card-body update-list">
+          <article class="community-update"><span class="update-symbol update-symbol-blue"><i class="bi bi-droplet" aria-hidden="true"></i></span><div><span class="update-category">MAINTENANCE</span><h3>Water service advisory</h3><p>Scheduled maintenance on December 8, 9 AM–12 PM.</p><small>Posted 2 hours ago</small></div></article>
+          <article class="community-update"><span class="update-symbol update-symbol-teal"><i class="bi bi-calendar-event" aria-hidden="true"></i></span><div><span class="update-category">COMMUNITY EVENT</span><h3>Holiday market this weekend</h3><p>Join your neighbors at the clubhouse this Saturday.</p><small>Posted yesterday</small></div></article>
+        </div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-4">
+      <section class="card dashboard-panel h-100" aria-labelledby="pending-requests-title">
+        <div class="card-header panel-header"><div><h2 id="pending-requests-title">Pending concerns</h2><p>Items that may need your attention</p></div><button class="btn btn-link btn-sm fw-semibold p-0" type="button" data-module-link="concerns">View all</button></div>
+        <div class="card-body pending-list">
+          <button class="pending-item" type="button" data-module-link="concerns"><span class="pending-icon urgent"><i class="bi bi-lightning" aria-hidden="true"></i></span><span><strong>Streetlight out near Block 4</strong><small>James Reyes · Submitted 10:42 AM</small></span><span class="priority-pill">Urgent</span></button>
+          <button class="pending-item" type="button" data-module-link="concerns"><span class="pending-icon"><i class="bi bi-droplet" aria-hidden="true"></i></span><span><strong>Water leak on Pine Avenue</strong><small>Grace Santos · Submitted yesterday</small></span><span class="priority-pill priority-normal">Normal</span></button>
+          <button class="pending-item" type="button" data-module-link="concerns"><span class="pending-icon"><i class="bi bi-cone-striped" aria-hidden="true"></i></span><span><strong>Road repair request</strong><small>Marco Tan · Submitted Dec 3</small></span><span class="priority-pill priority-normal">Normal</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-4">
+      <section class="card dashboard-panel h-100" aria-labelledby="community-overview-title">
+        <div class="card-header panel-header"><div><h2 id="community-overview-title">Community overview</h2><p data-community-name>Aster Grove Residences</p></div><button class="icon-button" type="button" aria-label="Community settings" data-module-link="settings"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+        <div class="card-body community-overview">
+          <div class="community-banner"><span class="community-monogram" data-community-monogram>AG</span><img class="community-banner-logo" data-community-logo alt="" hidden><span><strong data-community-name>Aster Grove Residences</strong><small data-community-address>Nuvali, Santa Rosa, Laguna</small></span></div>
+          <div class="community-facts"><div><span>Properties</span><strong>720</strong></div><div><span>Households</span><strong>642</strong></div><div><span>Active residents</span><strong>1,284</strong></div><div><span>Community status</span><strong class="status-text-active"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Active</strong></div></div>
+          <button class="btn btn-outline-secondary w-100 mt-3" type="button" data-module-link="settings">Manage community profile</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card activity-card dashboard-activity" aria-labelledby="activity-title">
+    <div class="card-header panel-header"><div><h2 id="activity-title">Recent activity</h2><p>Latest updates from your community</p></div><button class="btn btn-link btn-sm fw-semibold p-0" type="button" data-module-link="reports">View activity log</button></div>
+    <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th scope="col">Resident</th><th scope="col">Activity</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead><tbody>
+      <tr data-activity-row><td><div class="resident-cell"><span class="avatar avatar-sand">JR</span><span><strong>James Reyes</strong><small>Block 12 · Lot 08</small></span></div></td><td>Reported a streetlight issue</td><td class="text-secondary">Today, 10:42 AM</td><td><span class="status-pill is-review">Under review</span></td></tr>
+      <tr data-activity-row><td><div class="resident-cell"><span class="avatar avatar-lavender">SC</span><span><strong>Sofia Cruz</strong><small>Block 04 · Lot 19</small></span></div></td><td>Paid monthly community dues</td><td class="text-secondary">Today, 9:18 AM</td><td><span class="status-pill is-paid">Paid</span></td></tr>
+      <tr data-activity-row><td><div class="resident-cell"><span class="avatar avatar-mint">MT</span><span><strong>Marco Tan</strong><small>Block 08 · Lot 03</small></span></div></td><td>Requested visitor gate pass</td><td class="text-secondary">Yesterday, 4:35 PM</td><td><span class="status-pill is-pending">Pending</span></td></tr>
+      <tr data-activity-row><td><div class="resident-cell"><span class="avatar avatar-rose">AL</span><span><strong>Anna Lim</strong><small>Block 02 · Lot 11</small></span></div></td><td>Registered a household member</td><td class="text-secondary">Yesterday, 2:10 PM</td><td><span class="status-pill is-complete">Approved</span></td></tr>
+      <tr data-activity-empty hidden><td colspan="4" class="empty-table-state">No recent activities match this search.</td></tr>
+    </tbody></table></div>
+  </section>
+  <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>All figures and resident activity shown here are fictional sample data for the frontend prototype.</p>
+</section>

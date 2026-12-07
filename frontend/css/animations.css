@@ -1,0 +1,261 @@
+/* 1. Global Transitions */
+.app-shell button:not(:disabled),
+.app-shell .btn:not(:disabled),
+.toast-container button:not(:disabled) {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.app-shell .form-control,
+.app-shell .form-select,
+.app-shell .form-check-input {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* 2. Page Animations */
+@keyframes kk-page-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kk-content-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#module-content.module-content-enter {
+  animation: kk-page-enter 340ms cubic-bezier(.2, .7, .25, 1) both;
+}
+
+#module-content.module-content-enter .stat-grid > [class*="col-"] {
+  animation: kk-content-rise 260ms ease-out both;
+}
+
+#module-content.module-content-enter .stat-grid > [class*="col-"]:nth-child(2) { animation-delay: 45ms; }
+#module-content.module-content-enter .stat-grid > [class*="col-"]:nth-child(3) { animation-delay: 90ms; }
+#module-content.module-content-enter .stat-grid > [class*="col-"]:nth-child(4) { animation-delay: 135ms; }
+#module-content.module-content-enter .chart-wrap { animation: kk-content-rise 320ms 100ms ease-out both; }
+
+.tab-pane.fade { transition: opacity 200ms ease; }
+.collapsing { transition-duration: 220ms; }
+
+/* 3. Button Animations */
+.app-shell .btn:not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell button:not(:disabled):not([aria-disabled="true"]):not(.btn-close):hover,
+.toast-container button:not(:disabled):not([aria-disabled="true"]):hover {
+  transform: translateY(-1px);
+}
+
+.app-shell .btn-primary:not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell .btn-success:not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell .btn-danger:not(:disabled):not([aria-disabled="true"]):hover {
+  box-shadow: 0 4px 10px rgba(18, 43, 77, .12);
+}
+
+.app-shell .btn-primary:not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(.96); }
+.app-shell .btn-success:not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell .btn-danger:not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(.97); }
+
+.app-shell .btn:active:not(:disabled):not([aria-disabled="true"]),
+.app-shell button:active:not(:disabled):not([aria-disabled="true"]),
+.toast-container button:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(.98);
+}
+
+.app-shell :is(.btn, button):disabled,
+.app-shell :is(.btn, button)[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.app-shell .icon-button:not(:disabled):hover {
+  box-shadow: 0 2px 6px rgba(18, 43, 77, .08);
+}
+
+.app-shell .is-loading {
+  pointer-events: none;
+  cursor: progress;
+  opacity: .8;
+}
+
+.app-shell .is-loading::after {
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  margin-left: .55em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: kk-spin 650ms linear infinite;
+  content: "";
+  vertical-align: -.1em;
+}
+
+/* 4. Sidebar Animations */
+.sidebar-link,
+.sidebar-subnav-link,
+.sidebar-group-chevron,
+.sidebar-help,
+.sidebar-profile .icon-button {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.sidebar.offcanvas { transition: transform 240ms ease-in-out; }
+
+.sidebar-subnav {
+  max-height: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  border-left-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  visibility: hidden;
+  transition:
+    max-height 220ms ease,
+    margin 220ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease,
+    visibility 0s linear 220ms;
+}
+
+.sidebar-subnav.is-open {
+  max-height: 420px;
+  margin-bottom: 0;
+  border-left-color: rgba(255,255,255,.16);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* 5. Card Animations */
+#module-content .card {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+#module-content .card:hover {
+  border-color: #D7E1F0;
+  box-shadow: 0 8px 22px rgba(18, 43, 77, .09);
+  transform: translateY(-2px);
+}
+
+/* 6. Table Animations */
+.app-shell .table tbody tr > * {
+  transition: background-color 150ms ease;
+}
+
+.app-shell .table tbody tr:not([hidden]):hover > * {
+  background-color: rgba(37, 99, 235, .035);
+}
+
+.app-shell .pagination .page-link {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.app-shell .pagination .page-link:active { transform: scale(.97); }
+.empty-table-state { animation: kk-content-rise 220ms ease-out both; }
+
+/* 7. Form Animations */
+.app-shell .form-control:focus,
+.app-shell .form-select:focus {
+  box-shadow: 0 0 0 .2rem rgba(37, 99, 235, .12);
+}
+
+.app-shell .form-check-input:checked { animation: kk-check-pop 140ms ease-out; }
+.app-shell .invalid-feedback:not(:empty),
+.app-shell .valid-feedback:not(:empty) { animation: kk-content-rise 180ms ease-out both; }
+
+/* 8. Modal Animations */
+.modal.fade .modal-dialog {
+  scale: .98;
+  transition: transform 240ms ease-out, scale 240ms ease-out;
+}
+
+.modal.show .modal-dialog { scale: 1; }
+.modal-backdrop.fade { transition: opacity 200ms ease; }
+
+/* 9. Dropdown Animations */
+@keyframes kk-dropdown-enter {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.dropdown-menu.show { animation: kk-dropdown-enter 180ms ease-out both; }
+.dropdown-item { transition: background-color 150ms ease, color 150ms ease; }
+.tooltip.fade { transition: opacity 150ms ease; }
+
+.topbar-actions [aria-label^="Notifications"]:hover .bi-bell {
+  transform: rotate(-7deg);
+  transition: transform 180ms ease;
+}
+
+.topbar-user > .bi-chevron-down { transition: transform 180ms ease; }
+.topbar-user[aria-expanded="true"] > .bi-chevron-down { transform: rotate(180deg); }
+
+/* 10. Toast Animations */
+@keyframes kk-toast-enter {
+  from { opacity: 0; translate: 14px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.toast.showing:not(.show) { animation: kk-toast-enter 220ms ease-out both; }
+.toast-container .toast { transition: opacity 180ms ease, translate 180ms ease; }
+.toast-container .toast:not(.show):not(.showing) { translate: 14px 0; }
+.toast-container .toast.show,
+.toast-container .toast.showing { translate: 0 0; }
+
+/* 11. Loading Animations */
+@keyframes kk-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes kk-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kk-check-pop {
+  50% { transform: scale(.92); }
+}
+
+.module-loading-skeleton { display: grid; gap: 18px; padding: 8px 0; }
+.module-loading-skeleton .skeleton-block {
+  min-height: 118px;
+  border-radius: .85rem;
+  background: linear-gradient(100deg, #EDF1F6 30%, #F7F9FC 48%, #EDF1F6 66%);
+  background-size: 200% 100%;
+  animation: kk-shimmer 1.25s ease-in-out infinite;
+}
+
+.module-loading-skeleton .skeleton-heading { min-height: 64px; }
+.module-loading-skeleton .skeleton-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.module-loading-skeleton .skeleton-grid .skeleton-block { min-height: 148px; }
+.module-loading-skeleton .skeleton-panel { min-height: 300px; }
+
+@media (max-width: 575.98px) {
+  .module-loading-skeleton .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .module-loading-skeleton .skeleton-grid .skeleton-block { min-height: 112px; }
+}
+
+/* 12. Accessibility and Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after,
+  .toast-container *,
+  .toast-container *::before,
+  .toast-container *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+}

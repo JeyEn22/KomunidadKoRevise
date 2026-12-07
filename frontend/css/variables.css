@@ -1,0 +1,20 @@
+:root {
+  --kk-navy: #12366A;
+  --kk-sidebar: var(--kk-navy);
+  --kk-blue: #2563EB;
+  --kk-teal: #16A085;
+  --kk-bg: #F4F7FB;
+  --kk-surface: #FFFFFF;
+  --kk-text: #172B4D;
+  --kk-muted: #64748B;
+  --kk-border: #E2E8F0;
+  --kk-green-soft: #E7F6F1;
+  --kk-blue-soft: #EDF3FF;
+  --kk-amber: #D97706;
+  --kk-amber-soft: #FFF4DB;
+  --kk-red: #DC2626;
+  --kk-shadow: 0 8px 26px rgba(18, 54, 106, .06);
+  --kk-sidebar-width: 264px;
+  --kk-radius: .7rem;
+  font-family: Inter, "Segoe UI", sans-serif;
+}

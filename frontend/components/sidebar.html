@@ -1,0 +1,128 @@
+<div class="sidebar-inner">
+  <h2 class="visually-hidden" id="sidebar-title">Community administration</h2>
+  <a class="brand-lockup" href="index.html" aria-label="KomunidadKo home">
+    <span class="brand-symbol"><i class="bi bi-houses-fill" aria-hidden="true"></i></span>
+    <span class="brand-name">komunidad<span>ko</span></span>
+  </a>
+  <span class="sidebar-role">COMMUNITY ADMIN</span>
+  <div class="dropdown">
+    <button class="community-switcher w-100 text-start" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <span class="avatar" data-community-monogram>AG</span>
+      <img class="community-switcher-logo" data-community-logo alt="" hidden>
+      <span class="community-switcher-copy"><strong>Aster Grove Residences</strong><small>Community workspace</small></span>
+      <i class="bi bi-chevron-expand small" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu w-100 mt-2">
+      <li><span class="dropdown-item-text small text-secondary">Demo workspaces</span></li>
+      <li><button class="dropdown-item" type="button" data-community-id="aster-grove" data-community="Aster Grove Residences" data-registered-address="Nuvali, Santa Rosa, Laguna">Aster Grove Residences</button></li>
+      <li><button class="dropdown-item" type="button" data-community-id="cedar-ridge" data-community="Cedar Ridge Village">Cedar Ridge Village</button></li>
+      <li><button class="dropdown-item" type="button" data-community-id="amihan-gardens" data-community="Amihan Gardens">Amihan Gardens</button></li>
+    </ul>
+  </div>
+
+  <p class="nav-caption">Workspace</p>
+  <nav class="sidebar-nav" aria-label="Community workspace">
+    <a class="sidebar-link active" href="#dashboard" data-module="dashboard" data-nav-route="dashboard" data-default-nav="true" aria-current="page"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> Dashboard</a>
+
+    <div class="sidebar-nav-group" data-sidebar-group-container="residents-properties">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="residents-properties" aria-expanded="false" aria-controls="sidebar-nav-residents-properties">
+        <i class="bi bi-houses" aria-hidden="true"></i><span>Residents &amp; Properties</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-residents-properties" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#residents/homeowners" data-module="residents" data-nav-route="residents/homeowners" data-default-nav="true"><i class="bi bi-people" aria-hidden="true"></i><span>Homeowners &amp; Residents</span></a>
+        <a class="sidebar-subnav-link" href="#residents/households" data-module="residents" data-nav-route="residents/households"><i class="bi bi-person-lines-fill" aria-hidden="true"></i><span>Households &amp; Tenants</span></a>
+        <a class="sidebar-subnav-link" href="#properties/records" data-module="properties" data-nav-route="properties/records" data-default-nav="true"><i class="bi bi-houses" aria-hidden="true"></i><span>Property Records</span></a>
+      </div>
+    </div>
+
+    <div class="sidebar-nav-group" data-sidebar-group-container="financial">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="financial" aria-expanded="false" aria-controls="sidebar-nav-financial">
+        <i class="bi bi-wallet2" aria-hidden="true"></i><span>Financial Management</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-financial" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#financial/dues" data-module="financial" data-nav-route="financial/dues" data-default-nav="true"><i class="bi bi-receipt" aria-hidden="true"></i><span>Association Dues &amp; Billing</span></a>
+        <a class="sidebar-subnav-link" href="#financial/payments" data-module="financial" data-nav-route="financial/payments"><i class="bi bi-cash-stack" aria-hidden="true"></i><span>Payment Records</span></a>
+        <a class="sidebar-subnav-link" href="#financial/expenses" data-module="financial" data-nav-route="financial/expenses"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Expenses &amp; Financial Summaries</span></a>
+        <a class="sidebar-subnav-link" href="#financial/delinquency" data-module="financial" data-nav-route="financial/delinquency"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>Delinquency Records</span></a>
+      </div>
+    </div>
+
+    <div class="sidebar-nav-group" data-sidebar-group-container="announcements-concerns">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="announcements-concerns" aria-expanded="false" aria-controls="sidebar-nav-announcements-concerns">
+        <i class="bi bi-megaphone" aria-hidden="true"></i><span>Announcements &amp; Concerns</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-announcements-concerns" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#announcements/notices" data-module="announcements" data-nav-route="announcements/notices" data-default-nav="true"><i class="bi bi-megaphone" aria-hidden="true"></i><span>Announcements</span></a>
+        <a class="sidebar-subnav-link" href="#concerns/maintenance" data-module="concerns" data-nav-route="concerns/maintenance" data-default-nav="true"><i class="bi bi-cone-striped" aria-hidden="true"></i><span>Maintenance Requests</span><span class="nav-count">8</span></a>
+        <a class="sidebar-subnav-link" href="#security/incidents" data-module="security" data-nav-route="security/incidents" data-default-nav="true"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Community Incident Reports</span></a>
+        <a class="sidebar-subnav-link" href="#waste/schedules" data-module="waste" data-nav-route="waste/schedules" data-default-nav="true"><i class="bi bi-recycle" aria-hidden="true"></i><span>Garbage Collection Schedules</span></a>
+      </div>
+    </div>
+
+    <div class="sidebar-nav-group" data-sidebar-group-container="reservations">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="reservations" aria-expanded="false" aria-controls="sidebar-nav-reservations">
+        <i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Facility Reservations</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-reservations" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#reservations/facilities" data-module="reservations" data-nav-route="reservations/facilities" data-default-nav="true"><i class="bi bi-building" aria-hidden="true"></i><span>Facilities &amp; Availability</span></a>
+        <a class="sidebar-subnav-link" href="#reservations/requests" data-module="reservations" data-nav-route="reservations/requests"><i class="bi bi-calendar2-plus" aria-hidden="true"></i><span>Reservation Requests</span></a>
+        <a class="sidebar-subnav-link" href="#reservations/records" data-module="reservations" data-nav-route="reservations/records"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Reservation Records</span></a>
+      </div>
+    </div>
+
+    <div class="sidebar-nav-group" data-sidebar-group-container="other-services">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="other-services" aria-expanded="false" aria-controls="sidebar-nav-other-services">
+        <i class="bi bi-grid" aria-hidden="true"></i><span>Other Services</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-other-services" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#visitors" data-module="visitors" data-nav-route="visitors" data-default-nav="true"><i class="bi bi-person-walking" aria-hidden="true"></i><span>Visitor Management</span></a>
+        <a class="sidebar-subnav-link" href="#security/guards" data-module="security" data-nav-route="security/guards"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Security &amp; Guards</span></a>
+        <a class="sidebar-subnav-link" href="#vehicles" data-module="vehicles" data-nav-route="vehicles" data-default-nav="true"><i class="bi bi-truck" aria-hidden="true"></i><span>Service Vehicles</span></a>
+        <a class="sidebar-subnav-link" href="#marketplace" data-module="marketplace" data-nav-route="marketplace" data-default-nav="true"><i class="bi bi-shop" aria-hidden="true"></i><span>Marketplace</span><span class="optional-label">Optional</span></a>
+      </div>
+    </div>
+  </nav>
+  <p class="nav-caption">Insights &amp; system</p>
+  <nav class="sidebar-nav" aria-label="Insights and system">
+    <div class="sidebar-nav-group" data-sidebar-group-container="reports">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="reports" aria-expanded="false" aria-controls="sidebar-nav-reports">
+        <i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Reports &amp; Analytics</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-reports" data-sidebar-subnav aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#reports/financial" data-module="reports" data-nav-route="reports/financial" data-default-nav="true"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Financial Reports</span></a>
+        <a class="sidebar-subnav-link" href="#reports/residents-properties" data-module="reports" data-nav-route="reports/residents-properties"><i class="bi bi-houses" aria-hidden="true"></i><span>Resident &amp; Property Reports</span></a>
+        <a class="sidebar-subnav-link" href="#reports/concerns-reservations" data-module="reports" data-nav-route="reports/concerns-reservations"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Concerns &amp; Reservation Reports</span></a>
+      </div>
+    </div>
+    <div class="sidebar-nav-group" data-sidebar-group-container="settings">
+      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="settings" aria-expanded="false" aria-controls="sidebar-nav-settings">
+        <i class="bi bi-gear" aria-hidden="true"></i><span>Community Settings</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
+      </button>
+      <div class="sidebar-subnav" id="sidebar-nav-settings" data-sidebar-subnav aria-label="Community settings" aria-hidden="true" inert>
+        <a class="sidebar-subnav-link" href="#settings/information" data-module="settings" data-nav-route="settings/information" data-settings-nav="information" data-default-nav="true"><i class="bi bi-building" aria-hidden="true"></i><span>Community Information</span></a>
+        <a class="sidebar-subnav-link" href="#settings/branding" data-module="settings" data-nav-route="settings/branding" data-settings-nav="branding"><i class="bi bi-palette" aria-hidden="true"></i><span>Customize Dashboard &amp; Branding</span></a>
+        <a class="sidebar-subnav-link" href="#settings/users" data-module="settings" data-nav-route="settings/users" data-settings-nav="users"><i class="bi bi-people" aria-hidden="true"></i><span>User Accounts &amp; Permissions</span></a>
+        <a class="sidebar-subnav-link" href="#settings/modules" data-module="settings" data-nav-route="settings/modules" data-settings-nav="modules"><i class="bi bi-grid" aria-hidden="true"></i><span>Module Configuration</span></a>
+        <a class="sidebar-subnav-link" href="#settings/financial" data-module="settings" data-nav-route="settings/financial" data-settings-nav="financial"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Financial Settings</span></a>
+        <a class="sidebar-subnav-link" href="#settings/facilities" data-module="settings" data-nav-route="settings/facilities" data-settings-nav="facilities"><i class="bi bi-building-gear" aria-hidden="true"></i><span>Facility Settings</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="sidebar-help w-100 text-start" type="button" data-toast="Help and support is a frontend placeholder.">
+      <i class="bi bi-life-preserver" aria-hidden="true"></i><span><strong>Help &amp; Support</strong><small>Browse help resources or contact support.</small></span>
+    </button>
+    <div class="sidebar-profile">
+      <span class="avatar">ML</span>
+      <span class="sidebar-profile-copy"><strong>Maria Lopez</strong><small>Community Admin</small></span>
+      <div class="dropdown">
+        <button class="icon-button" type="button" aria-label="Account options" data-bs-toggle="dropdown"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><button class="dropdown-item" type="button" data-toast="Profile settings are a prototype preview.">Profile settings</button></li>
+          <li><button class="dropdown-item" type="button" data-toast="Logout is a frontend placeholder.">Log out</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

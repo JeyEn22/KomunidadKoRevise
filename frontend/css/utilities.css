@@ -1,0 +1,4 @@
+.text-teal { color: var(--kk-teal) !important; }
+.bg-teal-soft { background: var(--kk-green-soft) !important; }
+.text-muted-kk { color: var(--kk-muted) !important; }
+.fs-meta { font-size: .75rem !important; }
