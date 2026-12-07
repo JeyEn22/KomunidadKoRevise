@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:backend|database|src|storage|templates|tools)(?:/|$) - [F,L,NC]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^$ public/ [L]
+RewriteRule ^(.*)$ public/$1 [L]

@@ -3,3 +3,4 @@
 !.env.example
 .neon
 node_modules/
+storage/private/
