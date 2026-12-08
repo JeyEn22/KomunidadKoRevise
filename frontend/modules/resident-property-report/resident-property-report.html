@@ -1,0 +1,306 @@
+<div data-module-view>
+  <section class="module-page module-page--resident-property-report resident-report-page" aria-labelledby="resident-report-title">
+    <div class="module-page-heading resident-report-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> INSIGHTS &amp; SYSTEM</p>
+        <h1 id="resident-report-title">Resident &amp; Property Report</h1>
+        <p>Generate and review resident, household, and property summaries.</p>
+      </div>
+      <label class="resident-report-role">
+        <span>Preview as</span>
+        <select class="form-select form-select-sm" aria-label="Preview as" data-report-role>
+          <option value="Community Admin">Community Admin</option>
+          <option value="Officer">Officer (Secretary)</option>
+          <option value="Security personnel">Security personnel</option>
+          <option value="Maintenance staff">Maintenance staff</option>
+          <option value="Resident">Resident</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="alert alert-warning resident-report-access" role="alert" data-report-access hidden>
+      You don't have access to resident and property reports.
+    </div>
+
+    <div data-report-content>
+      <nav class="resident-report-tabs" role="tablist" aria-label="Resident and property report types">
+        <button class="resident-report-tab active" type="button" role="tab" id="resident-tab-occupancy" aria-controls="resident-panel-occupancy" aria-selected="true" data-report-tab="occupancy">Occupancy summary</button>
+        <button class="resident-report-tab" type="button" role="tab" id="resident-tab-households" aria-controls="resident-panel-households" aria-selected="false" tabindex="-1" data-report-tab="households">Households and tenants</button>
+        <button class="resident-report-tab" type="button" role="tab" id="resident-tab-vacant" aria-controls="resident-panel-vacant" aria-selected="false" tabindex="-1" data-report-tab="vacant">Vacant properties</button>
+        <button class="resident-report-tab" type="button" role="tab" id="resident-panel-movement-tab" aria-controls="resident-panel-movement" aria-selected="false" tabindex="-1" data-report-tab="movement">Movement log</button>
+      </nav>
+
+      <section class="card resident-report-filter-card" aria-label="Report filters">
+        <form class="resident-report-filter-form" data-report-filter-form>
+          <label data-filter-asof>
+            <span>As of</span>
+            <input class="form-control" type="date" value="2026-12-08" aria-label="As of date" data-report-asof>
+          </label>
+          <label data-filter-block>
+            <span>Block</span>
+            <select class="form-select" aria-label="Block" data-report-block>
+              <option>All blocks</option>
+              <option>Blocks 01 to 04</option>
+              <option>Blocks 05 to 08</option>
+              <option>Blocks 09 to 12</option>
+            </select>
+          </label>
+          <label data-filter-occupancy>
+            <span>Occupancy type</span>
+            <select class="form-select" aria-label="Occupancy type" data-report-occupancy>
+              <option>All</option>
+              <option>Owner-occupied</option>
+              <option>Tenant-occupied</option>
+              <option>Vacant</option>
+            </select>
+          </label>
+          <div class="resident-report-filter-actions">
+            <button class="btn btn-primary" type="submit" data-generate-report>
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Generate report
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-pdf>
+              <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-csv>
+              <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>CSV
+            </button>
+          </div>
+        </form>
+        <div class="resident-report-filter-foot">
+          <span>Records are for HOA administration and do not establish legal ownership.</span>
+          <span class="resident-report-run-status" data-report-run-status role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div class="alert alert-warning resident-report-pending" data-pending-warning role="status" hidden></div>
+
+      <section class="resident-report-panel" id="resident-panel-occupancy" role="tabpanel" aria-labelledby="resident-tab-occupancy" data-report-panel="occupancy">
+        <div class="row g-3 module-summary-row resident-report-summary" data-occupancy-summary></div>
+        <div class="row g-3 resident-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card resident-report-card h-100" aria-labelledby="occupancy-block-title">
+              <header class="resident-report-card-header">
+                <div>
+                  <h2 id="occupancy-block-title">Occupancy by block</h2>
+                  <p>Aggregate property counts by recorded occupancy type.</p>
+                </div>
+                <a href="#properties/records">View in Property Records <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="table-responsive">
+                <table class="table resident-report-table mb-0" data-report-export-table="occupancy">
+                  <thead><tr><th scope="col">Block</th><th scope="col" class="text-end">Properties</th><th scope="col" class="text-end">Owner-occupied</th><th scope="col" class="text-end">Tenant-occupied</th><th scope="col" class="text-end">Vacant</th><th scope="col" class="text-end">Occupied rate</th></tr></thead>
+                  <tbody data-occupancy-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card resident-report-card h-100" aria-labelledby="occupancy-mix-title">
+              <header class="resident-report-card-header">
+                <div>
+                  <h2 id="occupancy-mix-title">Property occupancy mix</h2>
+                  <p>Share of reported properties by occupancy type.</p>
+                </div>
+              </header>
+              <div class="resident-occupancy-mix" data-occupancy-mix></div>
+            </section>
+          </div>
+        </div>
+        <section class="card resident-report-card resident-change-card" aria-labelledby="changes-period-title">
+          <header class="resident-report-card-header">
+            <div>
+              <h2 id="changes-period-title">Changes this period</h2>
+              <p>Administrative change totals for the selected block.</p>
+            </div>
+            <a href="#residents/households">View in Households &amp; Tenants <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </header>
+          <div class="table-responsive">
+            <table class="table resident-report-table mb-0" data-report-export-table="changes">
+              <thead><tr><th scope="col">Change</th><th scope="col" class="text-end">Count</th></tr></thead>
+              <tbody data-changes-rows></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="resident-report-panel" id="resident-panel-households" role="tabpanel" aria-labelledby="resident-tab-households" data-report-panel="households" hidden>
+        <div class="row g-3 module-summary-row resident-report-summary" data-households-summary></div>
+        <div class="row g-3 resident-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card resident-report-card h-100" aria-labelledby="households-block-title">
+              <header class="resident-report-card-header">
+                <div>
+                  <h2 id="households-block-title">Households by block</h2>
+                  <p>Aggregate household and tenant verification counts.</p>
+                </div>
+                <a href="#residents/households">View in Households &amp; Tenants <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="table-responsive">
+                <table class="table resident-report-table mb-0" data-report-export-table="households">
+                  <thead><tr><th scope="col">Block</th><th scope="col" class="text-end">Residents</th><th scope="col" class="text-end">Households</th><th scope="col" class="text-end">Tenant households</th><th scope="col" class="text-end">Average size</th><th scope="col" class="text-end">Pending tenant verification</th></tr></thead>
+                  <tbody data-households-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card resident-report-card h-100" aria-labelledby="occupant-roles-title">
+              <header class="resident-report-card-header">
+                <div>
+                  <h2 id="occupant-roles-title">Occupant roles</h2>
+                  <p>Counts by recorded property relationship.</p>
+                </div>
+              </header>
+              <div class="resident-role-list" data-occupant-roles></div>
+              <p class="resident-report-inline-note" data-role-note>Non-resident owner properties may be tenant-occupied or vacant.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="resident-report-panel" id="resident-panel-vacant" role="tabpanel" aria-labelledby="resident-tab-vacant" data-report-panel="vacant" hidden>
+        <div class="row g-3 module-summary-row resident-report-summary" data-vacant-summary>
+          <div class="col-12 col-sm-6 col-xl-4" data-vacant-total-card></div>
+          <div class="col-12 col-sm-6 col-xl-4" data-vacant-lots-card></div>
+          <div class="col-12 col-sm-6 col-xl-4" data-vacant-houses-card></div>
+        </div>
+        <section class="card resident-report-card" aria-labelledby="vacant-properties-title">
+          <header class="resident-report-card-header">
+            <div>
+              <h2 id="vacant-properties-title">Vacant properties</h2>
+              <p>For administrative monitoring and maintenance-related reporting.</p>
+            </div>
+          </header>
+          <div class="resident-report-toolbar">
+            <label class="module-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <span class="visually-hidden">Search coded property or status note</span>
+              <input class="form-control" type="search" placeholder="Search property or status note…" data-vacant-search>
+            </label>
+            <label class="resident-report-type-filter" data-vacant-type-filter>
+              <span class="visually-hidden">Filter by property type</span>
+              <select class="form-select" aria-label="Filter by property type" data-vacant-type>
+                <option>All types</option>
+                <option>Vacant lot</option>
+                <option>Vacant house</option>
+              </select>
+            </label>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-clear-vacant>
+              <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table resident-report-table mb-0" data-report-export-table="vacant">
+              <thead data-vacant-head><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Block</th><th scope="col">Status note</th><th scope="col">Linked maintenance request</th><th scope="col" class="text-end">Action</th></tr></thead>
+              <tbody data-vacant-rows></tbody>
+            </table>
+          </div>
+          <div class="resident-report-table-footer">
+            <span data-vacant-count></span>
+            <nav aria-label="Vacant property pages">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item"><button class="page-link" type="button" data-vacant-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+                <li class="page-item disabled"><span class="page-link" data-vacant-page>1 / 1</span></li>
+                <li class="page-item"><button class="page-link" type="button" data-vacant-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+              </ul>
+            </nav>
+          </div>
+          <p class="resident-report-table-note">Coded property records only. No owner or resident names are included.</p>
+        </section>
+      </section>
+
+      <section class="resident-report-panel" id="resident-panel-movement" role="tabpanel" aria-labelledby="resident-panel-movement-tab" data-report-panel="movement" hidden>
+        <section class="card resident-report-card" aria-labelledby="movement-log-title">
+          <header class="resident-report-card-header">
+            <div>
+              <h2 id="movement-log-title">Movement log</h2>
+              <p>Administrative changes by coded property; no resident names are shown.</p>
+            </div>
+            <a href="#residents/homeowners">View in Homeowners &amp; Residents <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </header>
+          <div class="resident-report-toolbar resident-movement-toolbar">
+            <label>
+              <span>Change type</span>
+              <select class="form-select" aria-label="Filter by change type" data-movement-type>
+                <option>All change types</option>
+                <option>New household</option>
+                <option>Move-out</option>
+                <option>Ownership change reported</option>
+                <option>Occupancy type change</option>
+              </select>
+            </label>
+            <label>
+              <span>From</span>
+              <input class="form-control" type="date" value="2026-11-01" aria-label="Movement date from" data-movement-from>
+            </label>
+            <label>
+              <span>To</span>
+              <input class="form-control" type="date" value="2026-12-08" aria-label="Movement date to" data-movement-to>
+            </label>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-clear-movement>
+              <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table resident-report-table mb-0" data-report-export-table="movement">
+              <thead><tr><th scope="col">Date</th><th scope="col">Change type</th><th scope="col">Property</th><th scope="col">Recorded by</th><th scope="col">Note</th></tr></thead>
+              <tbody data-movement-rows></tbody>
+            </table>
+          </div>
+          <div class="resident-report-table-footer">
+            <span data-movement-count></span>
+            <nav aria-label="Movement log pages">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item"><button class="page-link" type="button" data-movement-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+                <li class="page-item disabled"><span class="page-link" data-movement-page>1 / 1</span></li>
+                <li class="page-item"><button class="page-link" type="button" data-movement-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+      </section>
+
+      <footer class="card resident-report-footer" data-report-footer>
+        <div class="resident-report-footer-copy">
+          <p data-report-generated>Generated — · As of Dec 8, 2026 · Prepared by: Community Admin</p>
+          <p data-report-reviewed>Reviewed by: Pending</p>
+          <div class="resident-report-history" data-report-history hidden></div>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" type="button" data-mark-reviewed hidden>
+          <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Mark as reviewed
+        </button>
+      </footer>
+      <p class="resident-report-disclaimer">Aggregate administrative reference only. These records do not establish legal ownership or land title and do not include demographic breakdowns or population projections.</p>
+    </div>
+  </section>
+
+  <div class="offcanvas offcanvas-end resident-property-drawer" tabindex="-1" id="resident-property-drawer" aria-labelledby="resident-property-drawer-title">
+    <div class="offcanvas-header">
+      <div>
+        <p class="eyebrow mb-1">PROPERTY RECORD</p>
+        <h2 class="offcanvas-title" id="resident-property-drawer-title" data-property-detail-title>Vacant property</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" data-property-detail-body></div>
+  </div>
+
+  <div class="modal fade resident-report-review-modal" id="resident-report-review-modal" tabindex="-1" aria-labelledby="resident-report-review-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="resident-report-review-title">Mark report as reviewed?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2" data-review-confirm-copy>Confirm review of this resident and property report.</p>
+          <p class="small text-muted mb-0">The reviewed version will be retained. Regenerating this report creates a new version with its own audit history.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="button" data-confirm-review>Confirm review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

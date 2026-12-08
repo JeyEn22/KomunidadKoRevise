@@ -1,0 +1,182 @@
+<div data-module-view>
+  <section class="module-page module-page--polls" aria-labelledby="polls-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY COMMUNICATION</p>
+        <h1 id="polls-page-title">Resident Polls</h1>
+        <p>Gather resident preferences to guide community planning.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-poll-form>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Create poll
+      </button>
+    </div>
+
+    <div class="polls-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">Polls are advisory. Results guide planning, and formal decisions remain with the board and designated officers.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row polls-summary-row" aria-label="Poll summary">
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Open polls</span><strong data-poll-count="open">2</strong><small>Currently accepting responses</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Closed polls</span><strong data-poll-count="closed">5</strong><small>Community-wide total</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-violet"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Average response</span><strong data-poll-average>48%</strong><small>Community-wide total</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card polls-list-card" aria-labelledby="poll-history-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="poll-history-title">Poll history</h2><p>View open and closed polls, audiences, and results.</p></div>
+      </div>
+      <div class="module-toolbar polls-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search polls</span>
+          <input type="search" class="form-control" placeholder="Search poll question or audience…" data-poll-search>
+        </label>
+        <select class="form-select polls-status-filter" aria-label="Filter by poll status" data-poll-status>
+          <option value="All">All statuses</option><option>Open</option><option>Closed</option><option>Draft</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-poll-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+        <button class="btn btn-outline-primary btn-sm" type="button" data-poll-export>
+          <i class="bi bi-download me-1" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 polls-table">
+          <thead><tr>
+            <th scope="col"><button class="table-sort" type="button" data-poll-sort="question">Poll<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-poll-sort="audience">Audience<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-poll-sort="closingDate">Closing date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-poll-sort="responses">Responses<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-poll-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col" class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-poll-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-poll-result-count></span>
+        <nav aria-label="Poll history pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-poll-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+          <li class="page-item disabled"><span class="page-link" data-poll-page>1 / 1</span></li>
+          <li class="page-item"><button class="page-link" type="button" data-poll-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end poll-detail-drawer" tabindex="-1" id="poll-detail-drawer" aria-labelledby="poll-detail-title">
+      <div class="offcanvas-header poll-drawer-header">
+        <div class="poll-detail-identity" data-poll-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close poll details"></button>
+      </div>
+      <div class="offcanvas-body poll-drawer-body" data-poll-detail-body></div>
+    </aside>
+
+    <div class="modal fade polls-modal" id="poll-create-modal" tabindex="-1" aria-labelledby="poll-create-title" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <form class="modal-content" id="poll-form" novalidate>
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="poll-create-title">Create poll</h2><p class="text-secondary small mb-0 mt-1">Only authorized HOA personnel can publish polls. Polls are advisory; formal decisions remain with the board and designated officers.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="pollId" data-poll-id>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="poll-question">Question</label>
+              <textarea class="form-control" id="poll-question" name="question" rows="2" maxlength="180" required placeholder="What would you like residents to weigh in on?" aria-describedby="poll-question-error"></textarea>
+              <div class="invalid-feedback" id="poll-question-error" data-poll-error="question"></div>
+            </div>
+            <fieldset class="mb-3">
+              <legend class="form-label fw-semibold small">Response options <span class="text-secondary fw-normal">(2–6 options)</span></legend>
+              <div class="poll-option-list" data-poll-options>
+                <div class="poll-option-row"><label class="visually-hidden" for="poll-option-1">Option 1</label><input class="form-control" id="poll-option-1" name="options" maxlength="100" required placeholder="Option 1"><button class="btn btn-outline-secondary btn-sm" type="button" data-remove-option aria-label="Remove option 1"><i class="bi bi-x-lg" aria-hidden="true"></i><span class="visually-hidden">Remove</span></button></div>
+                <div class="poll-option-row"><label class="visually-hidden" for="poll-option-2">Option 2</label><input class="form-control" id="poll-option-2" name="options" maxlength="100" required placeholder="Option 2"><button class="btn btn-outline-secondary btn-sm" type="button" data-remove-option aria-label="Remove option 2"><i class="bi bi-x-lg" aria-hidden="true"></i><span class="visually-hidden">Remove</span></button></div>
+              </div>
+              <button class="btn btn-link btn-sm px-0 mt-2" type="button" data-add-option><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add option</button>
+              <div class="invalid-feedback d-block" data-poll-error="options" hidden></div>
+            </fieldset>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="poll-audience">Eligible audience</label>
+                <select class="form-select" id="poll-audience" name="audience" required aria-describedby="poll-audience-error">
+                  <option value="">Choose audience</option><option>All residents</option><option>Homeowners</option><option>Tenants</option><option>Specific block</option>
+                </select>
+                <div class="invalid-feedback" id="poll-audience-error" data-poll-error="audience"></div>
+              </div>
+              <div class="col-12 col-md-6" data-poll-block-wrap hidden>
+                <label class="form-label fw-semibold small" for="poll-block">Specific block</label>
+                <select class="form-select" id="poll-block" name="block"><option value="">Choose block</option><option>Block 04</option><option>Block 06</option><option>Block 09</option><option>Block 12</option></select>
+                <div class="invalid-feedback" data-poll-error="block"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="poll-closing-date">Closing date</label>
+                <input class="form-control" id="poll-closing-date" name="closingDate" type="date" required aria-describedby="poll-closing-error">
+                <div class="invalid-feedback" id="poll-closing-error" data-poll-error="closingDate"></div>
+              </div>
+            </div>
+            <fieldset class="poll-alert-options">
+              <legend>Optional announcement alert</legend>
+              <label class="form-check"><input class="form-check-input" type="checkbox" name="sendAlert" data-poll-send-alert><span class="form-check-label">Also send an announcement alert (SMS and email)</span></label>
+              <p class="mb-0">One-way alerts only. This frontend preview does not send messages or process replies.</p>
+            </fieldset>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary me-auto" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-outline-primary" data-poll-save-draft>Save draft</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1" aria-hidden="true"></i>Publish poll</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade polls-modal" id="poll-close-confirm-modal" tabindex="-1" aria-labelledby="poll-close-confirm-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="poll-close-confirm-title">Close poll now?</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancel closing poll"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0" data-poll-close-confirm-message>Residents will no longer be able to respond. Recorded responses will remain available.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep poll open</button>
+            <button type="button" class="btn btn-danger" data-confirm-close-poll>Close poll now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade polls-modal" id="resident-poll-preview-modal" tabindex="-1" aria-labelledby="resident-poll-preview-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <span class="poll-detail-kicker">Resident preview</span>
+              <h2 class="modal-title fs-5" id="resident-poll-preview-title">Preview as resident</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close resident preview"></button>
+          </div>
+          <div class="modal-body" data-resident-poll-preview></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

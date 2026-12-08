@@ -1,0 +1,75 @@
+<div data-community-settings-page>
+  <section class="module-page community-settings-page" aria-labelledby="community-settings-title">
+    <header class="module-page-heading community-settings-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> INSIGHTS &amp; SYSTEM</p>
+        <h1 id="community-settings-title">Community Settings</h1>
+        <p>Configure modules, roles, dues, and notifications for your community.</p>
+      </div>
+      <label class="community-settings-role">
+        <span>Preview as</span>
+        <select class="form-select form-select-sm" data-settings-role aria-label="Preview as">
+          <option>Community Admin</option>
+          <option>Officer</option>
+          <option>Treasurer</option>
+          <option>Auditor</option>
+          <option>Secretary</option>
+          <option>Security</option>
+          <option>Maintenance staff</option>
+          <option>Resident</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="alert alert-warning community-settings-access" role="alert" data-settings-access hidden>
+      You don't have access to community settings.
+    </div>
+
+    <div data-settings-content>
+      <nav class="community-settings-tabs" role="tablist" aria-label="Community settings sections">
+        <button class="community-settings-tab" type="button" role="tab" id="settings-tab-profile" aria-controls="settings-panel" aria-selected="false" tabindex="-1" data-settings-tab="profile">Community profile</button>
+        <button class="community-settings-tab active" type="button" role="tab" id="settings-tab-modules" aria-controls="settings-panel" aria-selected="true" data-settings-tab="modules">Modules and dashboard</button>
+        <button class="community-settings-tab" type="button" role="tab" id="settings-tab-users" aria-controls="settings-panel" aria-selected="false" tabindex="-1" data-settings-tab="users">Users and roles</button>
+        <button class="community-settings-tab" type="button" role="tab" id="settings-tab-finance" aria-controls="settings-panel" aria-selected="false" tabindex="-1" data-settings-tab="finance">Dues and finance</button>
+        <button class="community-settings-tab" type="button" role="tab" id="settings-tab-notifications" aria-controls="settings-panel" aria-selected="false" tabindex="-1" data-settings-tab="notifications">Notifications</button>
+        <button class="community-settings-tab" type="button" role="tab" id="settings-tab-privacy" aria-controls="settings-panel" aria-selected="false" tabindex="-1" data-settings-tab="privacy">Privacy and data</button>
+      </nav>
+      <section id="settings-panel" role="tabpanel" aria-labelledby="settings-tab-modules" data-settings-panel></section>
+      <p class="community-settings-note">Sample settings. Changes are saved in this browser only and are not saved to a database.</p>
+    </div>
+  </section>
+
+  <div class="modal fade" id="settings-confirm-modal" tabindex="-1" aria-labelledby="settings-confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="settings-confirm-title" data-confirm-title>Confirm change</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" data-confirm-message></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-confirm-action>Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="settings-editor-modal" tabindex="-1" aria-labelledby="settings-editor-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form data-editor-form>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="settings-editor-title" data-editor-title>Edit setting</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" data-editor-body></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

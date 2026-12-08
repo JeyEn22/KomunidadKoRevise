@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Activate owner account — KomunidadKo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <script src="activate.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="admin-brand" href="../" aria-label="KomunidadKo home">
+      <span class="admin-brand-mark" aria-hidden="true">k.</span>
+      <span>komunidad<span>ko</span></span>
+    </a>
+    <a class="admin-home-link" href="../">KomunidadKo home</a>
+  </header>
+  <main class="admin-shell">
+    <div id="activation-message" class="admin-message" role="alert" aria-live="assertive" hidden></div>
+    <section id="activation-panel" class="admin-auth-card" hidden>
+      <div class="eyebrow">Subdivision owner account</div>
+      <h1>Set your password.</h1>
+      <p id="activation-owner" class="admin-lede"></p>
+      <form id="activation-form" class="admin-form">
+        <label for="activation-password">Password</label>
+        <input id="activation-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <label for="activation-password-confirmation">Confirm password</label>
+        <input id="activation-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+        <button class="admin-button admin-button-primary" type="submit">Activate account</button>
+      </form>
+      <p class="admin-footnote">Use at least 12 characters. The activation link expires after 24 hours.</p>
+    </section>
+    <section id="activation-complete" class="admin-auth-card" hidden>
+      <div class="eyebrow">Account ready</div>
+      <h1>You’re all set.</h1>
+      <p class="admin-lede">Your owner account has been activated. You can now sign in.</p>
+      <a class="admin-button admin-button-primary activation-login-link" href="../account/">Go to sign in</a>
+    </section>
+  </main>
+</body>
+</html>

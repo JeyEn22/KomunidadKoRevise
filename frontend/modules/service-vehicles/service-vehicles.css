@@ -1,0 +1,100 @@
+.service-vehicles-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.service-vehicles-preview-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #718198;
+  font-size: .68rem;
+  white-space: nowrap;
+}
+
+.service-vehicles-preview-role select { width: auto; min-width: 220px; }
+.service-vehicles-info-banner { margin-bottom: 18px; }
+.service-vehicles-summary-row { margin-bottom: 18px; }
+.service-vehicles-summary-warning .module-summary-icon { background: #FFF4D6; color: #966000; }
+.service-vehicles-summary-row .tint-red { background: #FDECEC; color: #B33A3A; }
+.service-vehicles-list-card { overflow: hidden; }
+.service-vehicles-toolbar { align-items: center; }
+.service-vehicles-toolbar .module-search { width: min(300px, 100%); }
+.service-vehicles-filter { width: auto; min-width: 155px; min-height: 38px; font-size: .73rem; }
+.service-vehicles-table { min-width: 980px; }
+.service-vehicles-table th, .service-vehicles-table td { padding-right: .8rem; padding-left: .8rem; white-space: nowrap; }
+.service-vehicles-table .table-sort { text-transform: uppercase; }
+.service-vehicle-main-cell strong, .service-vehicle-main-cell small { display: block; }
+.service-vehicle-main-cell strong { color: #34445C; font-size: .71rem; font-weight: 650; }
+.service-vehicle-main-cell small { margin-top: 3px; color: #718198; font-size: .62rem; }
+.service-vehicle-assignee { color: #53657C; font-size: .7rem; }
+.service-vehicle-maintenance-cell strong, .service-vehicle-maintenance-cell small { display: block; }
+.service-vehicle-maintenance-cell strong { color: #34445C; font-size: .69rem; font-weight: 600; }
+.service-vehicle-maintenance-cell small { margin-top: 3px; color: #718198; font-size: .63rem; }
+.service-vehicle-status, .service-maintenance-status {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: .63rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.service-vehicle-status--in-service, .service-maintenance-status--done { background: #E7F6F1; color: #16835F; }
+.service-vehicle-status--under-maintenance { background: #FDECEC; color: #B33A3A; }
+.service-vehicle-status--out-of-service { background: #EEF2F7; color: #59677B; }
+.service-maintenance-status--scheduled { background: #EEF2F7; color: #59677B; }
+.service-maintenance-status--due-soon { background: #FFF4D6; color: #966000; }
+.service-maintenance-status--overdue { background: #FDECEC; color: #B33A3A; }
+.service-vehicle-detail-drawer { --bs-offcanvas-width: min(760px, 100vw); background: var(--kk-bg); }
+.service-vehicle-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.service-vehicle-detail-actions .btn { font-size: .68rem; }
+.service-vehicle-detail-section { margin-bottom: 14px; padding: 16px; border: 1px solid var(--kk-border); border-radius: 12px; background: var(--kk-surface); }
+.service-vehicle-detail-section h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; color: #34445C; font-size: .77rem; font-weight: 700; }
+.service-vehicle-detail-section h3 i { color: var(--kk-blue); }
+.service-vehicle-detail-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 18px; margin: 0; }
+.service-vehicle-detail-meta dt { margin-bottom: 3px; color: #718198; font-size: .62rem; font-weight: 600; }
+.service-vehicle-detail-meta dd { margin: 0; color: #34445C; font-size: .7rem; font-weight: 600; overflow-wrap: anywhere; }
+.service-vehicle-detail-wide { grid-column: 1 / -1; }
+.service-vehicle-documents { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.service-vehicle-documents li { display: flex; align-items: center; gap: 8px; color: #53657C; font-size: .68rem; }
+.service-vehicle-documents i { color: var(--kk-blue); }
+.service-vehicle-history-heading { margin: 14px 0 0; color: #718198; font-size: .64rem; font-weight: 650; }
+.service-vehicle-history { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.service-vehicle-history li { padding-left: 12px; border-left: 2px solid #DCE7F5; color: #53657C; font-size: .67rem; line-height: 1.5; }
+.service-vehicle-history strong { display: block; color: #34445C; font-size: .68rem; }
+.service-vehicle-maintenance-wrap { overflow-x: auto; }
+.service-vehicle-maintenance-table { min-width: 620px; }
+.service-vehicle-maintenance-table th, .service-vehicle-maintenance-table td { padding: .55rem .5rem; vertical-align: middle; font-size: .65rem; }
+.service-maintenance-task { color: #34445C; font-weight: 600; }
+.service-maintenance-note { display: block; margin-top: 3px; color: #718198; font-size: .6rem; white-space: normal; }
+.service-vehicle-maintenance-action { padding: .28rem .48rem; font-size: .62rem; }
+.service-vehicle-warning { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #F3C7C7; border-radius: 9px; background: #FFF8F8; color: #963737; font-size: .68rem; line-height: 1.5; }
+.service-vehicle-detail-note { margin: 12px 0 0; color: #718198; font-size: .65rem; line-height: 1.5; }
+.service-vehicles-form-error { color: #A63131; font-size: .7rem; line-height: 1.5; }
+.service-vehicles-form-error[hidden] { display: none !important; }
+.service-vehicle-empty-state { padding: 32px 16px !important; color: var(--kk-muted); text-align: center; }
+.service-vehicle-empty-state i, .service-vehicle-empty-state strong, .service-vehicle-empty-state span { display: block; }
+.service-vehicle-empty-state i { margin-bottom: 8px; font-size: 1.2rem; }
+.service-vehicle-empty-state strong { color: var(--kk-text); font-size: .8rem; }
+.service-vehicle-empty-state span { margin-top: 4px; font-size: .7rem; }
+
+@media (max-width: 767.98px) {
+  .service-vehicles-heading-actions { width: 100%; align-items: stretch; justify-content: space-between; }
+  .service-vehicles-preview-role { flex: 1; justify-content: space-between; }
+  .service-vehicles-preview-role select { flex: 1; min-width: 0; }
+  .service-vehicles-toolbar { align-items: stretch; }
+  .service-vehicles-toolbar .module-search { width: 100%; }
+  .service-vehicles-filter { flex: 1 1 165px; }
+}
+
+@media (max-width: 575.98px) {
+  .service-vehicles-heading-actions { flex-direction: column; }
+  .service-vehicles-heading-actions > .btn { align-self: flex-start; }
+  .service-vehicle-detail-meta { grid-template-columns: minmax(0, 1fr); }
+  .service-vehicle-detail-wide { grid-column: auto; }
+  .service-vehicle-detail-drawer .reservation-drawer-header, .service-vehicle-detail-drawer .reservation-drawer-body { padding-right: 16px; padding-left: 16px; }
+}

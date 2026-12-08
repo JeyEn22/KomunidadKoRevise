@@ -1,0 +1,61 @@
+.records-preview-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #718198;
+  font-size: .68rem;
+  white-space: nowrap;
+}
+
+.records-preview-role select { width: auto; min-width: 205px; }
+.records-info-banner { margin-bottom: 18px; }
+.records-summary-row { margin-bottom: 18px; }
+.records-usage-card { margin-bottom: 18px; overflow: hidden; }
+.records-usage-header { align-items: center; }
+.records-period-select select { width: auto; min-width: 160px; min-height: 36px; font-size: .72rem; }
+.records-usage-list { display: grid; gap: 13px; padding: 2px 20px 20px; }
+.records-usage-row { display: grid; grid-template-columns: minmax(125px, 175px) minmax(80px, 1fr) minmax(150px, 190px); align-items: center; gap: 14px; }
+.records-usage-label { color: #34445C; font-size: .72rem; font-weight: 650; }
+.records-usage-track { height: 9px; overflow: hidden; border-radius: 999px; background: #EDF2F8; }
+.records-usage-bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--kk-blue), #6D98F2); transition: width .2s ease; }
+.records-usage-value { color: #718198; font-size: .66rem; text-align: right; white-space: nowrap; }
+.records-list-card { overflow: hidden; }
+.records-toolbar { align-items: center; }
+.records-filter { width: auto; min-width: 142px; min-height: 38px; font-size: .72rem; }
+.records-toolbar .module-search { width: min(280px, 100%); }
+.records-table { min-width: 1060px; }
+.records-table th, .records-table td { padding-right: .8rem; padding-left: .8rem; white-space: nowrap; }
+.records-table .table-sort { text-transform: uppercase; }
+.records-main-cell strong, .records-main-cell small { display: block; }
+.records-main-cell strong { color: #34445C; font-size: .71rem; font-weight: 650; }
+.records-main-cell small { margin-top: 3px; color: #718198; font-size: .62rem; }
+.records-payment-badge { display: inline-flex; min-height: 24px; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: .63rem; font-weight: 650; line-height: 1.25; }
+.records-payment-badge--recorded { background: #E7F6F1; color: #16835F; }
+.records-payment-badge--not-recorded { background: #FFF4D6; color: #966000; }
+.records-payment-badge--not-applicable { background: #EEF2F7; color: #59677B; }
+.records-outcome { color: #53657C; font-size: .7rem; font-weight: 600; }
+.records-view-button { padding: .3rem .55rem; font-size: .68rem; }
+.records-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.records-detail-actions .btn { font-size: .68rem; }
+.records-warning { margin: 0; padding: 10px 12px; border: 1px solid #F1DDAF; border-radius: 9px; background: #FFFCF5; color: #875800; font-size: .68rem; line-height: 1.5; }
+.records-maintenance-link { margin-top: 10px; font-size: .68rem; }
+.records-empty-state { padding: 32px 16px !important; color: var(--kk-muted); text-align: center; }
+.records-empty-state i, .records-empty-state strong, .records-empty-state span { display: block; }
+.records-empty-state i { margin-bottom: 8px; font-size: 1.2rem; }
+.records-empty-state strong { color: var(--kk-text); font-size: .8rem; }
+.records-empty-state span { margin-top: 4px; font-size: .7rem; }
+
+@media (max-width: 767.98px) {
+  .records-preview-role { width: 100%; justify-content: space-between; }
+  .records-preview-role select { flex: 1; }
+  .records-filter { flex: 1 1 170px; }
+  .records-toolbar .module-search { width: 100%; }
+  .records-usage-row { grid-template-columns: minmax(100px, 130px) minmax(60px, 1fr); gap: 8px 12px; }
+  .records-usage-value { grid-column: 2; text-align: left; }
+}
+
+@media (max-width: 575.98px) {
+  .records-usage-header { align-items: flex-start; flex-direction: column; }
+  .records-period-select, .records-period-select select { width: 100%; }
+  .records-usage-list { padding-right: 15px; padding-left: 15px; }
+}

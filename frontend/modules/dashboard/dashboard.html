@@ -8,7 +8,7 @@
     </div>
     <div class="heading-actions">
       <button class="btn btn-outline-secondary" type="button" data-toast="Dashboard report preview is ready."><i class="bi bi-download me-2" aria-hidden="true"></i>Export report</button>
-      <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#announcement-modal"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>New announcement</button>
+      <button class="btn btn-primary" type="button" data-open-announcement><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>New announcement</button>
     </div>
   </div>
 
@@ -17,22 +17,22 @@
       <div class="stat-top"><span class="stat-icon stat-icon-blue"><i class="bi bi-people" aria-hidden="true"></i></span><span class="stat-change positive"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 4.8%</span></div>
       <p class="stat-label">Total residents</p><div class="stat-value">1,284</div><p class="stat-foot">Across 642 active households</p>
     </div></article></div>
-    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+    <div class="col-12 col-sm-6 col-xl-3" data-dashboard-widget="collectionsSummary"><article class="card stat-card h-100"><div class="card-body">
       <div class="stat-top"><span class="stat-icon stat-icon-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><span class="stat-attention">18% outstanding</span></div>
       <p class="stat-label">Outstanding dues</p><div class="stat-value">₱ 184,200</div><p class="stat-foot">Across 116 household accounts</p>
     </div></article></div>
-    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+    <div class="col-12 col-sm-6 col-xl-3" data-dashboard-widget="upcomingReservations"><article class="card stat-card h-100"><div class="card-body">
       <div class="stat-top"><span class="stat-icon stat-icon-violet"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span><span class="stat-neutral">This month</span></div>
       <p class="stat-label">Reservations this month</p><div class="stat-value">36</div><p class="stat-foot">5 reservations coming up</p>
     </div></article></div>
-    <div class="col-12 col-sm-6 col-xl-3"><article class="card stat-card h-100"><div class="card-body">
+    <div class="col-12 col-sm-6 col-xl-3" data-dashboard-widget="openConcerns"><article class="card stat-card h-100"><div class="card-body">
       <div class="stat-top"><span class="stat-icon stat-icon-amber"><i class="bi bi-inbox" aria-hidden="true"></i></span><span class="stat-attention">3 new today</span></div>
       <p class="stat-label">Open concerns</p><div class="stat-value">08</div><p class="stat-foot">2 requests are marked urgent</p>
     </div></article></div>
   </div>
 
   <div class="row g-3 g-xl-4 dashboard-middle">
-    <div class="col-12 col-xl-8">
+    <div class="col-12 col-xl-8" data-dashboard-widget="collectionsSummary">
       <section class="card chart-card h-100" aria-labelledby="collection-title">
         <div class="card-header panel-header">
           <div><h2 id="collection-title">Financial collection overview</h2><p>Monthly dues collected compared with outstanding balances</p></div>
@@ -44,7 +44,7 @@
         <div class="card-body chart-body"><div class="chart-summary"><strong>₱ 842,600</strong><span class="positive"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> 8.2%</span><small>collected this month</small></div><div class="chart-wrap"><canvas id="dues-chart" role="img" aria-label="Chart comparing monthly dues collected and outstanding balances"></canvas></div></div>
       </section>
     </div>
-    <div class="col-12 col-xl-4">
+    <div class="col-12 col-xl-4" data-dashboard-widget="collectionsSummary">
       <section class="card collection-card h-100" aria-labelledby="collection-status-title">
         <div class="card-header panel-header"><div><h2 id="collection-status-title">This month’s dues</h2><p>Collection status for November</p></div><i class="bi bi-pie-chart text-primary fs-5" aria-hidden="true"></i></div>
         <div class="card-body collection-breakdown">
@@ -59,19 +59,19 @@
   </div>
 
   <section class="card quick-actions-card" aria-labelledby="quick-actions-title">
-    <div class="card-header panel-header"><div><h2 id="quick-actions-title">Quick actions</h2><p>Common tasks for your community team</p></div></div>
+    <div class="card-header panel-header"><div><h2 id="quick-actions-title">Quick actions</h2><p>Common tasks for your community team</p></div><small class="dashboard-preview-role" data-dashboard-preview-role hidden></small></div>
     <div class="card-body pt-0"><div class="row g-2 g-lg-3 quick-action-grid">
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="residents"><span class="quick-action-icon tint-blue"><i class="bi bi-person-plus" aria-hidden="true"></i></span><span>Register resident</span></button></div>
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="financial"><span class="quick-action-icon tint-teal"><i class="bi bi-cash-coin" aria-hidden="true"></i></span><span>Record payment</span></button></div>
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-bs-toggle="modal" data-bs-target="#announcement-modal"><span class="quick-action-icon tint-amber"><i class="bi bi-megaphone" aria-hidden="true"></i></span><span>Post announcement</span></button></div>
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="concerns"><span class="quick-action-icon tint-rose"><i class="bi bi-cone-striped" aria-hidden="true"></i></span><span>Review concern</span></button></div>
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="reservations"><span class="quick-action-icon tint-violet"><i class="bi bi-calendar-plus" aria-hidden="true"></i></span><span>Reserve facility</span></button></div>
-      <div class="col-6 col-md-4 col-xl-2"><button class="quick-action" type="button" data-module-link="visitors"><span class="quick-action-icon tint-sand"><i class="bi bi-person-walking" aria-hidden="true"></i></span><span>Register visitor</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="residents"><button class="quick-action" type="button" data-module-link="residents"><span class="quick-action-icon tint-blue"><i class="bi bi-person-plus" aria-hidden="true"></i></span><span>Register resident</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="financial"><button class="quick-action" type="button" data-module-link="financial"><span class="quick-action-icon tint-teal"><i class="bi bi-cash-coin" aria-hidden="true"></i></span><span>Record payment</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="announcements"><button class="quick-action" type="button" data-open-announcement><span class="quick-action-icon tint-amber"><i class="bi bi-megaphone" aria-hidden="true"></i></span><span>Post announcement</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="concerns"><button class="quick-action" type="button" data-module-link="concerns"><span class="quick-action-icon tint-rose"><i class="bi bi-cone-striped" aria-hidden="true"></i></span><span>Review concern</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="reservations"><button class="quick-action" type="button" data-module-link="reservations"><span class="quick-action-icon tint-violet"><i class="bi bi-calendar-plus" aria-hidden="true"></i></span><span>Reserve facility</span></button></div>
+      <div class="col-6 col-md-4 col-xl-2" data-quick-action-module="visitors"><button class="quick-action" type="button" data-module-link="visitors"><span class="quick-action-icon tint-sand"><i class="bi bi-person-walking" aria-hidden="true"></i></span><span>Register visitor</span></button></div>
     </div></div>
   </section>
 
   <div class="row g-3 g-xl-4 dashboard-bottom">
-    <div class="col-12 col-xl-4">
+    <div class="col-12 col-xl-3" data-dashboard-widget="latestAnnouncements">
       <section class="card dashboard-panel h-100" aria-labelledby="announcements-title">
         <div class="card-header panel-header"><div><h2 id="announcements-title">Latest announcements</h2><p>Recent community updates</p></div><button class="btn btn-link btn-sm fw-semibold p-0" type="button" data-module-link="announcements">View all</button></div>
         <div class="card-body update-list">
@@ -80,7 +80,7 @@
         </div>
       </section>
     </div>
-    <div class="col-12 col-xl-4">
+    <div class="col-12 col-xl-3" data-dashboard-widget="pendingApprovals">
       <section class="card dashboard-panel h-100" aria-labelledby="pending-requests-title">
         <div class="card-header panel-header"><div><h2 id="pending-requests-title">Pending concerns</h2><p>Items that may need your attention</p></div><button class="btn btn-link btn-sm fw-semibold p-0" type="button" data-module-link="concerns">View all</button></div>
         <div class="card-body pending-list">
@@ -90,12 +90,18 @@
         </div>
       </section>
     </div>
-    <div class="col-12 col-xl-4">
+    <div class="col-12 col-xl-3" data-dashboard-widget="visitorsToday">
+      <section class="card dashboard-panel h-100" aria-labelledby="visitors-today-title">
+        <div class="card-header panel-header"><div><h2 id="visitors-today-title">Visitors today</h2><p>Pre-registered and logged arrivals</p></div><i class="bi bi-person-walking text-primary fs-5" aria-hidden="true"></i></div>
+        <div class="card-body community-facts"><div><span>Expected</span><strong>12</strong></div><div><span>Checked in</span><strong>8</strong></div><div><span>Awaiting arrival</span><strong>4</strong></div><button class="btn btn-outline-secondary w-100 mt-2" type="button" data-module-link="visitors">Open visitor management</button></div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-3">
       <section class="card dashboard-panel h-100" aria-labelledby="community-overview-title">
         <div class="card-header panel-header"><div><h2 id="community-overview-title">Community overview</h2><p data-community-name>Aster Grove Residences</p></div><button class="icon-button" type="button" aria-label="Community settings" data-module-link="settings"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
         <div class="card-body community-overview">
           <div class="community-banner"><span class="community-monogram" data-community-monogram>AG</span><img class="community-banner-logo" data-community-logo alt="" hidden><span><strong data-community-name>Aster Grove Residences</strong><small data-community-address>Nuvali, Santa Rosa, Laguna</small></span></div>
-          <div class="community-facts"><div><span>Properties</span><strong>720</strong></div><div><span>Households</span><strong>642</strong></div><div><span>Active residents</span><strong>1,284</strong></div><div><span>Community status</span><strong class="status-text-active"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Active</strong></div></div>
+          <div class="community-facts"><div><span>Properties</span><strong>700</strong></div><div><span>Households</span><strong>642</strong></div><div><span>Active residents</span><strong>1,284</strong></div><div><span>Community status</span><strong class="status-text-active"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Active</strong></div></div>
           <button class="btn btn-outline-secondary w-100 mt-3" type="button" data-module-link="settings">Manage community profile</button>
         </div>
       </section>

@@ -30,6 +30,7 @@
 .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; padding: 18px 20px 14px; border-bottom: 0; background: transparent; }
 .panel-header h2 { margin: 0; color: var(--kk-text); font-size: .93rem; font-weight: 700; letter-spacing: -.025em; }
 .panel-header p { margin: 5px 0 0; color: #8996A8; font-size: .7rem; }
+.dashboard-preview-role { color: var(--kk-muted); font-size: .63rem; font-weight: 600; }
 .chart-card { min-height: 355px; }
 .chart-body { position: relative; min-height: 275px; padding: 0 20px 18px; }
 .chart-summary { position: absolute; z-index: 1; top: 2px; left: 20px; display: flex; align-items: baseline; gap: 8px; }

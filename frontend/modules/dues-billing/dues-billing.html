@@ -1,0 +1,209 @@
+<div data-module-view>
+  <section class="module-page module-page--dues-billing" aria-labelledby="dues-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> FINANCE &amp; COLLECTIONS</p>
+        <h1 id="dues-page-title">Association Dues &amp; Billing</h1>
+        <p>Set up dues, generate monthly billing, and track unpaid accounts.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-payment>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Record payment
+      </button>
+    </div>
+
+    <div class="row g-3 module-summary-row billing-summary-row" aria-label="Association dues summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Billed this month</span><strong>₱1,027,200</strong><small>November 2026 billing cycle</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Collected</span><strong>₱842,600</strong><small>82% of billed dues</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100">
+          <div class="card-body">
+            <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+            <span class="module-summary-label">Outstanding</span><strong>₱184,200</strong><small>116 household accounts</small>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 billing-summary-card--danger"><div class="card-body">
+          <span class="module-summary-icon tint-red"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Overdue accounts</span><strong>23</strong><small>Past the grace period</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card billing-cycle-card mb-3" aria-labelledby="billing-cycle-title">
+      <div class="billing-cycle-header">
+        <div>
+          <p class="eyebrow mb-1">MONTHLY COLLECTION</p>
+          <h2 id="billing-cycle-title">Billing cycle: November 2026</h2>
+        </div>
+        <div class="billing-cycle-actions">
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-open-reminders>
+            <i class="bi bi-bell me-1" aria-hidden="true"></i>Send reminders
+          </button>
+          <button class="btn btn-primary btn-sm" type="button" data-open-generate>
+            <i class="bi bi-lightning-charge me-1" aria-hidden="true"></i>Generate billing
+          </button>
+        </div>
+      </div>
+      <div class="billing-cycle-body">
+        <div class="billing-cycle-metrics" aria-label="Current dues setup">
+          <div><small>Monthly dues</small><strong data-setup-monthly-dues>₱2,400.00</strong></div>
+          <div><small>Due date</small><strong data-setup-due-day>Every 15th</strong></div>
+          <div><small>Grace period</small><strong data-setup-grace-days>5 days</strong></div>
+          <div><small>Late penalty</small><strong data-setup-penalty>2% per month</strong></div>
+        </div>
+        <button class="btn btn-link btn-sm billing-setup-edit" type="button" data-open-setup>
+          <i class="bi bi-sliders me-1" aria-hidden="true"></i>Edit dues setup
+        </button>
+      </div>
+      <p class="billing-cycle-note mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i><span data-cycle-due-note></span> Late penalties are added after the configured grace period.</p>
+    </section>
+
+    <section class="card module-list-card billing-records-card" aria-labelledby="billing-records-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="billing-records-title">Billing records</h2>
+          <p>Corrections must be recorded with a reason; balances are never silently changed.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-billing-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar billing-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search resident, invoice, or period</span>
+          <input type="search" class="form-control" placeholder="Search resident, invoice, period…" data-billing-search>
+        </label>
+        <select class="form-select module-status-filter" aria-label="Filter by payment status" data-billing-status>
+            <option>All</option>
+          <option>Paid</option>
+          <option>Unpaid</option>
+          <option>Partially paid</option>
+          <option>Overdue</option>
+          <option>Pending verification</option>
+        </select>
+        <select class="form-select billing-period-filter" aria-label="Filter by billing period" data-billing-period>
+          <option value="All periods">All periods</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-billing-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 billing-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="accountCode">Account<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="invoiceNo">Invoice no.<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="period">Billing period<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="amountDue">Amount due<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="amountPaid">Amount paid<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-billing-sort="status">Payment status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody data-billing-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-billing-result-count></span>
+        <nav aria-label="Billing records pages">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><button class="page-link" type="button" data-billing-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+            <li class="page-item disabled"><span class="page-link" data-billing-page>1 / 2</span></li>
+            <li class="page-item"><button class="page-link" type="button" data-billing-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end billing-detail-drawer" tabindex="-1" id="billing-detail-drawer" aria-labelledby="billing-detail-title">
+      <div class="offcanvas-header billing-drawer-header">
+        <div class="billing-drawer-identity" data-billing-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close billing details"></button>
+      </div>
+      <div class="offcanvas-body billing-drawer-body" data-billing-detail-body></div>
+    </aside>
+
+    <div class="modal fade dues-page-modal" id="dues-setup-modal" tabindex="-1" aria-labelledby="dues-setup-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="dues-setup-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="dues-setup-title">Edit dues setup</h2><p class="text-secondary small mb-0 mt-1">Changes apply to billing generated from now on.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label fw-semibold small" for="dues-monthly-amount">Monthly dues</label><input class="form-control" id="dues-monthly-amount" name="monthlyDues" type="number" min="0" step="0.01" required></div>
+            <div class="mb-3"><label class="form-label fw-semibold small" for="dues-due-day">Due date (day of month)</label><input class="form-control" id="dues-due-day" name="dueDay" type="number" min="1" max="28" required></div>
+            <div class="mb-3"><label class="form-label fw-semibold small" for="dues-grace-days">Grace period (days)</label><input class="form-control" id="dues-grace-days" name="graceDays" type="number" min="0" max="30" required></div>
+            <div><label class="form-label fw-semibold small" for="dues-penalty-rate">Late penalty (% per month)</label><input class="form-control" id="dues-penalty-rate" name="penaltyRate" type="number" min="0" max="100" step="0.01" required></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save setup</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade dues-page-modal" id="dues-generate-modal" tabindex="-1" aria-labelledby="dues-generate-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5" id="dues-generate-title">Generate November billing?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="mb-2">This will create bills for all active household accounts that do not yet have a November 2026 invoice.</p>
+            <p class="text-secondary small mb-0">Existing invoices will not be duplicated. In this frontend preview, generation uses the active sample accounts only.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-confirm-generate>Generate billing</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade dues-page-modal" id="dues-reminders-modal" tabindex="-1" aria-labelledby="dues-reminders-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5" id="dues-reminders-title">Send payment reminders?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">A reminder will be recorded for each sample account with an outstanding balance. No email or SMS will be sent from this prototype.</div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-confirm-reminders>Send reminders</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade dues-page-modal" id="dues-payment-modal" tabindex="-1" aria-labelledby="dues-payment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="dues-payment-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="dues-payment-title">Record payment</h2><p class="text-secondary small mb-0 mt-1" data-payment-invoice></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label fw-semibold small" for="payment-account">Account / invoice</label><select class="form-select" id="payment-account" name="recordId" required data-payment-account></select></div>
+            <div class="mb-3"><label class="form-label fw-semibold small" for="payment-amount">Amount</label><input class="form-control" id="payment-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+            <div class="mb-3"><label class="form-label fw-semibold small" for="payment-method">Payment method</label><select class="form-select" id="payment-method" name="method" required><option>Cash</option><option>GCash</option><option>Bank transfer</option></select></div>
+            <div class="mb-3"><label class="form-label fw-semibold small" for="payment-reference">Reference number</label><input class="form-control" id="payment-reference" name="reference" maxlength="80" required></div>
+            <div><label class="form-label fw-semibold small" for="payment-date">Payment date</label><input class="form-control" id="payment-date" name="date" type="date" required></div>
+            <p class="billing-modal-note mt-3 mb-0">A payment cannot exceed the remaining invoice balance. The change will be added to the audit trail.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save payment</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade dues-page-modal" id="dues-adjust-modal" tabindex="-1" aria-labelledby="dues-adjust-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="dues-adjust-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="dues-adjust-title">Adjust balance</h2><p class="text-secondary small mb-0 mt-1" data-adjust-invoice></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label fw-semibold small" for="adjust-amount">Adjustment amount</label><input class="form-control" id="adjust-amount" name="amount" type="number" step="0.01" required><div class="form-text">Use a positive amount to add a charge or a negative amount for a credit.</div></div>
+            <div><label class="form-label fw-semibold small" for="adjust-reason">Reason (required)</label><textarea class="form-control" id="adjust-reason" name="reason" rows="3" maxlength="300" required></textarea></div>
+            <p class="billing-modal-note mt-3 mb-0">The adjustment and its reason will be recorded in the audit trail.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save adjustment</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

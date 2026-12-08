@@ -1,34 +1,33 @@
 import { moduleCatalog } from './module-catalog.js';
-
-export const defaultTheme = Object.freeze({
-  primaryColor: '#2563EB',
-  secondaryColor: '#16A085',
-  sidebarColor: '#12366A',
-});
+import {
+  defaultTheme,
+  getCommunitySettings as readCommunitySettings,
+  isModuleEnabled,
+  registerCommunitySettings,
+  saveCommunitySettings as persistCommunitySettings,
+  setModuleEnabled as updateModuleSetting,
+  updateCommunitySettings,
+} from './settings.js';
 
 const communities = new Map();
-const settingsByCommunity = new Map();
-const enabledModulesByCommunity = new Map();
 let selectedCommunityId = 'aster-grove';
 
 function getSettingsRecord(communityId = selectedCommunityId) {
-  const record = settingsByCommunity.get(communityId);
-  if (!record) throw new Error(`Community settings are not initialized for "${communityId}".`);
-  return record;
+  const community = communities.get(communityId);
+  if (!community) throw new Error(`Community settings are not initialized for "${communityId}".`);
+  return readCommunitySettings(communityId, community);
 }
+
+function saveSettingsRecord(communityId, settings) {
+  return persistCommunitySettings(communityId, settings);
+}
+
+export { defaultTheme };
 
 export function registerCommunity({ id, name, address = '' }) {
   if (!id || !name) throw new Error('A community ID and name are required.');
   communities.set(id, { id, name, address });
-  if (!settingsByCommunity.has(id)) {
-    settingsByCommunity.set(id, {
-      information: { name, address, cityProvince: '' },
-      branding: null,
-      users: [],
-      financial: {},
-      facilities: [],
-    });
-  }
+  registerCommunitySettings({ id, name, address });
 }
 
 export function getCommunityIds() {
@@ -45,82 +44,114 @@ export function getSelectedCommunityId() {
 }
 
 export function getCommunitySettings(communityId = selectedCommunityId) {
-  return getSettingsRecord(communityId);
+  const settings = getSettingsRecord(communityId);
+  return {
+    ...settings,
+    information: {
+      name: settings.profile.communityName,
+      address: settings.profile.address,
+      cityProvince: settings.profile.cityProvince || '',
+    },
+    branding: settings.branding || null,
+    financial: {
+      ...settings.financial,
+      currency: 'PHP',
+      monthlyDues: settings.dues.monthlyAmount,
+      dueDay: Number(settings.dues.dueDate.match(/\d+/)?.[0] || 15),
+      gracePeriodDays: settings.dues.gracePeriodDays,
+      lateFee: 0,
+    },
+    facilities: settings.facilities || [],
+  };
 }
 
 export function getCommunityInformation(communityId = selectedCommunityId) {
-  return getSettingsRecord(communityId).information;
+  return getCommunitySettings(communityId).information;
 }
 
 export function getBranding(communityId = selectedCommunityId) {
   const settings = getSettingsRecord(communityId);
+  const branding = settings.branding || {};
   return {
-    communityName: settings.information.name,
-    logoDataUrl: settings.branding?.logoDataUrl || '',
-    browserTitle: settings.branding?.browserTitle || 'Community Dashboard | KomunidadKo',
-    welcomeMessage: settings.branding?.welcomeMessage || '',
-    primaryColor: settings.branding?.primaryColor || defaultTheme.primaryColor,
-    secondaryColor: settings.branding?.secondaryColor || defaultTheme.secondaryColor,
-    sidebarColor: settings.branding?.sidebarColor || defaultTheme.sidebarColor,
+    communityName: settings.profile.communityName,
+    logoDataUrl: settings.profile.logoDataUrl || branding.logoDataUrl || '',
+    browserTitle: branding.browserTitle || 'Community Dashboard | KomunidadKo',
+    welcomeMessage: branding.welcomeMessage || '',
+    primaryColor: branding.primaryColor || defaultTheme.primaryColor,
+    secondaryColor: branding.secondaryColor || defaultTheme.secondaryColor,
+    sidebarColor: branding.sidebarColor || defaultTheme.sidebarColor,
   };
 }
 
 export function saveCommunityInformation(information, communityId = selectedCommunityId) {
-  const settings = getSettingsRecord(communityId);
-  settings.information = { ...information };
-  if (settings.branding) settings.branding.communityName = information.name;
+  updateCommunitySettings(communityId, (settings) => {
+    settings.profile.communityName = information.name;
+    settings.profile.address = information.address;
+    settings.profile.cityProvince = information.cityProvince || '';
+  }, communities.get(communityId));
 }
 
 export function saveBranding(branding, communityId = selectedCommunityId) {
-  const settings = getSettingsRecord(communityId);
-  settings.information.name = branding.communityName;
-  settings.branding = { ...branding };
+  updateCommunitySettings(communityId, (settings) => {
+    settings.profile.communityName = branding.communityName;
+    settings.profile.logoDataUrl = branding.logoDataUrl || '';
+    settings.branding = { ...branding };
+  }, communities.get(communityId));
 }
 
 export function saveFinancialSettings(financial, communityId = selectedCommunityId) {
-  getSettingsRecord(communityId).financial = { ...financial };
+  updateCommunitySettings(communityId, (settings) => {
+    settings.financial = { ...financial };
+    settings.dues.monthlyAmount = Number(financial.monthlyDues || settings.dues.monthlyAmount);
+    settings.dues.gracePeriodDays = Number(financial.gracePeriodDays || 0);
+    settings.dues.dueDate = `Every ${Number(financial.dueDay || 15)}th`;
+  }, communities.get(communityId));
 }
 
 export function addCommunityUser(user, communityId = selectedCommunityId) {
-  getSettingsRecord(communityId).users.push({ ...user, id: crypto.randomUUID() });
+  updateCommunitySettings(communityId, (settings) => {
+    settings.users.push({ ...user, id: crypto.randomUUID(), status: 'Active', lastActive: '—' });
+  }, communities.get(communityId));
 }
 
 export function removeCommunityUser(userId, communityId = selectedCommunityId) {
-  const settings = getSettingsRecord(communityId);
-  settings.users = settings.users.filter((user) => user.id !== userId);
+  updateCommunitySettings(communityId, (settings) => {
+    const user = settings.users.find((item) => item.id === userId);
+    if (user) {
+      user.status = 'Disabled';
+      user.disabledReason = 'Disabled from community settings.';
+    }
+  }, communities.get(communityId));
 }
 
 export function addCommunityFacility(facility, communityId = selectedCommunityId) {
-  getSettingsRecord(communityId).facilities.push({ ...facility, id: crypto.randomUUID() });
+  updateCommunitySettings(communityId, (settings) => {
+    settings.facilities.push({ ...facility, id: crypto.randomUUID() });
+  }, communities.get(communityId));
 }
 
 export function removeCommunityFacility(facilityId, communityId = selectedCommunityId) {
-  const settings = getSettingsRecord(communityId);
-  settings.facilities = settings.facilities.filter((facility) => facility.id !== facilityId);
+  updateCommunitySettings(communityId, (settings) => {
+    settings.facilities = settings.facilities.filter((facility) => facility.id !== facilityId);
+  }, communities.get(communityId));
 }
 
 export function resetBranding(communityId = selectedCommunityId) {
-  const settings = getSettingsRecord(communityId);
-  settings.branding = null;
+  updateCommunitySettings(communityId, (settings) => {
+    settings.branding = null;
+    settings.profile.logoDataUrl = '';
+  }, communities.get(communityId));
 }
 
-export function getModuleEnabled(moduleId, communityId = selectedCommunityId) {
+export function getModuleEnabled(moduleId, communityId = selectedCommunityId, routeSection = '') {
   if (!moduleCatalog.some((module) => module.id === moduleId)) return false;
-  const enabledModules = enabledModulesByCommunity.get(communityId);
-  return enabledModules?.has(moduleId) ?? true;
+  return isModuleEnabled(moduleId, communityId, routeSection);
 }
 
 export function setModuleEnabled(moduleId, enabled, communityId = selectedCommunityId) {
   const module = moduleCatalog.find((item) => item.id === moduleId);
   if (!module || module.core) throw new Error(`Module "${moduleId}" cannot be configured here.`);
-
-  let enabledModules = enabledModulesByCommunity.get(communityId);
-  if (!enabledModules) {
-    enabledModules = new Set(moduleCatalog.map((item) => item.id));
-    enabledModulesByCommunity.set(communityId, enabledModules);
-  }
-  if (enabled) enabledModules.add(moduleId);
-  else enabledModules.delete(moduleId);
+  updateModuleSetting(moduleId, enabled, communityId);
 }
 
 export function notifyCommunityStateChanged() {

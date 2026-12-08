@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in — KomunidadKo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <script src="account.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="admin-brand" href="../" aria-label="KomunidadKo home">
+      <span class="admin-brand-mark" aria-hidden="true">k.</span>
+      <span>komunidad<span>ko</span></span>
+    </a>
+  </header>
+  <main class="admin-shell">
+    <div id="account-message" class="admin-message" role="alert" aria-live="assertive" hidden></div>
+    <section id="account-login-panel" class="admin-auth-card" hidden>
+      <div class="eyebrow">Community account</div>
+      <h1>Welcome back.</h1>
+      <p class="admin-lede">Sign in with the email and password you set when activating your community account.</p>
+      <form id="account-login-form" class="admin-form">
+        <label for="account-email">Email address</label>
+        <input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="account-password">Password</label>
+        <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="admin-button admin-button-primary" type="submit">Sign in</button>
+      </form>
+      <div id="account-google-divider" class="oauth-divider" hidden><span>or</span></div>
+      <a id="account-google-signin" class="admin-button admin-button-secondary google-signin" href="../api/google-oauth.php?action=start&amp;role=owner" hidden>Continue with Google</a>
+      <p class="admin-footnote">Owner accounts are available after registration review and activation.</p>
+    </section>
+    <section id="account-dashboard" class="admin-auth-card" hidden>
+      <div class="eyebrow">Community account</div>
+      <h1>You’re signed in.</h1>
+      <p id="account-identity" class="admin-lede"></p>
+      <p id="account-role" class="review-message"></p>
+      <button id="account-logout" class="admin-button admin-button-secondary" type="button">Sign out</button>
+    </section>
+  </main>
+</body>
+</html>

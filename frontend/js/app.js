@@ -1,10 +1,11 @@
 import { moduleCatalog } from '../modules/shared/module-catalog.js';
+import { isModuleEnabled } from '../modules/shared/settings.js';
 import {
   defaultTheme,
   getBranding,
   getCommunitySettings,
   getSelectedCommunityId,
-  getModuleEnabled,
+  notifyCommunityStateChanged,
   registerCommunity,
   selectCommunity,
 } from '../modules/shared/community-state.js';
@@ -20,15 +21,8 @@ const moduleLabels = Object.fromEntries([
   ...moduleCatalog.map((module) => [module.id, module.name]),
   ['settings', 'Community Settings'],
 ]);
-const settingsSections = {
-  information: 'Community Information',
-  branding: 'Customize Dashboard & Branding',
-  users: 'User Accounts & Permissions',
-  modules: 'Module Configuration',
-  financial: 'Financial Settings',
-  facilities: 'Facility Settings',
-};
 let activeModuleRequest = 0;
+let pendingAnnouncementComposer = false;
 
 async function loadFragment(path) {
   const response = await fetch(path);
@@ -101,14 +95,40 @@ function setActiveModule(moduleId, routeSection) {
 
   const currentPage = document.querySelector('[data-current-page]');
   if (currentPage) currentPage.textContent = moduleId === 'settings'
-    ? settingsSections[routeSection] || settingsSections.information
-    : moduleLabels[moduleId];
-  document.querySelectorAll('[data-settings-nav]').forEach((link) => {
-    const active = moduleId === 'settings' && link.dataset.settingsNav === routeSection;
-    link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
+    ? 'Community Settings'
+    : moduleId === 'reservations' && routeSection === 'requests'
+      ? 'Reservation Requests'
+    : moduleId === 'reservations' && routeSection === 'records'
+      ? 'Reservation Records'
+    : moduleId === 'reservations' && routeSection === 'facilities'
+      ? 'Facilities & Availability'
+    : moduleId === 'announcements' && routeSection === 'polls'
+      ? 'Resident Polls'
+    : moduleId === 'security' && routeSection === 'guards'
+      ? 'Security & Guard'
+    : moduleId === 'security' && routeSection === 'incidents'
+      ? 'Community Incident Reports'
+    : moduleId === 'waste' && routeSection === 'schedules'
+      ? 'Garbage Collection Schedules'
+    : moduleId === 'concerns' && routeSection === 'maintenance'
+      ? 'Maintenance Requests'
+    : moduleId === 'residents' && routeSection === 'households'
+      ? 'Households & Tenants'
+      : moduleId === 'financial' && routeSection === 'dues'
+        ? 'Association Dues & Billing'
+        : moduleId === 'financial' && routeSection === 'payments'
+          ? 'Payment Records'
+          : moduleId === 'financial' && routeSection === 'expenses'
+            ? 'Expenses & Financial Summaries'
+            : moduleId === 'financial' && routeSection === 'delinquency'
+              ? 'Delinquency Records'
+            : moduleId === 'reports' && routeSection === 'financial'
+              ? 'Financial Reports'
+              : moduleId === 'reports' && routeSection === 'residents-properties'
+                ? 'Resident & Property Report'
+                : moduleId === 'reports' && routeSection === 'concerns-reservations'
+                  ? 'Concerns & Reservations Report'
+                : moduleLabels[moduleId];
 }
 
 function updateCommunityChrome() {
@@ -150,7 +170,9 @@ function updateCommunityChrome() {
 function setSidebarModuleAccess() {
   document.querySelectorAll('.sidebar-nav [data-module]').forEach((link) => {
     const moduleId = link.dataset.module;
-    const enabled = moduleId === 'settings' || getModuleEnabled(moduleId);
+    const routeSection = link.dataset.navRoute.split('/')[1] || '';
+    const enabled = moduleId === 'settings'
+      || isModuleEnabled(moduleId, getSelectedCommunityId(), routeSection);
     link.hidden = !enabled;
   });
 
@@ -172,26 +194,61 @@ async function loadModule(moduleId, settingsSection = '') {
     history.replaceState(null, '', '#dashboard');
   }
 
-  if (moduleId === 'settings' && !Object.hasOwn(settingsSections, settingsSection)) {
-    settingsSection = 'information';
-    history.replaceState(null, '', '#settings/information');
-  }
-  if (moduleId !== 'dashboard' && moduleId !== 'settings' && !getModuleEnabled(moduleId)) {
+  if (moduleId !== 'dashboard' && moduleId !== 'settings'
+    && !isModuleEnabled(moduleId, getSelectedCommunityId(), settingsSection)) {
     moduleId = 'settings';
-    settingsSection = 'modules';
-    history.replaceState(null, '', '#settings/modules');
+    settingsSection = '';
+    history.replaceState(null, '', '#settings');
     showToast(`${moduleLabels[requestedModuleId] || 'This module'} is disabled for this community.`, 'warning');
   }
 
   const requestId = ++activeModuleRequest;
   const content = document.getElementById('module-content');
+  const viewId = moduleId === 'settings'
+    ? 'community-settings'
+    : moduleId === 'residents' && settingsSection === 'households'
+    ? 'tenants'
+    : moduleId === 'vehicles'
+      ? 'service-vehicles'
+    : moduleId === 'reports' && settingsSection === 'financial'
+      ? 'financial-reports'
+    : moduleId === 'reports' && settingsSection === 'residents-properties'
+      ? 'resident-property-report'
+    : moduleId === 'reports' && settingsSection === 'concerns-reservations'
+      ? 'concerns-reservations-report'
+    : moduleId === 'reservations' && settingsSection === 'requests'
+      ? 'reservation-requests'
+    : moduleId === 'reservations' && settingsSection === 'records'
+      ? 'reservation-records'
+    : moduleId === 'reservations' && settingsSection === 'facilities'
+      ? 'facilities'
+    : moduleId === 'announcements' && settingsSection === 'polls'
+      ? 'polls'
+    : moduleId === 'security' && settingsSection === 'guards'
+      ? 'security-guard'
+    : moduleId === 'security' && settingsSection === 'incidents'
+      ? 'incident-reports'
+    : moduleId === 'waste' && settingsSection === 'schedules'
+      ? 'garbage-schedules'
+    : moduleId === 'concerns' && settingsSection === 'maintenance'
+      ? 'maintenance-requests'
+    : moduleId === 'financial' && settingsSection === 'dues'
+      ? 'dues-billing'
+      : moduleId === 'financial' && settingsSection === 'payments'
+        ? 'payment-records'
+        : moduleId === 'financial' && settingsSection === 'expenses'
+          ? 'expenses-summaries'
+          : moduleId === 'financial' && settingsSection === 'delinquency'
+            ? 'delinquency-records'
+          : moduleId;
   content.classList.remove('module-content-enter');
+  if (viewId !== 'announcements') delete window.kkOpenAnnouncementComposer;
   content.innerHTML = '<div class="module-loading-skeleton" role="status" aria-label="Loading module"><span class="visually-hidden">Loading module…</span><div class="skeleton-block skeleton-heading"></div><div class="skeleton-grid"><div class="skeleton-block"></div><div class="skeleton-block"></div><div class="skeleton-block"></div><div class="skeleton-block"></div></div><div class="skeleton-block skeleton-panel"></div></div>';
   setActiveModule(moduleId, settingsSection);
   setSidebarOpen(false);
 
   try {
-    const stylesheetId = `module-stylesheet-${moduleId}`;
+    const stylesheetId = `module-stylesheet-${viewId}`;
     let stylesheetLoaded = Promise.resolve();
     let stylesheet = document.getElementById(stylesheetId);
     if (!stylesheet) {
@@ -200,15 +257,15 @@ async function loadModule(moduleId, settingsSection = '') {
       stylesheet.rel = 'stylesheet';
       stylesheetLoaded = new Promise((resolve, reject) => {
         stylesheet.onload = resolve;
-        stylesheet.onerror = () => reject(new Error(`Could not load modules/${moduleId}/${moduleId}.css.`));
+        stylesheet.onerror = () => reject(new Error(`Could not load modules/${viewId}/${viewId}.css.`));
       });
-      stylesheet.href = `modules/${moduleId}/${moduleId}.css`;
+      stylesheet.href = `modules/${viewId}/${viewId}.css`;
       document.head.append(stylesheet);
     }
 
     const [markup, module] = await Promise.all([
-      loadFragment(`modules/${moduleId}/${moduleId}.html`),
-      import(`../modules/${moduleId}/${moduleId}.js`),
+      loadFragment(`modules/${viewId}/${viewId}.html`),
+      import(`../modules/${viewId}/${viewId}.js`),
       stylesheetLoaded,
     ]);
     if (requestId !== activeModuleRequest) return;
@@ -217,6 +274,13 @@ async function loadModule(moduleId, settingsSection = '') {
     if (requestId === activeModuleRequest) {
       updateCommunityChrome();
       content.classList.add('module-content-enter');
+      window.setTimeout(() => {
+        if (requestId === activeModuleRequest) content.classList.remove('module-content-enter');
+      }, 450);
+      if (pendingAnnouncementComposer && viewId === 'announcements') {
+        pendingAnnouncementComposer = false;
+        window.kkOpenAnnouncementComposer?.();
+      }
     }
   } catch (error) {
     if (requestId !== activeModuleRequest) return;
@@ -239,6 +303,18 @@ function bindSharedInteractions() {
   });
 
   document.addEventListener('click', (event) => {
+    const announcementTrigger = event.target.closest('[data-open-announcement]');
+    if (announcementTrigger) {
+      event.preventDefault();
+      if (typeof window.kkOpenAnnouncementComposer === 'function') {
+        window.kkOpenAnnouncementComposer();
+      } else {
+        pendingAnnouncementComposer = true;
+        window.location.hash = '#announcements/notices';
+      }
+      return;
+    }
+
     const groupToggle = event.target.closest('[data-sidebar-group-toggle]');
     if (groupToggle) {
       const group = groupToggle.closest('[data-sidebar-group-container]');
@@ -261,20 +337,9 @@ function bindSharedInteractions() {
     const communityButton = event.target.closest('[data-community]');
     if (communityButton) {
       selectCommunity(communityButton.dataset.communityId);
-      updateCommunityChrome();
-      showToast(`${getCommunitySettings().information.name} selected. Preview settings are session-only.`);
+      notifyCommunityStateChanged();
+      showToast(`${getCommunitySettings().information.name} selected. Its settings are kept separately in this browser.`);
     }
-  });
-
-  document.addEventListener('submit', (event) => {
-    if (event.target.id !== 'announcement-form') return;
-    event.preventDefault();
-    const form = event.target;
-    if (!form.reportValidity()) return;
-    const title = new FormData(form).get('title');
-    bootstrap.Modal.getOrCreateInstance(document.getElementById('announcement-modal')).hide();
-    showToast(`Preview created: ${title}`);
-    form.reset();
   });
 
   document.querySelector('[data-global-search]').addEventListener('input', (event) => {
@@ -307,6 +372,12 @@ async function initializeApplication() {
     bindSharedInteractions();
     window.addEventListener('kkcommunitychange', updateCommunityChrome);
     window.addEventListener('kkmodulechange', setSidebarModuleAccess);
+    window.addEventListener('kksettingschange', (event) => {
+      if (event.detail?.communityId === getSelectedCommunityId()) updateCommunityChrome();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'komunidadko.community-settings.v1') updateCommunityChrome();
+    });
     updateCommunityChrome();
     window.addEventListener('hashchange', loadCurrentRoute);
     loadCurrentRoute();

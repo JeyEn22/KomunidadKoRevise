@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Administrator sign in — KomunidadKo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-main">Skip to content</a>
+  <header class="admin-header">
+    <a class="admin-brand" href="../" aria-label="KomunidadKo home">
+      <span class="admin-brand-mark" aria-hidden="true">k.</span>
+      <span>komunidad<span>ko</span></span>
+    </a>
+    <a class="admin-home-link" href="../">Back to KomunidadKo</a>
+  </header>
+
+  <main id="admin-main" class="admin-shell">
+    <div id="admin-message" class="admin-message" role="alert" aria-live="assertive" hidden></div>
+
+    <section id="admin-login-panel" class="admin-auth-card" aria-labelledby="admin-title" hidden>
+      <div class="eyebrow">Secure administrator access</div>
+      <h1 id="admin-title">Welcome back.</h1>
+      <p class="admin-lede">Sign in with your administrator email and password. We’ll send a one-time code to your email to verify it’s you.</p>
+      <form id="admin-login-form" class="admin-form">
+        <label for="admin-email">Administrator email</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="admin-button admin-button-primary" type="submit">Continue securely</button>
+      </form>
+      <div id="admin-google-divider" class="oauth-divider" hidden><span>or</span></div>
+      <a id="admin-google-signin" class="admin-button admin-button-secondary google-signin" href="../api/google-oauth.php?action=start&amp;role=admin" hidden>Continue with Google</a>
+      <p class="admin-footnote">Administrator accounts are provisioned locally. There is no public admin registration.</p>
+    </section>
+
+    <section id="admin-otp-panel" class="admin-auth-card" aria-labelledby="otp-title" hidden>
+      <div class="eyebrow">Email verification</div>
+      <h1 id="otp-title">Check your inbox.</h1>
+      <p id="otp-description" class="admin-lede">Enter the six-digit sign-in code we sent to your administrator email.</p>
+      <form id="admin-otp-form" class="admin-form">
+        <label for="admin-otp-code">Six-digit code</label>
+        <input id="admin-otp-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+        <button class="admin-button admin-button-primary" type="submit">Verify and sign in</button>
+      </form>
+      <div class="admin-auth-actions">
+        <button id="admin-resend-code" class="admin-text-button" type="button">Send a new code</button>
+        <button id="admin-change-account" class="admin-text-button" type="button">Use a different account</button>
+      </div>
+      <p class="admin-footnote">The code expires in five minutes. You can request a new code once the resend timer ends.</p>
+    </section>
+
+    <section id="admin-dashboard" class="admin-dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="admin-dashboard-header">
+        <div>
+          <div class="eyebrow">Administrator workspace</div>
+          <h1 id="dashboard-title">Registration review</h1>
+          <p id="admin-identity" class="admin-lede"></p>
+        </div>
+        <button id="admin-logout" class="admin-button admin-button-secondary" type="button">Sign out</button>
+      </div>
+
+      <div class="admin-queue-summary">
+        <div><strong id="registration-count">0</strong><span>registrations loaded</span></div>
+        <button id="refresh-applications" class="admin-button admin-button-secondary" type="button">Refresh queue</button>
+      </div>
+      <div id="applications-list" class="applications-list" aria-live="polite"></div>
+      <button id="load-more-applications" class="admin-button admin-button-secondary admin-load-more" type="button" hidden>
+        Load more registrations
+      </button>
+    </section>
+  </main>
+</body>
+</html>

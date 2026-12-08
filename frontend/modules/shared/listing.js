@@ -146,6 +146,7 @@ export function initializeListing(config) {
     const newRecord = Object.fromEntries(config.columns.map((column) => [column.key, values[column.key] || '—']));
     newRecord.secondary = values.secondary || 'Added just now';
     if (config.columns.some((column) => column.key === 'status') && !newRecord.status) newRecord.status = 'Pending';
+    if (config.onCreate?.(newRecord, values, form) === false) return;
     records.unshift(newRecord);
     search = '';
     searchInput.value = '';

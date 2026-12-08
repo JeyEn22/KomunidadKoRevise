@@ -1,3 +1,6 @@
+import { getSelectedCommunityId } from '../shared/community-state.js';
+import { getCommunitySettings, isDashboardWidgetEnabled, isModuleEnabled } from '../shared/settings.js';
+
 const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const collectionSets = {
   2026: {
@@ -60,8 +63,32 @@ function renderDuesChart(year = 2026) {
   });
 }
 
+function applyDashboardSettings() {
+  const communityId = getSelectedCommunityId();
+  const settings = getCommunitySettings(communityId);
+  const role = settings.dashboardPreviewRole || 'Admin';
+
+  document.querySelectorAll('[data-dashboard-widget]').forEach((widget) => {
+    widget.hidden = !isDashboardWidgetEnabled(widget.dataset.dashboardWidget, role, settings);
+  });
+  document.querySelectorAll('[data-quick-action-module]').forEach((action) => {
+    action.hidden = !isModuleEnabled(action.dataset.quickActionModule, communityId);
+  });
+
+  const roleLabel = document.querySelector('[data-dashboard-preview-role]');
+  if (roleLabel) {
+    roleLabel.textContent = `Dashboard preview · ${role}`;
+    roleLabel.hidden = false;
+  }
+  const chartCanvas = document.querySelector('#dues-chart');
+  const showCollections = isDashboardWidgetEnabled('collectionsSummary', role, settings);
+  if (showCollections && chartCanvas && !Chart.getChart(chartCanvas)) renderDuesChart();
+  if (!showCollections && chartCanvas) Chart.getChart(chartCanvas)?.destroy();
+  return showCollections;
+}
+
 export function initModule() {
-  renderDuesChart();
+  applyDashboardSettings();
   document.querySelectorAll('[data-chart-year]').forEach((button) => {
     button.addEventListener('click', () => {
       const year = Number(button.dataset.chartYear);
@@ -82,3 +109,6 @@ export function initModule() {
     if (emptyRow) emptyRow.hidden = visibleRows > 0;
   };
 }
+
+window.addEventListener('kksettingschange', applyDashboardSettings);
+window.addEventListener('kkcommunitychange', applyDashboardSettings);

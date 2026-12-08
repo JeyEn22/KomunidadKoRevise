@@ -10,9 +10,9 @@ const config = {
     { key: 'occupancy', label: 'Current occupancy' }, { key: 'sale', label: 'Sale / rental' }, { key: 'status', label: 'Property status' },
   ],
   summary: [
-    { label: 'Total properties', value: '720', note: 'Across 24 residential blocks', icon: 'bi-houses', tint: 'tint-blue' },
-    { label: 'Occupied', value: '642', note: '89% occupancy', icon: 'bi-house-check', tint: 'tint-teal' },
-    { label: 'Vacant / maintenance', value: '78', note: '6 under maintenance', icon: 'bi-house-exclamation', tint: 'tint-amber' },
+    { label: 'Total properties', value: '700', note: 'Across 24 residential blocks', icon: 'bi-houses', tint: 'tint-blue' },
+    { label: 'Occupied', value: '642', note: '92% occupancy', icon: 'bi-house-check', tint: 'tint-teal' },
+    { label: 'Vacant properties', value: '58', note: 'Across 24 residential blocks', icon: 'bi-house-exclamation', tint: 'tint-amber' },
   ],
   fields: [
     { name: 'primary', label: 'Block and lot', placeholder: 'Block 04 · Lot 19' },

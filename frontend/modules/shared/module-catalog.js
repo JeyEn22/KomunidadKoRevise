@@ -9,7 +9,6 @@ export const moduleCatalog = [
   { id: 'visitors', name: 'Visitor Management', description: 'Visitor registration and gate-pass workflows.' },
   { id: 'waste', name: 'Waste Management', description: 'Waste collection schedules and sanitation operations.' },
   { id: 'security', name: 'Security & Guards', description: 'Guard schedules, incidents, and security operations.' },
-  { id: 'vehicles', name: 'Service Vehicles', description: 'Community service vehicle registration and tracking.' },
-  { id: 'marketplace', name: 'Marketplace', description: 'Community marketplace listings and services.', optional: true },
+  { id: 'vehicles', name: 'Service Vehicles', description: 'Community vehicle assignments and maintenance records.' },
   { id: 'reports', name: 'Reports & Analytics', description: 'Community activity reports and operational summaries.' },
 ];

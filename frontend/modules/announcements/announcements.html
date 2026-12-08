@@ -1,1 +1,180 @@
-<div data-module-view></div>
+<div data-module-view>
+  <section class="module-page module-page--announcements" aria-labelledby="announcements-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY COMMUNICATION</p>
+        <h1 id="announcements-page-title">Announcements</h1>
+        <p>Share timely community updates with residents and review delivery history.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-announcement-form>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Create announcement
+      </button>
+    </div>
+
+    <div class="row g-3 module-summary-row announcement-summary-row" aria-label="Announcement summary">
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Published</span><strong data-announcement-count="published">12</strong><small>Shared with residents</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100 announcement-summary-card--draft"><div class="card-body">
+          <span class="module-summary-icon tint-violet"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Drafts</span><strong data-announcement-count="draft">3</strong><small>Not visible to residents</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-4">
+        <article class="card module-summary-card h-100 announcement-summary-card--scheduled"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-calendar2-event" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Scheduled</span><strong data-announcement-count="scheduled">2</strong><small>Upcoming publications</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card announcement-list-card" aria-labelledby="announcement-history-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="announcement-history-title">Announcement history</h2>
+          <p>Review published updates, scheduled messages, and drafts.</p>
+        </div>
+      </div>
+      <div class="module-toolbar announcement-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search announcement title or category</span>
+          <input type="search" class="form-control" placeholder="Search title, category…" data-announcement-search>
+        </label>
+        <select class="form-select announcement-filter" aria-label="Filter by audience" data-announcement-audience>
+          <option value="All">All audiences</option>
+          <option>All residents</option><option>Homeowners</option><option>Tenants</option><option>Specific block</option>
+        </select>
+        <select class="form-select announcement-filter" aria-label="Filter by status" data-announcement-status>
+          <option value="All">All statuses</option><option>Published</option><option>Scheduled</option><option>Draft</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-announcement-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 announcement-table">
+          <thead><tr>
+            <th scope="col"><button class="table-sort" type="button" data-announcement-sort="title">Announcement<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-announcement-sort="category">Category<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-announcement-sort="audience">Audience<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col">Delivery</th>
+            <th scope="col"><button class="table-sort" type="button" data-announcement-sort="date">Publication date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-announcement-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col" class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-announcement-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-announcement-result-count></span>
+        <nav aria-label="Announcement history pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-announcement-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+          <li class="page-item disabled"><span class="page-link" data-announcement-page>1 / 1</span></li>
+          <li class="page-item"><button class="page-link" type="button" data-announcement-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end announcement-detail-drawer" tabindex="-1" id="announcement-detail-drawer" aria-labelledby="announcement-detail-title">
+      <div class="offcanvas-header announcement-drawer-header">
+        <div class="announcement-detail-identity" data-announcement-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close announcement details"></button>
+      </div>
+      <div class="offcanvas-body announcement-drawer-body" data-announcement-detail-body></div>
+    </aside>
+
+    <div class="modal fade announcement-modal" id="announcement-compose-modal" tabindex="-1" aria-labelledby="announcement-compose-title" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <form class="modal-content" id="announcement-form" novalidate>
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="announcement-compose-title">Create announcement</h2><p class="text-secondary small mb-0 mt-1">Only authorized HOA personnel can publish community announcements.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-12 col-lg-7">
+                <input type="hidden" name="recordId" data-announcement-record-id>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="announcement-title">Title</label>
+                  <input class="form-control" id="announcement-title" name="title" maxlength="120" required placeholder="e.g. Community clean-up this Saturday" aria-describedby="announcement-title-error">
+                  <div class="invalid-feedback" id="announcement-title-error" data-announcement-error="title"></div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small" for="announcement-category">Category</label>
+                    <select class="form-select" id="announcement-category" name="category" required aria-describedby="announcement-category-error">
+                      <option value="">Choose category</option><option>Maintenance</option><option>Community event</option><option>Safety notice</option><option>Community update</option><option>General assembly</option>
+                    </select>
+                    <div class="invalid-feedback" id="announcement-category-error" data-announcement-error="category"></div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small" for="announcement-audience">Audience</label>
+                    <select class="form-select" id="announcement-audience" name="audience" required aria-describedby="announcement-audience-error">
+                      <option value="">Choose audience</option><option>All residents</option><option>Homeowners</option><option>Tenants</option><option>Specific block</option>
+                    </select>
+                    <div class="invalid-feedback" id="announcement-audience-error" data-announcement-error="audience"></div>
+                  </div>
+                </div>
+                <div class="mb-3" data-announcement-block-wrap hidden>
+                  <label class="form-label fw-semibold small" for="announcement-block">Specific block</label>
+                  <select class="form-select" id="announcement-block" name="block">
+                    <option value="">Choose block</option><option>Blocks 01 to 04</option><option>Blocks 05 to 08</option><option>Blocks 09 to 12</option><option>Block 04</option><option>Block 06</option><option>Block 09</option><option>Block 12</option>
+                  </select>
+                  <div class="invalid-feedback" data-announcement-error="block"></div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="announcement-event-date">Event date (optional)</label><input class="form-control" id="announcement-event-date" name="eventDate" type="date"></div>
+                  <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="announcement-event-time">Event time (optional)</label><input class="form-control" id="announcement-event-time" name="eventTime" type="time"></div>
+                  <div class="col-12"><label class="form-label fw-semibold small" for="announcement-location">Location (optional)</label><input class="form-control" id="announcement-location" name="location" maxlength="120" placeholder="e.g. Clubhouse"></div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="announcement-message">Message</label>
+                  <textarea class="form-control" id="announcement-message" name="message" rows="5" maxlength="1500" required placeholder="Add the details residents need to know." aria-describedby="announcement-message-error"></textarea>
+                  <div class="invalid-feedback" id="announcement-message-error" data-announcement-error="message"></div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-semibold small" for="announcement-publish-option">Publish option</label>
+                    <select class="form-select" id="announcement-publish-option" name="publishOption">
+                      <option value="now">Publish now</option><option value="schedule">Schedule</option><option value="draft">Save as draft</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6" data-announcement-schedule-wrap hidden>
+                    <label class="form-label fw-semibold small" for="announcement-schedule-date">Schedule date and time</label>
+                    <input class="form-control" id="announcement-schedule-date" name="scheduleAt" type="datetime-local" aria-describedby="announcement-schedule-error">
+                    <div class="invalid-feedback" id="announcement-schedule-error" data-announcement-error="scheduleAt"></div>
+                  </div>
+                </div>
+                <fieldset class="announcement-alert-options">
+                  <legend>Send alerts to registered contacts</legend>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="sms" checked><span class="form-check-label">SMS</span></label>
+                  <label class="form-check"><input class="form-check-input" type="checkbox" name="email" checked><span class="form-check-label">Email</span></label>
+                  <p class="mb-0">One-way alerts only. No replies are processed, and a sent alert does not confirm it was read. Preview only—no SMS or email is sent.</p>
+                </fieldset>
+              </div>
+              <div class="col-12 col-lg-5">
+                <section class="announcement-alert-preview" aria-labelledby="announcement-preview-title">
+                  <div><span class="announcement-preview-icon"><i class="bi bi-phone" aria-hidden="true"></i></span><span class="announcement-preview-label">Live alert preview</span></div>
+                  <h3 id="announcement-preview-title">Resident notification</h3>
+                  <p data-announcement-preview-message></p>
+                  <small>Delivered to registered contact details for the selected community only.</small>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary me-auto" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-outline-primary" data-announcement-save-draft>Save draft</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1" aria-hidden="true"></i>Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,166 @@
+<div data-module-view>
+  <section class="module-page module-page--delinquency-records" aria-labelledby="delinquency-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> FINANCE &amp; COLLECTIONS</p>
+        <h1 id="delinquency-page-title">Delinquency Records</h1>
+        <p>Document unpaid dues, notices, and officer decisions.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-notice>
+        <i class="bi bi-send me-2" aria-hidden="true"></i>Issue notice
+      </button>
+    </div>
+
+    <div class="delinquency-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">This page documents unpaid dues and notices only. Delinquency decisions belong to authorized HOA officers. The system doesn't impose penalties, restrict road access, or suspend services.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row delinquency-summary-row" aria-label="Delinquency summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 delinquency-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+          <span class="module-summary-label">For review</span><strong>23</strong><small>Past due after grace period</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-envelope-paper" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Notices issued</span><strong>15</strong><small>Documented notices</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 delinquency-summary-card--danger"><div class="card-body">
+          <span class="module-summary-icon tint-red"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Documented as delinquent</span><strong>8</strong><small>Officer decision recorded</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Total outstanding</span><strong>₱184,200</strong><small>Across community accounts</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card delinquency-records-card" aria-labelledby="delinquency-records-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="delinquency-records-title">Delinquency records</h2>
+          <p>Accounts with unpaid balances, notices, and officer decisions.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-records-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar delinquency-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search account, resident, or lot</span>
+          <input type="search" class="form-control" placeholder="Search account, resident, lot…" data-record-search>
+        </label>
+        <select class="form-select delinquency-status-filter" aria-label="Filter by delinquency status" data-record-status>
+          <option>All</option><option>For review</option><option>Notice issued</option><option>Documented as delinquent</option><option>Resolved</option>
+        </select>
+        <select class="form-select delinquency-months-filter" aria-label="Filter by months unpaid" data-record-months>
+          <option value="Any">Any months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4+">4 or more</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-record-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 delinquency-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="table-sort" type="button" data-record-sort="resident">Account<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-record-sort="monthsUnpaid">Months unpaid<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-record-sort="balance">Balance<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-record-sort="lastNoticeDate">Last notice<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-record-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody data-record-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-record-result-count></span>
+        <nav aria-label="Delinquency record pages">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><button class="page-link" type="button" data-record-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+            <li class="page-item disabled"><span class="page-link" data-record-page>1 / 2</span></li>
+            <li class="page-item"><button class="page-link" type="button" data-record-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end delinquency-detail-drawer" tabindex="-1" id="delinquency-detail-drawer" aria-labelledby="delinquency-detail-title">
+      <div class="offcanvas-header delinquency-drawer-header">
+        <div class="delinquency-drawer-identity" data-record-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close delinquency details"></button>
+      </div>
+      <div class="offcanvas-body delinquency-drawer-body" data-record-detail-body></div>
+    </aside>
+
+    <div class="modal fade delinquency-modal" id="delinquency-notice-modal" tabindex="-1" aria-labelledby="delinquency-notice-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="delinquency-notice-form">
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="delinquency-notice-title">Issue notice</h2><p class="text-secondary small mb-0 mt-1">Record a notice that was sent outside KomunidadKo.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label fw-semibold small" for="notice-account">Account</label><select class="form-select" id="notice-account" name="recordId" data-notice-account required></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="notice-type">Notice type</label><select class="form-select" id="notice-type" name="type" required><option>Reminder</option><option>Final notice</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="notice-method">Delivery method</label><select class="form-select" id="notice-method" name="method" required><option>SMS</option><option>Email</option><option>Personal delivery</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="notice-date">Date sent</label><input class="form-control" id="notice-date" name="date" type="date" required></div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="notice-message">Message or note</label><textarea class="form-control" id="notice-message" name="message" rows="3" maxlength="500" required></textarea></div>
+            </div>
+            <p class="delinquency-modal-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>This saves a notice record only. It does not send an SMS or email.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save notice record</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade delinquency-modal" id="officer-decision-modal" tabindex="-1" aria-labelledby="officer-decision-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="officer-decision-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="officer-decision-title">Record officer decision</h2><p class="text-secondary small mb-0 mt-1" data-decision-account-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="alert alert-info py-2 small" role="note">Only an authorized HOA officer may record a delinquency decision. No penalty or access restriction is applied.</div>
+            <label class="form-label fw-semibold small" for="officer-decision-type">Decision</label>
+            <select class="form-select mb-3" id="officer-decision-type" name="decision" required><option>Documented as delinquent</option><option>Payment arrangement noted</option><option>No action</option></select>
+            <label class="form-label fw-semibold small" for="officer-decision-reason">Reason (required)</label>
+            <textarea class="form-control mb-3" id="officer-decision-reason" name="reason" rows="3" maxlength="500" required></textarea>
+            <label class="form-label fw-semibold small" for="officer-board-reference">Board resolution reference (optional)</label>
+            <input class="form-control" id="officer-board-reference" name="boardReference" maxlength="120" placeholder="e.g. Resolution 2026-18">
+            <div class="invalid-feedback d-block" data-decision-error role="alert" hidden></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save officer decision</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade delinquency-modal" id="resolve-record-modal" tabindex="-1" aria-labelledby="resolve-record-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="resolve-record-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="resolve-record-title">Mark as resolved</h2><p class="text-secondary small mb-0 mt-1" data-resolve-account-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="small text-secondary" data-resolve-balance-note></p>
+            <label class="form-label fw-semibold small" for="resolve-payment-reference">Payment reference (optional)</label>
+            <input class="form-control mb-3" id="resolve-payment-reference" name="paymentReference" maxlength="120">
+            <label class="form-label fw-semibold small" for="resolve-reason">Reason or payment note (required if no reference)</label>
+            <textarea class="form-control" id="resolve-reason" name="reason" rows="3" maxlength="500"></textarea>
+            <div class="invalid-feedback d-block" data-resolve-error role="alert" hidden></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-success">Save resolution</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

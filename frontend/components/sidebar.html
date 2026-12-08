@@ -53,7 +53,8 @@
       </button>
       <div class="sidebar-subnav" id="sidebar-nav-announcements-concerns" data-sidebar-subnav aria-hidden="true" inert>
         <a class="sidebar-subnav-link" href="#announcements/notices" data-module="announcements" data-nav-route="announcements/notices" data-default-nav="true"><i class="bi bi-megaphone" aria-hidden="true"></i><span>Announcements</span></a>
-        <a class="sidebar-subnav-link" href="#concerns/maintenance" data-module="concerns" data-nav-route="concerns/maintenance" data-default-nav="true"><i class="bi bi-cone-striped" aria-hidden="true"></i><span>Maintenance Requests</span><span class="nav-count">8</span></a>
+        <a class="sidebar-subnav-link" href="#announcements/polls" data-module="announcements" data-nav-route="announcements/polls"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Resident Polls</span></a>
+        <a class="sidebar-subnav-link" href="#concerns/maintenance" data-module="concerns" data-nav-route="concerns/maintenance" data-default-nav="true"><i class="bi bi-cone-striped" aria-hidden="true"></i><span>Maintenance Requests</span><span class="nav-count" data-maintenance-open-count>8</span></a>
         <a class="sidebar-subnav-link" href="#security/incidents" data-module="security" data-nav-route="security/incidents" data-default-nav="true"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Community Incident Reports</span></a>
         <a class="sidebar-subnav-link" href="#waste/schedules" data-module="waste" data-nav-route="waste/schedules" data-default-nav="true"><i class="bi bi-recycle" aria-hidden="true"></i><span>Garbage Collection Schedules</span></a>
       </div>
@@ -76,9 +77,8 @@
       </button>
       <div class="sidebar-subnav" id="sidebar-nav-other-services" data-sidebar-subnav aria-hidden="true" inert>
         <a class="sidebar-subnav-link" href="#visitors" data-module="visitors" data-nav-route="visitors" data-default-nav="true"><i class="bi bi-person-walking" aria-hidden="true"></i><span>Visitor Management</span></a>
-        <a class="sidebar-subnav-link" href="#security/guards" data-module="security" data-nav-route="security/guards"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Security &amp; Guards</span></a>
+        <a class="sidebar-subnav-link" href="#security/guards" data-module="security" data-nav-route="security/guards"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Security &amp; Guard</span></a>
         <a class="sidebar-subnav-link" href="#vehicles" data-module="vehicles" data-nav-route="vehicles" data-default-nav="true"><i class="bi bi-truck" aria-hidden="true"></i><span>Service Vehicles</span></a>
-        <a class="sidebar-subnav-link" href="#marketplace" data-module="marketplace" data-nav-route="marketplace" data-default-nav="true"><i class="bi bi-shop" aria-hidden="true"></i><span>Marketplace</span><span class="optional-label">Optional</span></a>
       </div>
     </div>
   </nav>
@@ -90,23 +90,11 @@
       </button>
       <div class="sidebar-subnav" id="sidebar-nav-reports" data-sidebar-subnav aria-hidden="true" inert>
         <a class="sidebar-subnav-link" href="#reports/financial" data-module="reports" data-nav-route="reports/financial" data-default-nav="true"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Financial Reports</span></a>
-        <a class="sidebar-subnav-link" href="#reports/residents-properties" data-module="reports" data-nav-route="reports/residents-properties"><i class="bi bi-houses" aria-hidden="true"></i><span>Resident &amp; Property Reports</span></a>
-        <a class="sidebar-subnav-link" href="#reports/concerns-reservations" data-module="reports" data-nav-route="reports/concerns-reservations"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Concerns &amp; Reservation Reports</span></a>
+        <a class="sidebar-subnav-link" href="#reports/residents-properties" data-module="reports" data-nav-route="reports/residents-properties"><i class="bi bi-houses" aria-hidden="true"></i><span>Resident &amp; Property Report</span></a>
+        <a class="sidebar-subnav-link" href="#reports/concerns-reservations" data-module="reports" data-nav-route="reports/concerns-reservations"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Concerns &amp; Reservations Report</span></a>
       </div>
     </div>
-    <div class="sidebar-nav-group" data-sidebar-group-container="settings">
-      <button class="sidebar-link sidebar-group-toggle" type="button" data-sidebar-group-toggle="settings" aria-expanded="false" aria-controls="sidebar-nav-settings">
-        <i class="bi bi-gear" aria-hidden="true"></i><span>Community Settings</span><i class="bi bi-chevron-down sidebar-group-chevron" aria-hidden="true"></i>
-      </button>
-      <div class="sidebar-subnav" id="sidebar-nav-settings" data-sidebar-subnav aria-label="Community settings" aria-hidden="true" inert>
-        <a class="sidebar-subnav-link" href="#settings/information" data-module="settings" data-nav-route="settings/information" data-settings-nav="information" data-default-nav="true"><i class="bi bi-building" aria-hidden="true"></i><span>Community Information</span></a>
-        <a class="sidebar-subnav-link" href="#settings/branding" data-module="settings" data-nav-route="settings/branding" data-settings-nav="branding"><i class="bi bi-palette" aria-hidden="true"></i><span>Customize Dashboard &amp; Branding</span></a>
-        <a class="sidebar-subnav-link" href="#settings/users" data-module="settings" data-nav-route="settings/users" data-settings-nav="users"><i class="bi bi-people" aria-hidden="true"></i><span>User Accounts &amp; Permissions</span></a>
-        <a class="sidebar-subnav-link" href="#settings/modules" data-module="settings" data-nav-route="settings/modules" data-settings-nav="modules"><i class="bi bi-grid" aria-hidden="true"></i><span>Module Configuration</span></a>
-        <a class="sidebar-subnav-link" href="#settings/financial" data-module="settings" data-nav-route="settings/financial" data-settings-nav="financial"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Financial Settings</span></a>
-        <a class="sidebar-subnav-link" href="#settings/facilities" data-module="settings" data-nav-route="settings/facilities" data-settings-nav="facilities"><i class="bi bi-building-gear" aria-hidden="true"></i><span>Facility Settings</span></a>
-      </div>
-    </div>
+    <a class="sidebar-link" href="#settings" data-module="settings" data-nav-route="settings" data-default-nav="true"><i class="bi bi-gear" aria-hidden="true"></i> Community Settings</a>
   </nav>
 
   <div class="sidebar-bottom">

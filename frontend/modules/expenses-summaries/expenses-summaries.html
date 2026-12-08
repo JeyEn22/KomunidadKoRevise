@@ -1,0 +1,189 @@
+<div data-module-view>
+  <section class="module-page module-page--expenses-summaries" aria-labelledby="expenses-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> FINANCE &amp; COLLECTIONS</p>
+        <h1 id="expenses-page-title">Expenses &amp; Financial Summaries</h1>
+        <p>Document community expenses, track approvals, and review financial summaries.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-expense-form>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Record expense
+      </button>
+    </div>
+
+    <div class="row g-3 module-summary-row expense-summary-row" aria-label="Expense summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Collected this month</span><strong>₱842,600</strong><small>Recorded payments</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Expenses this month</span><strong>₱516,300</strong><small>Recorded expenses</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-green"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Collections minus expenses</span><strong>₱326,300</strong><small>November 2026 summary</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 expense-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Pending approval</span><strong>5</strong><small>Expenses awaiting an officer</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card expense-financial-summary mb-3" aria-labelledby="financial-summary-title">
+      <div class="expense-summary-header">
+        <div>
+          <h2 id="financial-summary-title">Financial summary</h2>
+          <p>Generated from recorded payments and expenses.</p>
+        </div>
+        <div class="expense-summary-controls">
+          <label class="visually-hidden" for="expense-summary-period">Financial summary period</label>
+          <select class="form-select" id="expense-summary-period" data-summary-period>
+            <option value="2026-11">November 2026</option>
+            <option value="2026-10">October 2026</option>
+            <option value="2026-09">September 2026</option>
+          </select>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-summary-export>
+            <i class="bi bi-download me-1" aria-hidden="true"></i>Export
+          </button>
+        </div>
+      </div>
+      <div class="row g-4 expense-summary-content">
+        <div class="col-12 col-lg-7">
+          <div class="expense-summary-panel">
+            <h3>Expenses by category</h3>
+            <div class="expense-category-bars" data-expense-category-bars></div>
+            <div class="expense-summary-total">
+              <span>Total expenses</span><strong data-expense-summary-total>₱516,300</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="expense-summary-panel expense-monthly-panel">
+            <h3>Collections vs expenses <span>(last 3 months)</span></h3>
+            <div class="table-responsive">
+              <table class="table expense-monthly-table mb-0">
+                <thead><tr><th scope="col">Period</th><th scope="col" class="text-end">Collections</th><th scope="col" class="text-end">Expenses</th></tr></thead>
+                <tbody data-expense-monthly-rows></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="expense-summary-footnote mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Review summary only. This preview does not provide a general ledger, payroll, or tax reporting.</p>
+    </section>
+
+    <section class="card module-list-card expense-records-card" aria-labelledby="expense-records-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="expense-records-title">Expense records</h2>
+          <p>Each expense needs supporting documents and an approval record.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-expense-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar expense-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search payee, expense number, or description</span>
+          <input type="search" class="form-control" placeholder="Search payee, expense no., description…" data-expense-search>
+        </label>
+        <select class="form-select expense-category-filter" aria-label="Filter by expense category" data-expense-category>
+          <option>All</option><option>Security</option><option>Maintenance</option><option>Utilities</option><option>Garbage</option><option>Admin</option>
+        </select>
+        <select class="form-select expense-status-filter" aria-label="Filter by expense status" data-expense-status>
+          <option>All</option><option>Pending approval</option><option>Approved</option><option>Recorded as paid</option><option>Rejected</option><option>Voided</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-expense-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 expense-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="expenseNo">Expense no.<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="payee">Payee<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="category">Category<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="amount">Amount<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="date">Date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-expense-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody data-expense-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-expense-result-count></span>
+        <nav aria-label="Expense record pages">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><button class="page-link" type="button" data-expense-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+            <li class="page-item disabled"><span class="page-link" data-expense-page>1 / 2</span></li>
+            <li class="page-item"><button class="page-link" type="button" data-expense-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end expense-detail-drawer" tabindex="-1" id="expense-detail-drawer" aria-labelledby="expense-detail-title">
+      <div class="offcanvas-header expense-drawer-header">
+        <div class="expense-drawer-identity" data-expense-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close expense details"></button>
+      </div>
+      <div class="offcanvas-body expense-drawer-body" data-expense-detail-body></div>
+    </aside>
+
+    <div class="modal fade expense-page-modal" id="record-expense-modal" tabindex="-1" aria-labelledby="record-expense-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="record-expense-form">
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="record-expense-title">Record expense</h2><p class="text-secondary small mb-0 mt-1">Document an expense paid or payable outside KomunidadKo.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="expense-form-payee">Payee</label><input class="form-control" id="expense-form-payee" name="payee" maxlength="120" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="expense-form-category">Category</label><select class="form-select" id="expense-form-category" name="category" required><option value="">Choose category</option><option>Security</option><option>Maintenance</option><option>Utilities</option><option>Garbage</option><option>Admin</option></select></div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="expense-form-description">Description</label><input class="form-control" id="expense-form-description" name="description" maxlength="200" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="expense-form-amount">Amount</label><input class="form-control" id="expense-form-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="expense-form-date">Date</label><input class="form-control" id="expense-form-date" name="date" type="date" required></div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="expense-form-concern">Linked concern (optional)</label><input class="form-control" id="expense-form-concern" name="linkedConcern" maxlength="180" placeholder="Concern or property reference"></div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="expense-form-documents">Supporting documents (required)</label>
+                <input class="form-control" id="expense-form-documents" name="documents" type="file" accept="image/*,.pdf" multiple required>
+                <div class="invalid-feedback d-block" data-expense-attachment-error hidden>Attach at least one invoice, receipt, quotation, or photo before submitting.</div>
+              </div>
+            </div>
+            <p class="expense-form-note mt-3 mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>New expenses are pending approval. This records documentation only; it does not send a payment.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save expense</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade expense-page-modal" id="expense-decision-modal" tabindex="-1" aria-labelledby="expense-decision-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="expense-decision-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="expense-decision-title">Update expense</h2><p class="text-secondary small mb-0 mt-1" data-expense-decision-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="small text-secondary" data-expense-decision-description></p>
+            <label class="form-label fw-semibold small" for="expense-decision-reason">Reason (required)</label>
+            <textarea class="form-control" id="expense-decision-reason" name="reason" rows="3" maxlength="300" required></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger" data-expense-decision-submit>Continue</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
