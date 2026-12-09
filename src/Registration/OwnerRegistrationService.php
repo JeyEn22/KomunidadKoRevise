@@ -43,11 +43,11 @@ final class OwnerRegistrationService
         $documents = $this->validateUploads($uploads, $registration);
 
         $storedFiles = [];
+        $this->runRegistrationStep('expire old pending request', function () use ($registration): void {
+            $this->expireOldPendingRequest($registration['email']);
+        });
         $this->pdo->beginTransaction();
         try {
-            $this->runRegistrationStep('expire old pending request', function () use ($registration): void {
-                $this->expireOldPendingRequest($registration['email']);
-            });
             $existing = $this->runRegistrationStep(
                 'find active request',
                 fn (): ?array => $this->findActiveRequest($registration['email'])
