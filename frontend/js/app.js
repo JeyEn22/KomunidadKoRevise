@@ -24,6 +24,74 @@ const moduleLabels = Object.fromEntries([
 let activeModuleRequest = 0;
 let pendingAnnouncementComposer = false;
 
+function normalizeFormControlIdentifiers(root = document) {
+  root.querySelectorAll('input, textarea, select').forEach((control, index) => {
+    if (control.id && !control.name) {
+      control.name = control.id;
+      return;
+    }
+    if (control.name) {
+      if (!control.id) control.id = control.name;
+      return;
+    }
+
+    const dataKey = [...control.attributes]
+      .map((attribute) => attribute.name)
+      .find((name) => name.startsWith('data-'));
+    const label = control.getAttribute('aria-label') || '';
+    const fallback = dataKey
+      ? dataKey.replace(/^data-/, '').replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+      : label;
+    const base = (fallback || `${control.tagName.toLowerCase()}-${index}`)
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || `${control.tagName.toLowerCase()}-${index}`;
+
+    let unique = base;
+    let suffix = 2;
+    while (document.getElementById(unique) && document.getElementById(unique) !== control) {
+      unique = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    control.id = unique;
+    control.name = unique;
+  });
+}
+
+function normalizeLabelTargets(root = document) {
+  root.querySelectorAll('label[for]').forEach((label) => {
+    const targetId = label.htmlFor;
+    if (document.getElementById(targetId)) return;
+
+    const scope = label.closest('form, [data-module-view], .modal, section, div') || document;
+    const expectedName = targetId;
+    const candidate = scope.querySelector(
+      `[id="${CSS.escape(expectedName)}"], [name="${CSS.escape(expectedName)}"], [data-${CSS.escape(expectedName)}]`
+    );
+
+    if (candidate && candidate.matches('input, textarea, select')) {
+      if (!candidate.id) candidate.id = candidate.name || `${expectedName}-${Math.random().toString(36).slice(2, 8)}`;
+      label.htmlFor = candidate.id;
+    } else {
+      label.removeAttribute('for');
+    }
+  });
+}
+
+function normalizeFormLabels(root = document) {
+  normalizeFormControlIdentifiers(root);
+  normalizeLabelTargets(root);
+}
+
+normalizeFormLabels();
+const formControlObserver = new MutationObserver((mutations) => {
+  if (mutations.some((mutation) => mutation.addedNodes.length)) {
+    normalizeFormLabels();
+  }
+});
+formControlObserver.observe(document.documentElement, { childList: true, subtree: true });
+
 async function loadFragment(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status}).`);
@@ -94,7 +162,9 @@ function setActiveModule(moduleId, routeSection) {
   });
 
   const currentPage = document.querySelector('[data-current-page]');
-  if (currentPage) currentPage.textContent = moduleId === 'settings'
+  if (currentPage) currentPage.textContent = moduleId === 'residents' && routeSection === 'homeowners'
+    ? 'Homeowners & Residents'
+    : moduleId === 'settings'
     ? 'Community Settings'
     : moduleId === 'reservations' && routeSection === 'requests'
       ? 'Reservation Requests'
@@ -206,6 +276,8 @@ async function loadModule(moduleId, settingsSection = '') {
   const content = document.getElementById('module-content');
   const viewId = moduleId === 'settings'
     ? 'community-settings'
+    : moduleId === 'residents' && settingsSection === 'homeowners'
+    ? 'homeowners-residents'
     : moduleId === 'residents' && settingsSection === 'households'
     ? 'tenants'
     : moduleId === 'vehicles'

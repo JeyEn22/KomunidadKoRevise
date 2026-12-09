@@ -21,7 +21,7 @@ const tenants = [
   },
   {
     id: 'tenant-2', tenantName: 'Ana Villanueva', phone: '+63 917 555 0203', email: 'ana.villanueva@example.test',
-    owner: 'Rico Tan', block: '05', lot: '16', leaseType: 'Fixed-term',
+    owner: 'Maria Santos', block: '02', lot: '11', leaseType: 'Fixed-term',
     leaseStart: '2026-01-01', leaseEnd: '2026-12-22', moveInDate: '2026-01-03', monthlyRent: 22000,
     status: 'Expiring soon', occupantCount: 2, leaseContract: 'Villanueva_Lease_2026.pdf',
     occupants: [
@@ -29,8 +29,8 @@ const tenants = [
       { name: 'Eli Villanueva', relation: 'Spouse', phone: '+63 917 555 0204' },
     ],
     emergencyContact: 'Luz Villanueva · +63 918 555 0210', pets: 'None declared',
-    vehicles: ['NDE 4821 · Honda City'], gatePass: 'RFID-AG-0516 · Active', visitorPrivileges: true,
-    duesPayer: 'Tenant', amenityAccess: ['Clubhouse', 'Pool'],
+    vehicles: ['NDE 4821 · Honda City'], gatePass: 'RFID-AG-0211 · Active', visitorPrivileges: true,
+    duesPayer: 'Property owner', amenityAccess: ['Clubhouse', 'Pool'],
     violations: 'None', concerns: 'Gate remote replacement · In review',
   },
   {

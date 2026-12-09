@@ -36,7 +36,7 @@ export function initializeListing(config) {
     </div></article></div>`).join('');
   const statusOptions = [...new Set(records.map((record) => record.status).filter(Boolean))];
   const filter = statusOptions.length > 0
-    ? `<select class="form-select module-status-filter" aria-label="Filter by status" data-status-filter><option>All statuses</option>${statusOptions.map((value) => `<option>${escapeHTML(value)}</option>`).join('')}</select>`
+    ? `<select class="form-select module-status-filter" id="module-status-filter" name="statusFilter" aria-label="Filter by status" data-status-filter><option>All statuses</option>${statusOptions.map((value) => `<option>${escapeHTML(value)}</option>`).join('')}</select>`
     : '';
 
   mount.innerHTML = `
@@ -52,7 +52,7 @@ export function initializeListing(config) {
           <button type="button" class="btn btn-outline-secondary btn-sm" data-module-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
         </div>
         <div class="module-toolbar">
-          <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search records</span><input type="search" class="form-control" placeholder="Search ${escapeHTML(config.searchPlaceholder)}…" data-module-search></label>
+          <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search records</span><input type="search" class="form-control" id="module-search" name="moduleSearch" placeholder="Search ${escapeHTML(config.searchPlaceholder)}…" data-module-search></label>
           ${filter}
           <button class="btn btn-outline-secondary btn-sm" type="button" data-clear-filters><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
         </div>
