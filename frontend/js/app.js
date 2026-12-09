@@ -1,5 +1,5 @@
-import { moduleCatalog } from '../modules/shared/module-catalog.js';
-import { isModuleEnabled } from '../modules/shared/settings.js';
+import { moduleCatalog } from '../Admin-module/shared/module-catalog.js';
+import { isModuleEnabled } from '../Admin-module/shared/settings.js';
 import {
   defaultTheme,
   getBranding,
@@ -8,7 +8,7 @@ import {
   notifyCommunityStateChanged,
   registerCommunity,
   selectCommunity,
-} from '../modules/shared/community-state.js';
+} from '../Admin-module/shared/community-state.js';
 
 const componentMounts = [
   ['sidebar-mount', 'components/sidebar.html'],
@@ -257,15 +257,15 @@ async function loadModule(moduleId, settingsSection = '') {
       stylesheet.rel = 'stylesheet';
       stylesheetLoaded = new Promise((resolve, reject) => {
         stylesheet.onload = resolve;
-        stylesheet.onerror = () => reject(new Error(`Could not load modules/${viewId}/${viewId}.css.`));
+        stylesheet.onerror = () => reject(new Error(`Could not load Admin-module/${viewId}/${viewId}.css.`));
       });
-      stylesheet.href = `modules/${viewId}/${viewId}.css`;
+      stylesheet.href = `Admin-module/${viewId}/${viewId}.css`;
       document.head.append(stylesheet);
     }
 
     const [markup, module] = await Promise.all([
-      loadFragment(`modules/${viewId}/${viewId}.html`),
-      import(`../modules/${viewId}/${viewId}.js`),
+      loadFragment(`Admin-module/${viewId}/${viewId}.html`),
+      import(`../Admin-module/${viewId}/${viewId}.js`),
       stylesheetLoaded,
     ]);
     if (requestId !== activeModuleRequest) return;

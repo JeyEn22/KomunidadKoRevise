@@ -20,9 +20,10 @@ Do not open `admin.html` through `file://`; the shared components and module pag
 - `css/` — design variables, global styles, layout, components, utilities, responsive rules, and the shared `animations.css` layer
 - `js/` — application routing and shared interactions
 - `components/` — reusable sidebar, topbar, notifications, footer, and modal fragments
-- `modules/dashboard/` — community overview and Chart.js visualization
-- `modules/<module>/` — module-specific page, style, and sample data interactions
-- `modules/shared/` — shared directory, settings, filter, pagination, and form rendering helpers
+- `Admin-module/dashboard/` — community overview and Chart.js visualization
+- `Admin-module/<module>/` — admin module-specific page, style, and sample data interactions
+- `Admin-module/shared/` — shared directory, settings, filter, pagination, and form rendering helpers
+- `Homeowner-Module/` — reserved for homeowner-facing pages and interactions
 
 Bootstrap 5.3, Bootstrap Icons, Inter, and Chart.js are included from their public CDNs. All records and interactions are frontend demonstrations only; they are not saved to a database or sent to an API.
 
@@ -80,7 +81,7 @@ and contains no live data or administrator privileges.
 Community Settings is a single tabbed page for the community profile, modules and
 dashboard widgets, users and roles, dues and finance, notifications, and privacy
 and data. Settings are saved in browser `localStorage` under the selected
-community and are not sent to a database. The shared `modules/shared/settings.js`
+community and are not sent to a database. The shared `Admin-module/shared/settings.js`
 module provides community-scoped preferences to the dashboard and sidebar.
 
 Module toggles hide related sidebar routes and dashboard widgets without deleting
