@@ -45,8 +45,13 @@ final class OwnerRegistrationService
         $storedFiles = [];
         $this->pdo->beginTransaction();
         try {
-            $this->expireOldPendingRequest($registration['email']);
-            $existing = $this->findActiveRequest($registration['email']);
+            $this->runRegistrationStep('expire old pending request', function () use ($registration): void {
+                $this->expireOldPendingRequest($registration['email']);
+            });
+            $existing = $this->runRegistrationStep(
+                'find active request',
+                fn (): ?array => $this->findActiveRequest($registration['email'])
+            );
             if (is_array($existing)) {
                 if (
                     $existing['status'] === 'email_pending'
@@ -70,18 +75,42 @@ final class OwnerRegistrationService
                 );
             }
 
-            $requestId = $this->createRegistrationRequest($registration, $actorIp);
-            $batchId = $this->createRegistrationBatch($requestId, $registration);
-            $this->createSubdivisionApplications(
+            $requestId = $this->runRegistrationStep(
+                'create registration request',
+                fn (): int => $this->createRegistrationRequest($registration, $actorIp)
+            );
+            $batchId = $this->runRegistrationStep(
+                'create registration batch',
+                fn (): int => $this->createRegistrationBatch($requestId, $registration)
+            );
+            $this->runRegistrationStep('create subdivision applications', function () use (
                 $batchId,
                 $registration,
                 $actorIp,
                 $userAgent
+            ): void {
+                $this->createSubdivisionApplications(
+                    $batchId,
+                    $registration,
+                    $actorIp,
+                    $userAgent
+                );
+            });
+            $storedFiles = $this->runRegistrationStep(
+                'store uploads',
+                fn (): array => $this->storeUploads($documents)
             );
-            $storedFiles = $this->storeUploads($documents);
-            $this->createDocumentRecords($batchId, $storedFiles);
-            $code = $this->createOtp($requestId, $registration['email'], $sessionHash);
-            $referenceCode = $this->batchReference($batchId);
+            $this->runRegistrationStep('create document records', function () use ($batchId, $storedFiles): void {
+                $this->createDocumentRecords($batchId, $storedFiles);
+            });
+            $code = $this->runRegistrationStep(
+                'create email OTP',
+                fn (): string => $this->createOtp($requestId, $registration['email'], $sessionHash)
+            );
+            $referenceCode = $this->runRegistrationStep(
+                'read batch reference',
+                fn (): string => $this->batchReference($batchId)
+            );
             $this->pdo->commit();
         } catch (Throwable $exception) {
             if ($this->pdo->inTransaction()) {
@@ -707,6 +736,19 @@ final class OwnerRegistrationService
         }
 
         return substr($value, 0, $maxLength);
+    }
+
+    private function runRegistrationStep(string $step, callable $callback): mixed
+    {
+        try {
+            return $callback();
+        } catch (Throwable $exception) {
+            throw new RuntimeException(
+                'Registration step failed: ' . $step . ': ' . $exception->getMessage(),
+                0,
+                $exception
+            );
+        }
     }
 
     private function createRegistrationRequest(array $registration, ?string $actorIp): int
