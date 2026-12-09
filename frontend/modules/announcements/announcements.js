@@ -354,6 +354,36 @@ function initModule() {
     window.kkToast('Draft created in Announcements.');
   }
 
+  function consumePendingElectionDraft() {
+    const pending = window.kkPendingElectionAnnouncementDraft;
+    if (!pending) return;
+    delete window.kkPendingElectionAnnouncementDraft;
+    if (!pending.title?.trim() || !pending.message?.trim()) {
+      window.kkToast('The election announcement draft could not be created because its title or message is missing.', 'error');
+      return;
+    }
+    const draftCommunityId = pending.communityId || communityId;
+    announcements.unshift({
+      id: `announcement-election-${Date.now()}`,
+      communityId: draftCommunityId,
+      title: pending.title.trim(),
+      category: pending.category || 'Community update',
+      audience: pending.audience || 'All residents',
+      block: '',
+      eventDate: '',
+      eventTime: '',
+      location: '',
+      message: pending.message.trim(),
+      status: 'Draft',
+      postedBy: pending.createdBy || 'Maria Lopez',
+      sms: pending.sms !== false,
+      email: pending.email !== false,
+      delivery: { smsSent: 0, emailSent: 0, failed: 0, noContact: 0 },
+    });
+    changeSummary(draftCommunityId, '', 'Draft', true);
+    window.kkToast('Draft created in Announcements');
+  }
+
   function saveRecord(mode) {
     if (!validateForm(mode)) return;
     const formData = new FormData(form);
@@ -497,6 +527,7 @@ function initModule() {
     renderRows();
   };
   consumePendingGarbageDraft();
+  consumePendingElectionDraft();
   updateSummary();
   updatePreview();
   renderRows();

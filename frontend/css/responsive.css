@@ -17,6 +17,7 @@
   .topbar-search input { min-height: 38px; }
   .topbar-community, .topbar-user-copy { display: none; }
   .topbar-actions { gap: 2px; }
+  .topbar-preview-role select { width: 122px; }
   .page-content { min-height: calc(100vh - 114px); padding: 22px 16px 30px; }
   .app-footer { flex-direction: column; padding: 12px 16px 18px; }
 }
@@ -32,6 +33,8 @@
 @media (max-width: 479.98px) {
   .topbar-actions .btn { display: none; }
   .topbar-inner { gap: 6px; }
+  .topbar-preview-role span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .topbar-preview-role select { width: 112px; }
   .page-content { padding-right: 13px; padding-left: 13px; }
 }
 

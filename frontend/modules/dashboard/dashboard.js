@@ -1,114 +1,160 @@
-import { getSelectedCommunityId } from '../shared/community-state.js';
-import { getCommunitySettings, isDashboardWidgetEnabled, isModuleEnabled } from '../shared/settings.js';
+import {
+  announcementDraftDetails,
+  dashboardData,
+  electionData,
+  formatShortDate,
+  getElectionCandidates,
+  getElectionPhase,
+  getElectionPhaseLabel,
+} from '../shared/data.js';
 
-const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const collectionSets = {
-  2026: {
-    collected: [510, 570, 620, 590, 680, 710, 690, 745, 730, 780, 843, 0],
-    outstanding: [130, 120, 110, 125, 105, 96, 118, 102, 98, 94, 184, 0],
-  },
-  2025: {
-    collected: [420, 465, 490, 530, 555, 590, 610, 600, 645, 670, 690, 730],
-    outstanding: [145, 138, 132, 125, 118, 110, 105, 115, 98, 92, 85, 78],
-  },
-};
+const money = (amount) => `₱${Number(amount).toLocaleString('en-PH')}`;
+const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[character]));
 
-function renderDuesChart(year = 2026) {
-  const canvas = document.querySelector('#dues-chart');
-  if (!canvas || !window.Chart) throw new Error('Chart.js is unavailable; the dashboard chart could not be initialized.');
-
-  const existingChart = Chart.getChart(canvas);
-  if (existingChart) existingChart.destroy();
-
-  canvas.chartInstance = new Chart(canvas.getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels: monthLabels,
-      datasets: [
-        {
-          label: 'Collected (₱ thousands)',
-          data: collectionSets[year].collected,
-          backgroundColor: '#2563EB',
-          borderRadius: 4,
-          borderSkipped: false,
-          maxBarThickness: 18,
-        },
-        {
-          label: 'Outstanding (₱ thousands)',
-          data: collectionSets[year].outstanding,
-          backgroundColor: '#16A085',
-          borderRadius: 4,
-          borderSkipped: false,
-          maxBarThickness: 18,
-        },
-      ],
-    },
-    options: {
-      maintainAspectRatio: false,
-      animation: { duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350 },
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: {
-          position: 'bottom',
-          align: 'start',
-          labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7, padding: 18, color: '#64748B', font: { family: 'Inter', size: 10 } },
-        },
-        tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ₱${context.parsed.y.toLocaleString()}k` } },
-      },
-      scales: {
-        x: { grid: { display: false }, border: { display: false }, ticks: { color: '#8A98AB', font: { family: 'Inter', size: 10 } } },
-        y: { beginAtZero: true, max: 1000, border: { display: false, dash: [3, 4] }, grid: { color: '#EDF1F6' }, ticks: { stepSize: 250, color: '#8A98AB', font: { family: 'Inter', size: 9 }, callback: (value) => `₱${value}k` } },
-      },
-    },
-  });
+function currentRole() {
+  return document.querySelector('[data-preview-as]')?.value || 'Admin';
 }
 
-function applyDashboardSettings() {
-  const communityId = getSelectedCommunityId();
-  const settings = getCommunitySettings(communityId);
-  const role = settings.dashboardPreviewRole || 'Admin';
+function renderElectionCard(role) {
+  const card = document.querySelector('[data-election-card]');
+  card.hidden = !electionData.active;
+  if (!electionData.active) return;
+  const { schedule } = electionData;
+  const phase = getElectionPhase();
+  const canChecklist = role === 'Admin';
+  const checklist = canChecklist ? `
+    <div class="election-checklist">
+      <h3>Your checklist</h3>
+      <ul>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Election schedule set</span><strong>Done</strong></li>
+        <li><i class="bi bi-circle" aria-hidden="true"></i><span>Send announcement alert (SMS and email)</span><button type="button" class="btn btn-link btn-sm p-0" data-send-election-alert>Send now</button></li>
+        <li><i class="bi bi-circle" aria-hidden="true"></i><span>Record candidates</span><strong>${getElectionCandidates().length} recorded${phase === 'upcoming' ? ` · Opens ${formatShortDate(schedule.filingStart)}` : ''}</strong></li>
+        <li><i class="bi bi-circle" aria-hidden="true"></i><span>Upload official result document</span><strong>After ${formatShortDate(schedule.electionDate)}</strong></li>
+      </ul>
+    </div>` : '';
+  card.innerHTML = `
+    <div class="election-card-main">
+      <div class="election-card-title">
+        <div><span class="election-label">ELECTION</span><h2 id="dashboard-election-title">${escapeHTML(electionData.title)}</h2>
+        <p>Information page for homeowners. Voting is done by the Election Committee.</p></div>
+        <span class="election-phase-badge">${escapeHTML(getElectionPhaseLabel())}</span>
+      </div>
+      <div class="election-mini-timeline">
+        <div><span>Filing of candidacy</span><strong>${formatShortDate(schedule.filingStart)} – ${formatShortDate(schedule.filingEnd)}</strong></div>
+        <div><span>Candidates' forum</span><strong>${formatShortDate(schedule.forumDate)}</strong></div>
+        <div><span>Election day</span><strong>${formatShortDate(schedule.electionDate)}</strong></div>
+      </div>
+      ${checklist}
+      <a class="btn btn-primary btn-sm mt-3" href="#election-info">Open Election Information <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+    </div>`;
+}
 
-  document.querySelectorAll('[data-dashboard-widget]').forEach((widget) => {
-    widget.hidden = !isDashboardWidgetEnabled(widget.dataset.dashboardWidget, role, settings);
-  });
-  document.querySelectorAll('[data-quick-action-module]').forEach((action) => {
-    action.hidden = !isModuleEnabled(action.dataset.quickActionModule, communityId);
-  });
-
-  const roleLabel = document.querySelector('[data-dashboard-preview-role]');
-  if (roleLabel) {
-    roleLabel.textContent = `Dashboard preview · ${role}`;
-    roleLabel.hidden = false;
+function renderSummary(role) {
+  const items = [];
+  if (['Admin', 'Treasurer'].includes(role)) {
+    items.push({ label: 'Collected this month', value: money(dashboardData.summary.collected), foot: `${dashboardData.summary.collectionPercent}% of billed dues`, route: '#financial/payments', icon: 'bi-cash-stack', tone: 'teal' });
+    items.push({ label: 'Outstanding balance', value: money(dashboardData.summary.outstanding), foot: `${dashboardData.summary.outstandingAccounts} household accounts`, route: '#financial/dues', icon: 'bi-wallet2', tone: 'blue' });
   }
-  const chartCanvas = document.querySelector('#dues-chart');
-  const showCollections = isDashboardWidgetEnabled('collectionsSummary', role, settings);
-  if (showCollections && chartCanvas && !Chart.getChart(chartCanvas)) renderDuesChart();
-  if (!showCollections && chartCanvas) Chart.getChart(chartCanvas)?.destroy();
-  return showCollections;
+  if (['Admin', 'Security'].includes(role)) {
+    items.push({ label: 'Open concerns', value: dashboardData.summary.openConcerns, foot: `${dashboardData.summary.unassignedConcerns} unassigned`, route: '#concerns/maintenance', icon: 'bi-inbox', tone: 'amber' });
+    items.push({ label: 'Visitors today', value: dashboardData.summary.visitorsToday, foot: `${dashboardData.summary.visitorsInside} currently inside`, route: '#visitors', icon: 'bi-person-walking', tone: 'violet' });
+  }
+  document.querySelector('[data-dashboard-summaries]').innerHTML = items.map((item) => `
+    <div class="col-12 col-sm-6 col-xl-${items.length === 2 ? '6' : '3'}"><a class="card stat-card h-100 dashboard-stat-link" href="${item.route}">
+      <div class="card-body"><div class="stat-top"><span class="stat-icon stat-icon-${item.tone}"><i class="bi ${item.icon}" aria-hidden="true"></i></span></div>
+      <p class="stat-label">${item.label}</p><div class="stat-value">${item.value}</div><p class="stat-foot">${item.foot}</p></div>
+    </a></div>`).join('');
+}
+
+function renderAttention(role) {
+  const list = document.querySelector('[data-attention-list]');
+  let items = dashboardData.attention;
+  if (role === 'Treasurer') items = items.filter((item) => ['financial/payments', 'financial/expenses'].includes(item.route));
+  list.innerHTML = items.map((item) => `
+    <li class="${item.count === 0 ? 'is-clear' : ''}"><a href="#${item.route}">
+      <span>${item.label}</span>${item.count === 0
+    ? '<span class="attention-clear"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> All clear</span>'
+    : `<span class="attention-count">${item.count}</span>`}
+    </a></li>`).join('');
+}
+
+function renderCollectionsChart() {
+  const chart = document.querySelector('[data-collections-chart]');
+  const max = Math.max(...dashboardData.collections.flatMap((month) => [month.collected, month.expenses]));
+  chart.innerHTML = dashboardData.collections.map((month) => `
+    <div class="chart-month">
+      <div class="chart-bars">
+        <span class="chart-bar chart-bar-collected" style="--bar-height:${(month.collected / max * 100).toFixed(1)}%" title="${escapeHTML(month.month)} · Collected ${money(month.collected)}" aria-label="${escapeHTML(month.month)} collected ${money(month.collected)}"></span>
+        <span class="chart-bar chart-bar-expenses" style="--bar-height:${(month.expenses / max * 100).toFixed(1)}%" title="${escapeHTML(month.month)} · Expenses ${money(month.expenses)}" aria-label="${escapeHTML(month.month)} expenses ${money(month.expenses)}"></span>
+      </div><span class="chart-month-label">${escapeHTML(month.month)}</span>
+    </div>`).join('');
+}
+
+function renderRecordLists() {
+  document.querySelector('[data-concerns-list]').innerHTML = dashboardData.concerns.map((item) => `
+    <li><a href="#concerns/maintenance"><span><strong>${escapeHTML(item.id)}</strong> ${escapeHTML(item.title)}</span><small>${escapeHTML(item.status)}</small></a></li>`).join('');
+  document.querySelector('[data-reservations-list]').innerHTML = dashboardData.reservations.map((item) => `
+    <li><a href="#reservations/requests"><span><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.date)}</small></span><small class="record-status">${escapeHTML(item.status)}</small></a></li>`).join('');
+  document.querySelector('[data-announcements-list]').innerHTML = dashboardData.announcements.map((item) => `
+    <li><a href="#announcements/notices"><span><strong>${escapeHTML(item.title)}</strong></span><small>${escapeHTML(item.date)}</small></a></li>`).join('');
+}
+
+function applyRole() {
+  if (!document.querySelector('[data-admin-dashboard]')) return;
+  const role = currentRole();
+  const isResident = role === 'Resident';
+  document.querySelector('[data-admin-dashboard]').hidden = isResident;
+  document.querySelector('[data-resident-dashboard]').hidden = !isResident;
+  if (isResident) return;
+
+  const widgets = {
+    attention: role === 'Admin' || role === 'Treasurer',
+    collections: role === 'Admin' || role === 'Treasurer',
+    concerns: role === 'Admin' || role === 'Security',
+    reservations: role === 'Admin',
+    announcements: ['Admin', 'Treasurer', 'Security'].includes(role),
+  };
+  document.querySelectorAll('[data-dashboard-widget]').forEach((widget) => {
+    widget.hidden = !widgets[widget.dataset.dashboardWidget];
+  });
+  document.querySelector('.dashboard-quick-actions').hidden = role !== 'Admin';
+  renderSummary(role);
+  renderElectionCard(role);
+  renderAttention(role);
+}
+
+function makeElectionAnnouncementDraft() {
+  window.kkPendingElectionAnnouncementDraft = {
+    ...announcementDraftDetails(),
+    category: 'Community update',
+    audience: 'All residents',
+    sms: true,
+    email: true,
+    communityId: 'aster-grove',
+    createdBy: 'Maria Lopez',
+  };
+  window.location.hash = '#announcements/notices';
 }
 
 export function initModule() {
-  applyDashboardSettings();
-  document.querySelectorAll('[data-chart-year]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const year = Number(button.dataset.chartYear);
-      renderDuesChart(year);
-      document.querySelector('[data-chart-year-label]').textContent = String(year);
-    });
+  const greeting = document.querySelector('[data-greeting]');
+  const hour = new Date().getHours();
+  const greetingText = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  greeting.textContent = `${greetingText}, Maria`;
+  renderCollectionsChart();
+  renderRecordLists();
+  applyRole();
+
+  document.querySelector('[data-election-card]').addEventListener('click', (event) => {
+    if (event.target.closest('[data-send-election-alert]')) makeElectionAnnouncementDraft();
   });
-
-  window.kkFilterCurrentModule = (query) => {
-    const rows = [...document.querySelectorAll('.dashboard-activity tbody tr[data-activity-row]')];
-    let visibleRows = 0;
-    rows.forEach((row) => {
-      const matches = row.textContent.toLocaleLowerCase().includes(query.toLocaleLowerCase());
-      row.hidden = !matches;
-      if (matches) visibleRows += 1;
-    });
-    const emptyRow = document.querySelector('[data-activity-empty]');
-    if (emptyRow) emptyRow.hidden = visibleRows > 0;
-  };
+  const roleSelect = document.querySelector('[data-preview-as]');
+  if (window.kkDashboardRoleChange) roleSelect?.removeEventListener('change', window.kkDashboardRoleChange);
+  window.kkDashboardRoleChange = applyRole;
+  roleSelect?.addEventListener('change', window.kkDashboardRoleChange);
+  window.removeEventListener('kkelectionchange', window.kkDashboardElectionChange);
+  window.kkDashboardElectionChange = applyRole;
+  window.addEventListener('kkelectionchange', window.kkDashboardElectionChange);
 }
-
-window.addEventListener('kksettingschange', applyDashboardSettings);
-window.addEventListener('kkcommunitychange', applyDashboardSettings);

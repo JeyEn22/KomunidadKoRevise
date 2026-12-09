@@ -21,6 +21,7 @@
 .sidebar-role { display: block; margin: -14px 0 15px 60px; color: #9EB3D2; font-size: .58rem; font-weight: 700; letter-spacing: .11em; }
 .community-switcher { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(255,255,255,.15); border-radius: .7rem; background: rgba(255,255,255,.08); color: white; }
 .community-switcher:hover, .community-switcher:focus { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.12); color: white; }
+.community-switcher-logo { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #fff; object-fit: contain; padding: 3px; }
 .community-switcher-copy { min-width: 0; flex: 1; }
 .community-switcher-copy strong, .community-switcher-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .community-switcher-copy strong { font-size: .75rem; }
@@ -74,6 +75,8 @@
 .topbar-community { color: var(--kk-muted); font-size: .75rem; white-space: nowrap; }
 .topbar-actions { display: flex; align-items: center; gap: 9px; }
 .topbar-actions > .btn { white-space: nowrap; }
+.topbar-preview-role { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--kk-muted); font-size: .64rem; white-space: nowrap; }
+.topbar-preview-role select { width: 136px; min-height: 34px; padding-top: .25rem; padding-bottom: .25rem; font-size: .67rem; }
 .notification-dot { position: absolute; top: 6px; right: 7px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: #F05D5E; }
 .topbar-user { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; text-align: left; }
 .topbar-user-copy strong, .topbar-user-copy small { display: block; }

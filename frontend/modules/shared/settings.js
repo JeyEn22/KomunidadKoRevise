@@ -9,6 +9,7 @@ const MODULE_TO_SETTING = {
   properties: 'residentsProperties',
   financial: 'financialManagement',
   announcements: 'announcementsPolls',
+  'election-info': 'announcementsPolls',
   concerns: 'concerns',
   waste: 'concerns',
   reservations: 'facilityReservations',

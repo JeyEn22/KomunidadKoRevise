@@ -89,8 +89,8 @@
 .branding-preview-actions { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: .58rem; }
 .branding-preview-actions button { padding: 7px 9px; border: 0; border-radius: 5px; background: var(--preview-primary); color: white; font-size: .57rem; font-weight: 600; }
 .branding-preview-actions > span { color: var(--preview-secondary); font-weight: 600; }
-.community-switcher-logo { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; object-fit: cover; }
-.community-banner-logo { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; object-fit: cover; }
+.community-switcher-logo { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #fff; object-fit: contain; padding: 3px; }
+.community-banner-logo { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: #fff; object-fit: contain; padding: 3px; }
 
 @media (max-width: 991.98px) {
   .settings-page-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }

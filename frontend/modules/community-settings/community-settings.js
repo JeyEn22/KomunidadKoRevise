@@ -112,7 +112,8 @@ function renderProfile(settings) {
       <div class="col-12"><label class="form-label community-settings-label" for="settings-community-logo">Logo</label>
         <div class="d-flex align-items-center gap-3"><div class="community-settings-file-preview" data-logo-preview>${logo}</div>
           <div class="flex-grow-1"><input class="form-control" id="settings-community-logo" type="file" accept="image/png,image/jpeg,image/webp" data-settings-action data-logo-input>
-            <div class="community-settings-help">Choose a PNG, JPG, or WebP image up to 1 MB.</div></div></div></div>
+            <div class="community-settings-help">Choose a PNG, JPG, or WebP image up to 1 MB.</div>
+            <button class="btn btn-outline-secondary btn-sm mt-2" type="button" data-settings-action data-reset-logo>Back to default</button></div></div></div>
     </div>
   </form>`;
   const blocks = `<div class="table-responsive"><table class="table community-settings-table community-settings-block-table align-middle">
@@ -317,6 +318,14 @@ export function initModule() {
     panel.querySelectorAll('[data-setting-field], [data-widget-key], [data-permission-role], [data-dashboard-role], [data-logo-input]').forEach((control) => {
       if (!isAdmin) control.disabled = true;
     });
+    const resetLogoButton = panel.querySelector('[data-reset-logo]');
+    if (resetLogoButton) {
+      resetLogoButton.disabled = !isAdmin || !(
+        draft.profile.logoDataUrl
+        || savedSettings.profile.logoDataUrl
+        || savedSettings.branding?.logoDataUrl
+      );
+    }
     if (activeTab === 'users') updateUsersTable();
   }
 
@@ -402,6 +411,35 @@ export function initModule() {
       console.error('Community settings could not be saved:', error);
       showToast(error.message || 'Community settings could not be saved.', 'error');
     }
+  }
+
+  function restoreDefaultLogo() {
+    const hasSavedLogo = Boolean(savedSettings.profile.logoDataUrl || savedSettings.branding?.logoDataUrl);
+    if (hasSavedLogo) {
+      const nextSettings = JSON.parse(JSON.stringify(savedSettings));
+      nextSettings.profile.logoDataUrl = '';
+      if (nextSettings.branding) nextSettings.branding.logoDataUrl = '';
+      nextSettings.accessLog = [
+        makeAccessLogEntry('Restored default community logo', 'Community profile'),
+        ...(nextSettings.accessLog || []),
+      ].slice(0, 60);
+      try {
+        savedSettings = saveCommunitySettings(communityId, nextSettings);
+        draft.accessLog = JSON.parse(JSON.stringify(savedSettings.accessLog));
+      } catch (error) {
+        console.error('Community logo could not be restored to default:', error);
+        showToast(error.message || 'Community logo could not be restored to default.', 'error');
+        return;
+      }
+    }
+    draft.profile.logoDataUrl = '';
+    if (draft.branding) draft.branding.logoDataUrl = '';
+    const logoInput = panel.querySelector('[data-logo-input]');
+    logoInput.value = '';
+    logoInput.setCustomValidity('');
+    panel.querySelector('[data-logo-preview]').innerHTML = '<span>Logo preview</span>';
+    panel.querySelector('[data-reset-logo]').disabled = true;
+    showToast('Community logo restored to default.');
   }
 
   function openEditor(title, markup, save) {
@@ -536,6 +574,10 @@ export function initModule() {
       saveTab();
       return;
     }
+    if (event.target.closest('[data-reset-logo]')) {
+      restoreDefaultLogo();
+      return;
+    }
     const toggle = event.target.closest('[data-module-toggle]');
     if (toggle && !toggle.disabled) {
       changeModule(toggle.dataset.moduleToggle, !draft.modules[toggle.dataset.moduleToggle]);
@@ -641,6 +683,7 @@ export function initModule() {
         });
         draft.profile.logoDataUrl = logoDataUrl;
         panel.querySelector('[data-logo-preview]').innerHTML = `<img src="${escapeHTML(logoDataUrl)}" alt="Community logo preview">`;
+        panel.querySelector('[data-reset-logo]').disabled = false;
         queueAudit('Updated community logo', 'Community profile');
       } catch (error) {
         console.error('Community logo preview failed:', error);
