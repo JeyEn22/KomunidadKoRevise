@@ -1,4 +1,4 @@
-CREATE TABLE user_google_identities (
+CREATE TABLE IF NOT EXISTS user_google_identities (
     user_id BIGINT NOT NULL,
     google_subject VARCHAR(255) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

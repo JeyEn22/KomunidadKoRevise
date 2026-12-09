@@ -63,6 +63,21 @@ foreach ($migrationFiles as $migrationFile) {
         continue;
     }
 
+    // Older Neon deployments applied the location/onboarding schema manually
+    // before it was added to schema_migrations. Reconcile that known state so
+    // migration 005 does not try to recreate tables that already exist.
+    if ($version === '005_owner_registration_application_support') {
+        $legacyLocationSchema = $pdo->query(
+            "SELECT to_regclass('public.ph_regions')"
+        )->fetchColumn();
+
+        if ($legacyLocationSchema !== false && $legacyLocationSchema !== null) {
+            $recordMigration->execute(['version' => $version]);
+            echo 'Recorded existing legacy schema as applied: ' . $version . PHP_EOL;
+            continue;
+        }
+    }
+
     $sql = file_get_contents($migrationFile);
     if ($sql === false || trim($sql) === '') {
         throw new RuntimeException('Migration file is empty or unreadable: ' . basename($migrationFile));

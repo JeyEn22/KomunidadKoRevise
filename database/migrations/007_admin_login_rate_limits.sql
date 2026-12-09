@@ -1,4 +1,4 @@
-CREATE TABLE admin_login_rate_limits (
+CREATE TABLE IF NOT EXISTS admin_login_rate_limits (
     identifier_type VARCHAR(8) NOT NULL,
     identifier_hash CHAR(64) NOT NULL,
     attempts INTEGER NOT NULL,
@@ -14,5 +14,5 @@ CREATE TABLE admin_login_rate_limits (
         CHECK (attempts > 0)
 );
 
-CREATE INDEX admin_login_rate_limits_updated_index
+CREATE INDEX IF NOT EXISTS admin_login_rate_limits_updated_index
     ON admin_login_rate_limits (updated_at);
