@@ -1,0 +1,210 @@
+<div data-module-view>
+  <section class="module-page module-page--security-guard" aria-labelledby="security-guard-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY SERVICES</p>
+        <h1 id="security-guard-title">Security &amp; Guard</h1>
+        <p>Manage guard duty assignments, vehicle sticker records, and service vehicle references.</p>
+      </div>
+      <label class="security-preview-role">Preview as
+        <select class="form-select form-select-sm" data-security-role aria-label="Preview as">
+          <option value="hoa">Authorized HOA personnel</option>
+          <option value="security">Security personnel · view only</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="reservation-info-banner security-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">These are documentation records only. Physical visitor inspection, entry decisions, and emergency response remain with security personnel. No CCTV, camera feed, gate automation, QR/RFID access, plate recognition, payroll, biometric attendance, or live location tracking is used.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row security-summary-row" aria-label="Security and guard summary">
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-teal"><i class="bi bi-person-badge" aria-hidden="true"></i></span><span class="module-summary-label">Guards on duty now</span><strong>4</strong><small>Across community posts</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span class="module-summary-label">Posts covered</span><strong>3 of 3</strong><small>Main gate, back gate, roving patrol</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-teal"><i class="bi bi-card-checklist" aria-hidden="true"></i></span><span class="module-summary-label">Active vehicle stickers</span><strong>486</strong><small>Reference records only</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-truck" aria-hidden="true"></i></span><span class="module-summary-label">Service vehicles</span><strong>6</strong><small>6 authorized · 1 inactive</small>
+      </div></article></div>
+    </div>
+
+    <div class="security-tabs" role="tablist" aria-label="Security records">
+      <button class="security-tab is-active" id="security-tab-duty" type="button" role="tab" aria-selected="true" aria-controls="security-panel-duty" data-security-tab="duty">Guard duty</button>
+      <button class="security-tab" id="security-tab-stickers" type="button" role="tab" aria-selected="false" aria-controls="security-panel-stickers" data-security-tab="stickers" tabindex="-1">Vehicle stickers</button>
+      <button class="security-tab" id="security-tab-vehicles" type="button" role="tab" aria-selected="false" aria-controls="security-panel-vehicles" data-security-tab="vehicles" tabindex="-1">Service vehicles</button>
+    </div>
+
+    <section class="security-tab-panel is-active" id="security-panel-duty" role="tabpanel" aria-labelledby="security-tab-duty" data-security-panel="duty">
+      <section class="card module-list-card security-list-card" aria-labelledby="guard-duty-list-title">
+        <div class="card-header module-list-header">
+          <div><h2 id="guard-duty-list-title">Guard duty assignments</h2><p>Who is assigned to which post and shift.</p></div>
+          <button type="button" class="btn btn-primary btn-sm" data-add-guard><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Assign guard</button>
+        </div>
+        <div class="module-toolbar security-toolbar">
+          <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search guard duty records</span><input type="search" class="form-control" placeholder="Search guard, post…" data-guard-search></label>
+          <select class="form-select security-filter" aria-label="Filter by post" data-guard-post><option value="All">All posts</option><option>Main gate</option><option>Back gate</option><option>Roving patrol</option></select>
+          <label class="security-date-filter"><span class="visually-hidden">Filter by date</span><input type="date" class="form-control" aria-label="Filter by date" value="2026-12-08" data-guard-date></label>
+          <select class="form-select security-filter" aria-label="Filter by duty status" data-guard-status><option value="All">All statuses</option><option>On duty</option><option>Scheduled</option><option>Needs guard</option><option>Completed</option><option>Cancelled</option></select>
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-guard-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table module-table align-middle mb-0 security-table">
+            <thead><tr>
+              <th><button class="table-sort" type="button" data-guard-sort="post">Post<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-guard-sort="startTime">Shift<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-guard-sort="guard">Guard<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-guard-sort="date">Date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-guard-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th class="text-end">Action</th>
+            </tr></thead>
+            <tbody data-guard-rows></tbody>
+          </table>
+        </div>
+        <div class="module-table-footer"><span data-guard-count></span><nav aria-label="Guard duty pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-guard-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-guard-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-guard-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav></div>
+      </section>
+      <p class="prototype-note security-tab-note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+    </section>
+
+    <section class="security-tab-panel" id="security-panel-stickers" role="tabpanel" aria-labelledby="security-tab-stickers" data-security-panel="stickers" hidden>
+      <section class="card module-list-card security-list-card" aria-labelledby="vehicle-sticker-list-title">
+        <div class="card-header module-list-header">
+          <div><h2 id="vehicle-sticker-list-title">Vehicle sticker records</h2><p>Record only. Entry decisions remain with security personnel.</p></div>
+          <div class="security-card-actions">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-sticker-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+            <button type="button" class="btn btn-primary btn-sm" data-add-sticker><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add sticker</button>
+          </div>
+        </div>
+        <div class="module-toolbar security-toolbar">
+          <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search vehicle stickers</span><input type="search" class="form-control" placeholder="Search sticker no., account, plate…" data-sticker-search></label>
+          <select class="form-select security-filter" aria-label="Filter by sticker status" data-sticker-status><option value="All">All statuses</option><option>Active</option><option>Expired</option><option>Revoked</option></select>
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-sticker-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table module-table align-middle mb-0 security-table security-sticker-table">
+            <thead><tr>
+              <th><button class="table-sort" type="button" data-sticker-sort="stickerNo">Sticker no.<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-sticker-sort="account">Account<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-sticker-sort="vehicle">Vehicle<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-sticker-sort="plateNumber">Plate number<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-sticker-sort="issueDate">Issued date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-sticker-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th class="text-end">Action</th>
+            </tr></thead>
+            <tbody data-sticker-rows></tbody>
+          </table>
+        </div>
+        <div class="module-table-footer"><span data-sticker-count></span><nav aria-label="Vehicle sticker pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-sticker-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-sticker-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-sticker-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav></div>
+      </section>
+      <p class="prototype-note security-tab-note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>A sticker is a record only. It does not grant automatic entry.</p>
+    </section>
+
+    <section class="security-tab-panel" id="security-panel-vehicles" role="tabpanel" aria-labelledby="security-tab-vehicles" data-security-panel="vehicles" hidden>
+      <section class="card module-list-card security-list-card" aria-labelledby="service-vehicle-list-title">
+        <div class="card-header module-list-header">
+          <div><h2 id="service-vehicle-list-title">Service vehicle reference</h2><p>HOA and contractor vehicles for reference at the gate.</p></div>
+          <button type="button" class="btn btn-primary btn-sm" data-add-service-vehicle><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add vehicle</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table module-table align-middle mb-0 security-table security-vehicle-table">
+            <thead><tr>
+              <th><button class="table-sort" type="button" data-vehicle-sort="plateNumber">Plate number<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-vehicle-sort="vehicleType">Vehicle type<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-vehicle-sort="owner">Owner<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-vehicle-sort="purpose">Purpose<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th><button class="table-sort" type="button" data-vehicle-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th class="text-end">Action</th>
+            </tr></thead>
+            <tbody data-service-vehicle-rows></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="prototype-note security-tab-note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Used as reference for security personnel. No real-time vehicle location. Garbage collection vehicle references match Garbage Collection Schedules.</p>
+    </section>
+
+    <aside class="offcanvas offcanvas-end security-detail-drawer" tabindex="-1" id="security-record-drawer" aria-labelledby="security-detail-title">
+      <div class="offcanvas-header reservation-drawer-header"><div data-security-detail-heading></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close record details"></button></div>
+      <div class="offcanvas-body reservation-drawer-body" data-security-detail-body></div>
+    </aside>
+
+    <div class="modal fade security-guard-modal" id="guard-assignment-modal" tabindex="-1" aria-labelledby="guard-assignment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-guard-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="guard-assignment-title">Assign guard</h2><p class="text-secondary small mb-0 mt-1">Record a duty assignment for a post and shift.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close guard assignment form"></button></div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="guard-post">Post</label><select class="form-select" id="guard-post" name="post" required><option value="">Choose post</option><option>Main gate</option><option>Back gate</option><option>Roving patrol</option></select></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="guard-person">Guard</label><select class="form-select" id="guard-person" name="guardId" required><option value="">Choose guard</option></select></div>
+            <div class="col-6"><label class="form-label fw-semibold small" for="guard-start">Shift start</label><input class="form-control" id="guard-start" name="startTime" type="time" required></div>
+            <div class="col-6"><label class="form-label fw-semibold small" for="guard-end">Shift end</label><input class="form-control" id="guard-end" name="endTime" type="time" required></div>
+            <div class="col-12"><label class="form-label fw-semibold small" for="guard-date-input">Date</label><input class="form-control" id="guard-date-input" name="date" type="date" required></div>
+            <div class="col-12"><label class="form-label fw-semibold small" for="guard-notes">Notes <span class="text-secondary fw-normal">(optional)</span></label><textarea class="form-control" id="guard-notes" name="notes" rows="2"></textarea></div>
+          </div>
+          <p class="security-form-error mt-3 mb-0" data-guard-error role="alert" hidden></p>
+          <div class="security-form-history mt-3" data-guard-history hidden></div>
+          <div class="security-cancel-assignment mt-3" data-guard-cancel-wrap hidden>
+            <label class="form-label fw-semibold small" for="guard-cancel-reason">Cancellation reason <span class="text-secondary fw-normal">(required)</span></label>
+            <textarea class="form-control" id="guard-cancel-reason" name="cancelReason" rows="2"></textarea>
+            <div class="security-form-error mt-2" data-guard-cancel-error role="alert" hidden></div>
+          </div>
+          <input type="hidden" name="recordId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-outline-danger me-auto" data-guard-cancel hidden>Cancel assignment</button><button type="submit" class="btn btn-primary" data-guard-save>Save assignment</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade security-guard-modal" id="vehicle-sticker-modal" tabindex="-1" aria-labelledby="vehicle-sticker-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><form class="modal-content" data-sticker-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="vehicle-sticker-title">Add sticker</h2><p class="text-secondary small mb-0 mt-1">Record a vehicle sticker. This does not grant entry.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close sticker form"></button></div>
+        <div class="modal-body"><div class="row g-3">
+          <div class="col-md-6"><label class="form-label fw-semibold small" for="sticker-account">Account</label><select class="form-select" id="sticker-account" name="account" required><option value="">Choose coded account</option></select></div>
+          <div class="col-md-6"><label class="form-label fw-semibold small" for="sticker-vehicle">Vehicle make and model</label><input class="form-control" id="sticker-vehicle" name="vehicle" required></div>
+          <div class="col-md-6"><label class="form-label fw-semibold small" for="sticker-plate">Plate number</label><input class="form-control" id="sticker-plate" name="plateNumber" required></div>
+          <div class="col-md-3"><label class="form-label fw-semibold small" for="sticker-issue-date">Issue date</label><input class="form-control" id="sticker-issue-date" name="issueDate" type="date" required></div>
+          <div class="col-md-3"><label class="form-label fw-semibold small" for="sticker-expiry-date">Expiry date</label><input class="form-control" id="sticker-expiry-date" name="expiryDate" type="date" required></div>
+        </div><p class="security-form-error mt-3 mb-0" data-sticker-error role="alert" hidden></p><input type="hidden" name="stickerId"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-sticker-save>Save sticker</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade security-guard-modal" id="sticker-revoke-modal" tabindex="-1" aria-labelledby="sticker-revoke-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-revoke-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="sticker-revoke-title">Revoke sticker</h2><p class="text-secondary small mb-0 mt-1">A reason is required and will be kept in the history.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close revoke form"></button></div>
+        <div class="modal-body"><label class="form-label fw-semibold small" for="sticker-revoke-reason">Reason</label><textarea class="form-control" id="sticker-revoke-reason" name="reason" rows="3" required></textarea><p class="security-form-error mt-2 mb-0" data-revoke-error role="alert" hidden></p><input type="hidden" name="stickerId"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Revoke sticker</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade security-guard-modal" id="sticker-renew-modal" tabindex="-1" aria-labelledby="sticker-renew-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-renew-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="sticker-renew-title">Renew sticker</h2><p class="text-secondary small mb-0 mt-1">Enter the new expiry date for this sticker record.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close renew form"></button></div>
+        <div class="modal-body"><label class="form-label fw-semibold small" for="sticker-renew-expiry">New expiry date</label><input class="form-control" id="sticker-renew-expiry" name="expiryDate" type="date" required><p class="security-form-error mt-2 mb-0" data-renew-error role="alert" hidden></p><input type="hidden" name="stickerId"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save renewal</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade security-guard-modal" id="service-vehicle-modal" tabindex="-1" aria-labelledby="service-vehicle-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-service-vehicle-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-title">Add service vehicle</h2><p class="text-secondary small mb-0 mt-1">Record a vehicle for gate reference; no location tracking is used.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close service vehicle form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="service-vehicle-plate">Plate number</label><input class="form-control mb-3" id="service-vehicle-plate" name="plateNumber" required>
+          <label class="form-label fw-semibold small" for="service-vehicle-type">Vehicle type</label><input class="form-control mb-3" id="service-vehicle-type" name="vehicleType" required>
+          <label class="form-label fw-semibold small" for="service-vehicle-owner">Owner (HOA or contractor)</label><input class="form-control mb-3" id="service-vehicle-owner" name="owner" required>
+          <label class="form-label fw-semibold small" for="service-vehicle-purpose">Purpose</label><input class="form-control mb-3" id="service-vehicle-purpose" name="purpose" required>
+          <label class="form-label fw-semibold small" for="service-vehicle-status">Status</label><select class="form-select" id="service-vehicle-status" name="status" required><option>Authorized</option><option>Inactive</option></select>
+          <div data-service-reason-wrap hidden><label class="form-label fw-semibold small mt-3" for="service-vehicle-reason">Reason for setting inactive <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control" id="service-vehicle-reason" name="reason" rows="2"></textarea></div>
+          <p class="security-form-error mt-2 mb-0" data-service-vehicle-error role="alert" hidden></p><input type="hidden" name="vehicleId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-service-vehicle-save>Save vehicle</button></div>
+      </form></div>
+    </div>
+  </section>
+</div>

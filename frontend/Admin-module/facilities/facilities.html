@@ -1,0 +1,224 @@
+<div data-module-view>
+  <section class="module-page module-page--facilities" aria-labelledby="facilities-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY SERVICES</p>
+        <h1 id="facilities-page-title">Facilities &amp; Availability</h1>
+        <p>Set up facilities, rates, booking rules, and availability.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-facilities-add>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add facility
+      </button>
+    </div>
+
+    <div class="facilities-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">Rates and booking rules are configured for this community. Reservations require approval when the facility rule says so; charges are records only. Record payments in <a href="#financial/payments">Payment Records</a>. Facility condition and supervision remain with authorized community personnel.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row facilities-summary-row" aria-label="Facility summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-buildings" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Facilities</span><strong data-facility-summary="total">5</strong><small>Community spaces</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Available for booking</span><strong data-facility-summary="available">4</strong><small>Current facility status</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 facilities-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-tools" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Under maintenance</span><strong data-facility-summary="maintenance">1</strong><small>Review approved bookings</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-calendar2-week" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Bookings this week</span><strong data-facility-summary="bookings">11</strong><small>Approved reservation records</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card facilities-list-card" aria-labelledby="facilities-list-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="facilities-list-title">Community facilities</h2><p>Set up facilities, rates, booking rules, and availability.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-facilities-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+      </div>
+      <div class="module-toolbar facilities-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search facilities</span>
+          <input type="search" class="form-control" placeholder="Search facility…" data-facility-search>
+        </label>
+        <select class="form-select facilities-filter" aria-label="Filter by facility status" data-facility-status-filter>
+          <option value="All">All statuses</option><option>Available</option><option>Under maintenance</option><option>Closed for booking</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-facility-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 facilities-table">
+          <thead><tr>
+            <th scope="col"><button class="table-sort" type="button" data-facility-sort="name">Facility<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-facility-sort="capacity">Capacity<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-facility-sort="operatingStart">Operating hours<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-facility-sort="rateAmount">Rate<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-facility-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col" class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-facility-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-facility-count></span>
+        <nav aria-label="Facility pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-facility-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+          <li class="page-item disabled"><span class="page-link" data-facility-page>1 / 1</span></li>
+          <li class="page-item"><button class="page-link" type="button" data-facility-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav>
+      </div>
+    </section>
+
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database. Facility condition and supervision remain with authorized community personnel.</p>
+
+    <aside class="offcanvas offcanvas-end facility-detail-drawer" tabindex="-1" id="facility-detail-drawer" aria-labelledby="facility-detail-title">
+      <div class="offcanvas-header facility-drawer-header">
+        <div class="facility-detail-identity" data-facility-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close facility details"></button>
+      </div>
+      <div class="offcanvas-body facility-drawer-body" data-facility-detail-body></div>
+    </aside>
+
+    <div class="modal fade facility-modal" id="facility-edit-modal" tabindex="-1" aria-labelledby="facility-edit-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="facility-edit-form" novalidate>
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="facility-edit-title">Add facility</h2><p class="text-secondary small mb-0 mt-1">Rates and booking rules apply to this community only.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close facility form"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="facilityId">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="facility-name">Facility name</label>
+                <input class="form-control" id="facility-name" name="name" maxlength="120" required aria-describedby="facility-name-error" data-facility-field="name">
+                <div class="invalid-feedback" id="facility-name-error" data-facility-error="name"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="facility-description">Description</label>
+                <textarea class="form-control" id="facility-description" name="description" rows="2" maxlength="500" placeholder="Facility details or reservation notes"></textarea>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-capacity">Capacity</label>
+                <div class="input-group"><input class="form-control" id="facility-capacity" name="capacity" type="number" min="1" step="1" required aria-describedby="facility-capacity-error" data-facility-field="capacity"><span class="input-group-text">people</span></div>
+                <div class="invalid-feedback" id="facility-capacity-error" data-facility-error="capacity"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-status">Status</label>
+                <select class="form-select" id="facility-status" name="status" required aria-describedby="facility-status-error" data-facility-field="status">
+                  <option value="">Choose status</option><option>Available</option><option>Under maintenance</option><option>Closed for booking</option>
+                </select>
+                <div class="invalid-feedback" id="facility-status-error" data-facility-error="status"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-hours-start">Operating hours · start</label>
+                <input class="form-control" id="facility-hours-start" name="operatingStart" type="time" required aria-describedby="facility-hours-start-error" data-facility-field="operatingStart">
+                <div class="invalid-feedback" id="facility-hours-start-error" data-facility-error="operatingStart"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-hours-end">Operating hours · end</label>
+                <input class="form-control" id="facility-hours-end" name="operatingEnd" type="time" required aria-describedby="facility-hours-end-error" data-facility-field="operatingEnd">
+                <div class="invalid-feedback" id="facility-hours-end-error" data-facility-error="operatingEnd"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-rate-amount">Rate</label>
+                <div class="input-group"><span class="input-group-text">₱</span><input class="form-control" id="facility-rate-amount" name="rateAmount" type="number" min="0" step="0.01" required aria-describedby="facility-rate-error" data-facility-field="rateAmount"></div>
+                <div class="invalid-feedback" id="facility-rate-error" data-facility-error="rateAmount"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-rate-unit">Rate unit</label>
+                <select class="form-select" id="facility-rate-unit" name="rateUnit" required>
+                  <option>per hour</option><option>per 2 hours</option><option>per 3 hours</option><option>per 4 hours</option><option>per day</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-deposit">Deposit <span class="text-secondary fw-normal">(optional)</span></label>
+                <div class="input-group"><span class="input-group-text">₱</span><input class="form-control" id="facility-deposit" name="deposit" type="number" min="0" step="0.01"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-max-length">Maximum booking length (hours)</label>
+                <input class="form-control" id="facility-max-length" name="maxBookingLength" type="number" min="1" step="1">
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="facility-advance-notice">Advance notice (days)</label>
+                <input class="form-control" id="facility-advance-notice" name="advanceNotice" type="number" min="0" step="1">
+              </div>
+              <div class="col-12">
+                <fieldset class="facility-roles-fieldset">
+                  <legend class="form-label fw-semibold small">Who can book</legend>
+                  <div class="d-flex flex-wrap gap-3">
+                    <label class="form-check"><input class="form-check-input" type="checkbox" name="roles" value="Homeowners"><span class="form-check-label">Homeowners</span></label>
+                    <label class="form-check"><input class="form-check-input" type="checkbox" name="roles" value="Tenants"><span class="form-check-label">Tenants</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" id="facility-approval" name="requiresApproval" type="checkbox" checked>
+                  <label class="form-check-label small fw-semibold" for="facility-approval">Requires approval</label>
+                </div>
+              </div>
+              <div class="col-12" data-facility-status-reason-wrap hidden>
+                <label class="form-label fw-semibold small" for="facility-status-reason">Reason for status change</label>
+                <textarea class="form-control" id="facility-status-reason" name="statusReason" rows="2" maxlength="500" aria-describedby="facility-status-reason-error"></textarea>
+                <div class="invalid-feedback" id="facility-status-reason-error" data-facility-error="statusReason"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save facility</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade facility-modal" id="facility-block-modal" tabindex="-1" aria-labelledby="facility-block-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="facility-block-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="facility-block-title">Block dates</h2><p class="text-secondary small mb-0 mt-1" data-block-facility-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close block dates form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="facilityId">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="facility-block-start-date">Start date</label><input class="form-control" id="facility-block-start-date" name="startDate" type="date" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="facility-block-end-date">End date</label><input class="form-control" id="facility-block-end-date" name="endDate" type="date" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="facility-block-start-time">Start time</label><input class="form-control" id="facility-block-start-time" name="startTime" type="time" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="facility-block-end-time">End time</label><input class="form-control" id="facility-block-end-time" name="endTime" type="time" required></div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="facility-block-reason">Reason</label><textarea class="form-control" id="facility-block-reason" name="reason" rows="3" maxlength="500" required></textarea><div class="invalid-feedback" data-block-error></div></div>
+              <div class="col-12"><div class="alert alert-warning py-2 mb-0" data-block-impact hidden></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save blocked dates</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade facility-modal" id="facility-status-modal" tabindex="-1" aria-labelledby="facility-status-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="facility-status-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="facility-status-title">Set maintenance status</h2><p class="text-secondary small mb-0 mt-1" data-status-facility-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close status form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="facilityId">
+            <label class="form-label fw-semibold small" for="facility-status-select">Status</label>
+            <select class="form-select mb-3" id="facility-status-select" name="status" required><option>Available</option><option>Under maintenance</option><option>Closed for booking</option></select>
+            <div class="alert alert-warning py-2 mb-3" data-status-impact hidden></div>
+            <label class="form-label fw-semibold small" for="facility-status-reason-input">Reason</label>
+            <textarea class="form-control" id="facility-status-reason-input" name="reason" rows="3" maxlength="500" required></textarea>
+            <div class="invalid-feedback" data-status-error></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save status</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

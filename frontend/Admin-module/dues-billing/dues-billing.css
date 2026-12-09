@@ -1,0 +1,410 @@
+.module-page--dues-billing .module-summary-icon {
+  background: #EDF3FF;
+  color: #2563EB;
+}
+
+.module-page--dues-billing .billing-summary-card--danger .module-summary-icon {
+  background: #FEECEC;
+  color: #C53030;
+}
+
+.module-page--dues-billing .billing-summary-card--danger .module-summary-label,
+.module-page--dues-billing .billing-summary-card--danger strong {
+  color: #B4232D;
+}
+
+.module-page--dues-billing .billing-cycle-card {
+  overflow: hidden;
+}
+
+.module-page--dues-billing .billing-cycle-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--kk-border);
+}
+
+.module-page--dues-billing .billing-cycle-header h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: .93rem;
+  font-weight: 700;
+}
+
+.module-page--dues-billing .billing-cycle-header .eyebrow {
+  color: var(--kk-muted);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.module-page--dues-billing .billing-cycle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.module-page--dues-billing .billing-cycle-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 20px 12px;
+}
+
+.module-page--dues-billing .billing-cycle-metrics {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.module-page--dues-billing .billing-cycle-metrics > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding-left: 13px;
+  border-left: 2px solid #E8EEF6;
+}
+
+.module-page--dues-billing .billing-cycle-metrics small {
+  color: var(--kk-muted);
+  font-size: .65rem;
+}
+
+.module-page--dues-billing .billing-cycle-metrics strong {
+  color: var(--kk-text);
+  font-size: .81rem;
+  font-weight: 650;
+}
+
+.module-page--dues-billing .billing-setup-edit {
+  flex: 0 0 auto;
+  padding-right: 0;
+  padding-left: 0;
+  color: var(--kk-blue);
+  font-size: .7rem;
+  text-decoration: none;
+}
+
+.module-page--dues-billing .billing-cycle-note {
+  padding: 0 20px 15px;
+  color: var(--kk-muted);
+  font-size: .67rem;
+}
+
+.module-page--dues-billing .billing-cycle-note i {
+  color: var(--kk-blue);
+}
+
+.module-page--dues-billing .billing-records-card {
+  overflow: hidden;
+}
+
+.module-page--dues-billing .billing-toolbar {
+  align-items: center;
+}
+
+.module-page--dues-billing .billing-period-filter {
+  width: auto;
+  min-width: 145px;
+  min-height: 38px;
+  font-size: .76rem;
+}
+
+.module-page--dues-billing .billing-table {
+  min-width: 1050px;
+}
+
+.module-page--dues-billing .billing-table th,
+.module-page--dues-billing .billing-table td {
+  padding-right: .9rem;
+  padding-left: .9rem;
+  white-space: nowrap;
+}
+
+.module-page--dues-billing .billing-account-cell {
+  display: grid;
+  gap: 3px;
+}
+
+.module-page--dues-billing .billing-account-cell strong {
+  color: var(--kk-text);
+  font-weight: 600;
+}
+
+.module-page--dues-billing .billing-account-cell small {
+  color: #8A98AB;
+  font-size: .65rem;
+}
+
+.module-page--dues-billing .billing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  font-size: .66rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-page--dues-billing .billing-status::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.module-page--dues-billing .billing-status--paid,
+.module-page--dues-billing .billing-status--partially-paid {
+  background: var(--kk-green-soft);
+  color: #16835F;
+}
+
+.module-page--dues-billing .billing-status--unpaid,
+.module-page--dues-billing .billing-status--pending-verification {
+  background: var(--kk-amber-soft);
+  color: #A85D00;
+}
+
+.module-page--dues-billing .billing-status--overdue {
+  background: #FEECEC;
+  color: #C53030;
+}
+
+.module-page--dues-billing .billing-view-button {
+  min-width: 70px;
+}
+
+.module-page--dues-billing .billing-detail-drawer {
+  --bs-offcanvas-width: min(650px, 100vw);
+  background: var(--kk-bg);
+}
+
+.module-page--dues-billing .billing-drawer-header {
+  align-items: flex-start;
+  gap: 15px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--kk-border);
+  background: var(--kk-surface);
+}
+
+.module-page--dues-billing .billing-drawer-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.module-page--dues-billing .billing-drawer-identity h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.module-page--dues-billing .billing-drawer-identity p {
+  margin: 6px 0 12px;
+  color: var(--kk-muted);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.module-page--dues-billing .billing-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.module-page--dues-billing .billing-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 17px 21px 24px;
+}
+
+.module-page--dues-billing .billing-detail-section {
+  padding: 15px;
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius);
+  background: var(--kk-surface);
+  box-shadow: var(--kk-shadow);
+}
+
+.module-page--dues-billing .billing-detail-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--kk-text);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.module-page--dues-billing .billing-detail-section h3 i {
+  color: var(--kk-blue);
+  font-size: 1rem;
+}
+
+.module-page--dues-billing .billing-charge-list {
+  display: grid;
+  gap: 10px;
+}
+
+.module-page--dues-billing .billing-charge-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--kk-muted);
+  font-size: .72rem;
+}
+
+.module-page--dues-billing .billing-charge-row strong {
+  color: var(--kk-text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.module-page--dues-billing .billing-charge-total {
+  margin-top: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-text);
+  font-weight: 700;
+}
+
+.module-page--dues-billing .billing-adjustment-reason {
+  display: block;
+  margin-top: 3px;
+  color: #8996A8;
+  font-size: .62rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.module-page--dues-billing .billing-history-table {
+  width: 100%;
+  font-size: .66rem;
+}
+
+.module-page--dues-billing .billing-history-table th {
+  padding: 0 8px 8px 0;
+  color: var(--kk-muted);
+  font-size: .61rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-page--dues-billing .billing-history-table td {
+  padding: 8px 8px 8px 0;
+  border-top: 1px solid #EEF1F5;
+  color: var(--kk-text);
+  vertical-align: top;
+}
+
+.module-page--dues-billing .billing-audit-list {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-page--dues-billing .billing-audit-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.module-page--dues-billing .billing-audit-item::before {
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--kk-blue);
+  content: "";
+}
+
+.module-page--dues-billing .billing-audit-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.module-page--dues-billing .billing-audit-copy strong {
+  color: var(--kk-text);
+  font-size: .69rem;
+  font-weight: 600;
+}
+
+.module-page--dues-billing .billing-audit-copy small {
+  color: var(--kk-muted);
+  font-size: .63rem;
+}
+
+.module-page--dues-billing .billing-delinquency-warning {
+  margin: 0;
+  font-size: .72rem;
+}
+
+.module-page--dues-billing .billing-modal-note {
+  color: var(--kk-muted);
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 991.98px) {
+  .module-page--dues-billing .billing-cycle-body {
+    align-items: flex-start;
+  }
+
+  .module-page--dues-billing .billing-cycle-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .module-page--dues-billing .billing-cycle-header,
+  .module-page--dues-billing .billing-cycle-body {
+    flex-direction: column;
+  }
+
+  .module-page--dues-billing .billing-cycle-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .module-page--dues-billing .billing-cycle-body {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .module-page--dues-billing .billing-cycle-metrics {
+    width: 100%;
+  }
+
+  .module-page--dues-billing .billing-cycle-note {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .module-page--dues-billing .billing-period-filter {
+    width: 100%;
+  }
+
+  .module-page--dues-billing .billing-drawer-header {
+    padding: 18px 16px;
+  }
+
+  .module-page--dues-billing .billing-drawer-body {
+    padding: 14px 14px 20px;
+  }
+
+  .module-page--dues-billing .billing-history-table {
+    min-width: 480px;
+  }
+}

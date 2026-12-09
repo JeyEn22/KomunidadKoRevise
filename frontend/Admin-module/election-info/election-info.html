@@ -1,0 +1,112 @@
+<div data-module-view>
+  <section class="module-page election-page" aria-labelledby="election-page-title">
+    <header class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY COMMUNICATION</p>
+        <h1 id="election-page-title">Election Information</h1>
+        <p>Post the schedule, candidates, and results of the HOA election.</p>
+      </div>
+      <div class="election-page-actions">
+        <button class="btn btn-outline-secondary" type="button" data-homeowner-preview><i class="bi bi-eye me-1" aria-hidden="true"></i>Preview homeowner view</button>
+        <button class="btn btn-primary" type="button" data-send-election-alert><i class="bi bi-megaphone me-1" aria-hidden="true"></i>Send announcement alert</button>
+      </div>
+    </header>
+
+    <div class="election-demo-bar">
+      <label for="election-preview-phase">Preview phase</label>
+      <select class="form-select form-select-sm" id="election-preview-phase" data-election-phase>
+        <option value="upcoming">Upcoming</option><option value="filing">Filing open</option><option value="election">Election day</option><option value="results">Results posted</option>
+      </select>
+    </div>
+
+    <div class="alert election-info-banner" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>This page is for information only. Voting and counting are done by the Election Committee according to the HOA bylaws, not in this app.</span></div>
+
+    <section class="card election-schedule-card" aria-labelledby="election-schedule-title">
+      <div class="card-header module-list-header">
+        <div><span class="election-section-kicker">2027 HOA ELECTION</span><h2 id="election-schedule-title">2027 Board of Directors election</h2><p>Schedule and information for homeowners</p></div>
+        <div class="schedule-heading-actions"><span class="election-phase-badge" data-phase-badge></span><button class="btn btn-outline-secondary btn-sm" type="button" data-edit-schedule><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit schedule</button></div>
+      </div>
+      <div class="election-timeline" data-election-timeline></div>
+    </section>
+
+    <section class="card module-list-card election-candidates-card" aria-labelledby="candidates-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="candidates-title">Candidates</h2><p>Candidate profiles are published with their consent.</p></div>
+        <button class="btn btn-primary btn-sm" type="button" data-add-candidate><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add candidate profile</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 election-candidate-table">
+          <thead><tr>
+            <th><button class="table-sort" type="button" data-candidate-sort="name">Candidate <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-candidate-sort="position">Position <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></button></th>
+            <th>Property</th><th>Status</th><th class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-candidate-rows></tbody>
+        </table>
+      </div>
+      <div class="election-candidate-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Qualification is decided by the Election Committee. The admin only records the status.</div>
+    </section>
+
+    <section class="card module-list-card election-results-card" aria-labelledby="election-results-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="election-results-title">Results</h2><p>Official document provided by the Election Committee</p></div>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-upload-result><i class="bi bi-upload me-1" aria-hidden="true"></i>Upload official result document</button>
+      </div>
+      <input type="file" class="visually-hidden" id="election-result-file" name="resultFile" data-result-file accept="application/pdf,image/*">
+      <div class="election-result-content" data-result-content></div>
+    </section>
+    <section class="card election-audit-card" aria-labelledby="election-audit-title" data-audit-card hidden>
+      <div class="card-header module-list-header"><div><h2 id="election-audit-title">Candidate status audit trail</h2><p>Status updates and recorded reasons</p></div></div>
+      <ul class="election-audit-list" data-audit-list></ul>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Frontend demo only. No online voting, ballots, vote counts, or binding resolutions are handled in this app.</p>
+
+    <div class="modal fade" id="election-schedule-modal" tabindex="-1" aria-labelledby="election-schedule-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" data-schedule-form>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="election-schedule-modal-title">Edit election schedule</h2><p class="text-secondary small mb-0 mt-1">Dates are shown on the homeowner information page.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="filing-start">Filing start</label><input class="form-control" id="filing-start" name="filingStart" type="date" required></div>
+          <div class="col-md-6"><label class="form-label" for="filing-end">Filing end</label><input class="form-control" id="filing-end" name="filingEnd" type="date" required></div>
+          <div class="col-md-6"><label class="form-label" for="forum-date">Candidates' forum date</label><input class="form-control" id="forum-date" name="forumDate" type="date" required></div>
+          <div class="col-md-6"><label class="form-label" for="forum-location">Candidates' forum place</label><input class="form-control" id="forum-location" name="forumLocation" maxlength="120" required></div>
+          <div class="col-md-6"><label class="form-label" for="election-date">Election day</label><input class="form-control" id="election-date" name="electionDate" type="date" required></div>
+          <div class="col-md-3"><label class="form-label" for="election-start">Start time</label><input class="form-control" id="election-start" name="electionStart" type="time" required></div>
+          <div class="col-md-3"><label class="form-label" for="election-end">End time</label><input class="form-control" id="election-end" name="electionEnd" type="time" required></div>
+          <div class="col-md-6"><label class="form-label" for="election-location">Election place</label><input class="form-control" id="election-location" name="electionLocation" maxlength="120" required></div>
+          <div class="col-md-6"><label class="form-label" for="results-note">Results posting note</label><input class="form-control" id="results-note" name="resultsNote" maxlength="120" required></div>
+        </div><div class="alert alert-danger mt-3 mb-0" data-schedule-error hidden></div></div>
+        <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save schedule</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade" id="candidate-modal" tabindex="-1" aria-labelledby="candidate-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" data-candidate-form>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="candidate-modal-title">Add candidate profile</h2><p class="text-secondary small mb-0 mt-1">Publish only information the candidate has consented to share.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><div class="mb-3"><label class="form-label" for="candidate-name">Name</label><input class="form-control" id="candidate-name" name="name" maxlength="100" required></div>
+          <div class="mb-3"><label class="form-label" for="candidate-position">Position</label><select class="form-select" id="candidate-position" name="position" required><option value="">Select position</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Treasurer</option><option>Auditor</option><option>Director</option></select></div>
+          <div class="row g-3 mb-3"><div class="col-6"><label class="form-label" for="candidate-block">Block</label><input class="form-control" id="candidate-block" name="block" inputmode="numeric" maxlength="2" placeholder="04" required></div><div class="col-6"><label class="form-label" for="candidate-lot">Lot</label><input class="form-control" id="candidate-lot" name="lot" inputmode="numeric" maxlength="2" placeholder="12" required></div></div>
+          <div class="mb-3"><label class="form-label" for="candidate-platform">Short platform <small class="text-secondary">(up to 200 characters)</small></label><textarea class="form-control" id="candidate-platform" name="platform" maxlength="200" rows="3"></textarea><div class="candidate-character-count"><span data-platform-count>0</span>/200</div></div>
+          <div><label class="form-label" for="candidate-photo">Photo <small class="text-secondary">(optional)</small></label><input class="form-control" id="candidate-photo" name="photo" type="file" accept="image/*"></div>
+          <div class="alert alert-danger mt-3 mb-0" data-candidate-error hidden></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save profile</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade" id="candidate-status-modal" tabindex="-1" aria-labelledby="candidate-status-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-status-form>
+        <div class="modal-header"><h2 class="modal-title fs-5" id="candidate-status-title">Edit candidate status</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><input type="hidden" name="candidateId"><label class="form-label" for="candidate-status">Status</label><select class="form-select mb-3" id="candidate-status" name="status"><option>Filed</option><option>For committee review</option><option>Qualified</option><option>Not qualified</option></select><label class="form-label" for="candidate-status-reason">Reason <span class="text-secondary">(required for Not qualified)</span></label><textarea class="form-control" id="candidate-status-reason" name="reason" rows="3" maxlength="300"></textarea><div class="alert alert-danger mt-3 mb-0" data-status-error hidden></div></div>
+        <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save status</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade" id="homeowner-preview-modal" tabindex="-1" aria-labelledby="homeowner-preview-title" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="homeowner-preview-title">Election information</h2><p class="text-secondary small mb-0 mt-1">Homeowner preview</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body homeowner-preview-content"><div class="alert election-info-banner"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>Voting is conducted by the Election Committee. You can't vote in this app.</span></div><div data-homeowner-schedule></div><div data-homeowner-candidates></div></div>
+        <div class="modal-footer"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Close</button></div>
+      </div></div>
+    </div>
+  </section>
+</div>

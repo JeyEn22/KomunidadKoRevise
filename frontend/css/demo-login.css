@@ -1,0 +1,10 @@
+.demo-login-page { background: radial-gradient(circle at 50% 0, #E8F0FF 0, var(--kk-bg) 52%); }
+.demo-login-shell { display: grid; min-height: 100vh; place-items: center; padding-top: 2rem; padding-bottom: 2rem; }
+.demo-login-card { width: min(100%, 440px); padding: clamp(1.5rem, 5vw, 2.5rem); }
+.demo-login-brand { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 2rem; color: var(--kk-navy); font-size: 1.15rem; font-weight: 700; }
+.demo-login-brand > span:last-child > span { color: var(--kk-blue); }
+.demo-login-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: .7rem; background: var(--kk-navy); color: #fff; font-size: 1rem; }
+.demo-login-card h1 { margin-bottom: .6rem; color: var(--kk-navy); font-size: clamp(1.6rem, 6vw, 2rem); font-weight: 700; }
+.demo-login-credentials { padding: .8rem 1rem; border: 1px solid var(--kk-border); border-radius: .6rem; background: #F8FAFC; font-size: .85rem; line-height: 1.8; }
+.demo-login-error { margin: 0 0 1rem; color: var(--kk-red); font-size: .85rem; }
+.demo-login-back { display: block; margin-top: 1.5rem; text-align: center; font-size: .85rem; }

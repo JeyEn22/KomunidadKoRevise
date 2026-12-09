@@ -1,0 +1,603 @@
+.module-page--resident-property-report .resident-report-heading {
+  align-items: flex-start;
+}
+
+.module-page--resident-property-report [hidden] {
+  display: none !important;
+}
+
+.resident-report-role {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  color: var(--kk-muted);
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+.resident-report-role .form-select {
+  width: 175px;
+  min-height: 36px;
+  font-size: .75rem;
+}
+
+.resident-report-tabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  padding: 4px;
+  border: 1px solid var(--kk-border);
+  border-radius: .75rem;
+  background: #F7F9FC;
+  scrollbar-width: thin;
+}
+
+.resident-report-tab {
+  flex: 0 0 auto;
+  min-height: 37px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: .55rem;
+  background: transparent;
+  color: #64748B;
+  font-size: .73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.resident-report-tab:hover {
+  color: var(--kk-blue);
+}
+
+.resident-report-tab.active {
+  background: white;
+  color: var(--kk-blue);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .11);
+}
+
+.resident-report-filter-card {
+  margin-bottom: 15px;
+  padding: 15px 18px 12px;
+}
+
+.resident-report-filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 11px;
+}
+
+.resident-report-filter-form > label {
+  display: grid;
+  min-width: 150px;
+  gap: 5px;
+  color: #637187;
+  font-size: .65rem;
+  font-weight: 600;
+}
+
+.resident-report-filter-form > label:first-child {
+  min-width: 165px;
+}
+
+.resident-report-filter-form .form-select,
+.resident-report-filter-form .form-control {
+  min-height: 37px;
+  font-size: .73rem;
+}
+
+.resident-report-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.resident-report-filter-actions .btn {
+  min-height: 37px;
+  font-size: .72rem;
+}
+
+.resident-report-filter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-top: 11px;
+  color: #8491A5;
+  font-size: .65rem;
+}
+
+.resident-report-run-status {
+  color: var(--kk-teal);
+  font-weight: 600;
+}
+
+.resident-report-pending {
+  margin-bottom: 15px;
+  padding: 10px 13px;
+  font-size: .75rem;
+}
+
+.resident-report-summary {
+  margin-bottom: 16px;
+}
+
+.resident-report-summary .module-summary-card .card-body {
+  min-height: 102px;
+}
+
+.resident-report-summary .module-summary-card--warning {
+  border-color: #F6D99A;
+  background: #FFFBEB;
+}
+
+.resident-report-summary .module-summary-card--warning .module-summary-label,
+.resident-report-summary .module-summary-card--warning strong {
+  color: #9A5B00;
+}
+
+.resident-report-grid {
+  margin-bottom: 15px;
+}
+
+.resident-report-card {
+  overflow: hidden;
+  border-color: var(--kk-border);
+}
+
+.resident-report-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 17px 19px 13px;
+}
+
+.resident-report-card-header h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.resident-report-card-header p {
+  margin: 5px 0 0;
+  color: #8996A8;
+  font-size: .67rem;
+}
+
+.resident-report-card-header > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: #2563EB;
+  font-size: .65rem;
+  text-align: right;
+}
+
+.resident-report-card-header > a:hover {
+  text-decoration: underline;
+}
+
+.resident-report-card-header > a i {
+  font-size: .62rem;
+}
+
+.resident-report-table {
+  min-width: 760px;
+  font-size: .72rem;
+}
+
+.resident-report-table thead th {
+  padding-top: .68rem;
+  padding-bottom: .68rem;
+  color: #718096;
+  font-size: .63rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.resident-report-table tbody td {
+  color: #455368;
+  vertical-align: middle;
+}
+
+.resident-report-table tfoot td,
+.resident-report-total-row td {
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-text) !important;
+  font-weight: 700;
+}
+
+.resident-report-empty {
+  padding: 24px 12px !important;
+  color: #718096 !important;
+  text-align: center;
+}
+
+.resident-occupancy-mix {
+  display: grid;
+  gap: 16px;
+  padding: 9px 20px 21px;
+}
+
+.resident-occupancy-stacked {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #EEF2F7;
+}
+
+.resident-occupancy-stacked span {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.resident-occupancy-owner {
+  background: #2A8D83;
+}
+
+.resident-occupancy-tenant {
+  background: #5B8DEF;
+}
+
+.resident-occupancy-vacant {
+  background: #F0B44D;
+}
+
+.resident-occupancy-legend {
+  display: grid;
+  gap: 10px;
+}
+
+.resident-occupancy-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #657388;
+  font-size: .67rem;
+}
+
+.resident-occupancy-legend-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resident-occupancy-legend-label i {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 3px;
+}
+
+.resident-occupancy-legend-row strong {
+  color: var(--kk-text);
+  font-size: .68rem;
+}
+
+.resident-occupancy-legend-row small {
+  margin-left: 4px;
+  color: #8996A8;
+  font-size: .62rem;
+}
+
+.resident-change-card {
+  margin-bottom: 15px;
+}
+
+.resident-role-list {
+  display: grid;
+  gap: 0;
+  padding: 0 19px;
+}
+
+.resident-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #EEF1F5;
+  color: #637187;
+  font-size: .69rem;
+}
+
+.resident-role-row:last-child {
+  border-bottom: 0;
+}
+
+.resident-role-row strong {
+  color: var(--kk-text);
+  font-size: .76rem;
+}
+
+.resident-report-inline-note {
+  margin: 3px 19px 17px;
+  color: #8491A5;
+  font-size: .64rem;
+  line-height: 1.45;
+}
+
+.resident-report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 0 19px 15px;
+}
+
+.resident-report-toolbar .module-search {
+  width: min(320px, 100%);
+}
+
+.resident-report-toolbar .module-search input,
+.resident-report-toolbar .form-select,
+.resident-report-toolbar .form-control {
+  min-height: 38px;
+  font-size: .74rem;
+}
+
+.resident-report-type-filter {
+  min-width: 155px;
+}
+
+.resident-report-toolbar > label:not(.module-search) {
+  display: grid;
+  min-width: 145px;
+  gap: 4px;
+  color: #637187;
+  font-size: .64rem;
+  font-weight: 600;
+}
+
+.resident-movement-toolbar > label {
+  min-width: 165px !important;
+}
+
+.resident-report-toolbar > .btn {
+  min-height: 38px;
+  font-size: .72rem;
+}
+
+.resident-report-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 19px;
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-muted);
+  font-size: .7rem;
+}
+
+.resident-report-table-footer .page-link {
+  color: var(--kk-text);
+}
+
+.resident-report-table-footer .disabled .page-link {
+  color: #A5B1C1;
+}
+
+.resident-report-table-note {
+  margin: 0;
+  padding: 0 19px 14px;
+  color: #8491A5;
+  font-size: .63rem;
+}
+
+.resident-report-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 15px;
+  padding: 14px 18px;
+  border-color: var(--kk-border);
+  background: #FBFCFE;
+}
+
+.resident-report-footer-copy p {
+  margin: 0;
+  color: #718096;
+  font-size: .67rem;
+}
+
+.resident-report-footer-copy p + p {
+  margin-top: 4px;
+}
+
+.resident-report-history {
+  margin-top: 7px;
+  color: #8793A4;
+  font-size: .62rem;
+}
+
+.resident-report-history ul {
+  margin: 4px 0 0;
+  padding-left: 17px;
+}
+
+.resident-report-footer .btn {
+  flex: 0 0 auto;
+}
+
+.resident-report-disclaimer {
+  margin: 9px 0 0;
+  color: #8491A5;
+  font-size: .64rem;
+  line-height: 1.5;
+}
+
+.resident-property-drawer {
+  width: min(480px, 100vw) !important;
+  border-left: 1px solid var(--kk-border);
+}
+
+.resident-property-drawer .offcanvas-header {
+  align-items: flex-start;
+  padding: 22px 22px 17px;
+  border-bottom: 1px solid var(--kk-border);
+}
+
+.resident-property-drawer .offcanvas-title {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resident-property-drawer .eyebrow {
+  color: #7A8BA2;
+  font-size: .59rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.resident-property-detail-list {
+  display: grid;
+  gap: 0;
+  margin: 0 0 20px;
+}
+
+.resident-property-detail-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #EEF1F5;
+  font-size: .72rem;
+}
+
+.resident-property-detail-list dt {
+  color: #8793A4;
+  font-weight: 500;
+}
+
+.resident-property-detail-list dd {
+  margin: 0;
+  color: #34445C;
+  font-weight: 600;
+  text-align: right;
+}
+
+.resident-report-access {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 767.98px) {
+  .module-page--resident-property-report .resident-report-heading {
+    flex-direction: column;
+  }
+
+  .resident-report-role {
+    margin-top: 0;
+  }
+
+  .resident-report-filter-card {
+    padding: 13px;
+  }
+
+  .resident-report-filter-form {
+    align-items: stretch;
+  }
+
+  .resident-report-filter-form > label,
+  .resident-report-filter-form > label:first-child {
+    min-width: calc(50% - 6px);
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .resident-report-filter-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .resident-report-filter-actions .btn-primary {
+    flex: 1 1 auto;
+  }
+
+  .resident-report-card-header {
+    flex-direction: column;
+  }
+
+  .resident-report-card-header > a {
+    text-align: left;
+  }
+
+  .resident-report-toolbar {
+    padding-inline: 13px;
+  }
+
+  .resident-report-toolbar .module-search {
+    width: 100%;
+  }
+
+  .resident-report-toolbar > label:not(.module-search) {
+    min-width: calc(50% - 5px) !important;
+    flex: 1 1 calc(50% - 5px);
+  }
+
+  .resident-report-table-footer {
+    padding-inline: 13px;
+  }
+
+  .resident-report-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .app-footer,
+  .resident-report-role,
+  .resident-report-tabs,
+  .resident-report-filter-actions,
+  .resident-report-toolbar,
+  .resident-report-footer > button,
+  .resident-report-card-header > a,
+  .resident-property-drawer,
+  .resident-report-review-modal,
+  .resident-report-disclaimer {
+    display: none !important;
+  }
+
+  body,
+  .main-content,
+  .content-area,
+  .resident-report-page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .resident-report-filter-card,
+  .resident-report-card,
+  .resident-report-footer,
+  .module-summary-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .resident-report-table {
+    min-width: 0;
+    font-size: 9pt;
+  }
+
+  .resident-report-panel[hidden] {
+    display: none !important;
+  }
+}

@@ -1,0 +1,307 @@
+.module-page--tenants .module-summary-icon {
+  background: #EDF3FF;
+  color: #2563EB;
+}
+
+.module-page--tenants .tenant-summary-card--warning .module-summary-icon {
+  background: var(--kk-amber-soft);
+  color: var(--kk-amber);
+}
+
+.module-page--tenants .tenant-summary-card--warning .module-summary-label,
+.module-page--tenants .tenant-summary-card--warning strong {
+  color: #A85D00;
+}
+
+.module-page--tenants .tenant-directory-card {
+  overflow: hidden;
+}
+
+.module-page--tenants .tenant-toolbar {
+  align-items: center;
+}
+
+.module-page--tenants .tenant-lease-filter {
+  width: auto;
+  min-width: 154px;
+  min-height: 38px;
+  font-size: .76rem;
+}
+
+.module-page--tenants .tenant-table {
+  min-width: 920px;
+}
+
+.module-page--tenants .tenant-table th,
+.module-page--tenants .tenant-table td {
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+.module-page--tenants .tenant-primary-cell {
+  display: grid;
+  gap: 3px;
+}
+
+.module-page--tenants .tenant-primary-cell strong {
+  color: var(--kk-text);
+  font-weight: 600;
+}
+
+.module-page--tenants .tenant-primary-cell small {
+  color: #8A98AB;
+  font-size: .65rem;
+}
+
+.module-page--tenants .tenant-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  font-size: .66rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-page--tenants .tenant-status::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.module-page--tenants .tenant-status--active {
+  background: var(--kk-green-soft);
+  color: #16835F;
+}
+
+.module-page--tenants .tenant-status--expiring-soon {
+  background: var(--kk-amber-soft);
+  color: #A85D00;
+}
+
+.module-page--tenants .tenant-status--pending-verification {
+  background: #EEF2F7;
+  color: #627187;
+}
+
+.module-page--tenants .tenant-status--lease-ended {
+  background: #FEECEC;
+  color: #C53030;
+}
+
+.module-page--tenants .tenant-view-button {
+  min-width: 70px;
+}
+
+.module-page--tenants .tenant-detail-drawer {
+  --bs-offcanvas-width: min(610px, 100vw);
+  background: var(--kk-bg);
+}
+
+.module-page--tenants .tenant-drawer-header {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--kk-border);
+  background: var(--kk-surface);
+}
+
+.module-page--tenants .tenant-drawer-identity {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.module-page--tenants .tenant-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--kk-blue-soft);
+  color: var(--kk-blue);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.module-page--tenants .tenant-drawer-title-group {
+  min-width: 0;
+}
+
+.module-page--tenants .tenant-drawer-title-group h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.module-page--tenants .tenant-drawer-title-group p {
+  margin: 5px 0 9px;
+  color: var(--kk-muted);
+  font-size: .71rem;
+  line-height: 1.5;
+}
+
+.module-page--tenants .tenant-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.module-page--tenants .tenant-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px 22px 24px;
+}
+
+.module-page--tenants .tenant-detail-section {
+  padding: 16px;
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius);
+  background: var(--kk-surface);
+  box-shadow: var(--kk-shadow);
+}
+
+.module-page--tenants .tenant-detail-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: var(--kk-text);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.module-page--tenants .tenant-detail-section h3 i {
+  color: var(--kk-blue);
+  font-size: 1rem;
+}
+
+.module-page--tenants .tenant-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.module-page--tenants .tenant-detail-item {
+  min-width: 0;
+}
+
+.module-page--tenants .tenant-detail-item small,
+.module-page--tenants .tenant-detail-item strong {
+  display: block;
+}
+
+.module-page--tenants .tenant-detail-item small {
+  margin-bottom: 4px;
+  color: var(--kk-muted);
+  font-size: .64rem;
+}
+
+.module-page--tenants .tenant-detail-item strong {
+  color: var(--kk-text);
+  font-size: .73rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.module-page--tenants .tenant-member-list {
+  display: grid;
+  gap: 9px;
+}
+
+.module-page--tenants .tenant-member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  padding: 10px 0;
+  border-top: 1px solid #EEF1F5;
+}
+
+.module-page--tenants .tenant-member:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.module-page--tenants .tenant-member strong {
+  color: var(--kk-text);
+  font-size: .73rem;
+}
+
+.module-page--tenants .tenant-member span,
+.module-page--tenants .tenant-member small {
+  color: var(--kk-muted);
+  font-size: .66rem;
+}
+
+.module-page--tenants .tenant-member small {
+  grid-column: 1 / -1;
+}
+
+.module-page--tenants .tenant-household-meta {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #EEF1F5;
+}
+
+.module-page--tenants .tenant-detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 3px;
+}
+
+.module-page--tenants .tenant-access-revoked {
+  color: #C53030 !important;
+}
+
+.module-page--tenants .tenant-form-note {
+  color: var(--kk-muted);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.module-page--tenants .tenant-form-note i {
+  color: var(--kk-blue);
+}
+
+@media (max-width: 767.98px) {
+  .module-page--tenants .tenant-toolbar {
+    align-items: stretch;
+  }
+
+  .module-page--tenants .tenant-lease-filter {
+    width: 100%;
+  }
+
+  .module-page--tenants .tenant-drawer-header {
+    padding: 18px 16px;
+  }
+
+  .module-page--tenants .tenant-drawer-body {
+    padding: 14px 14px 20px;
+  }
+
+  .module-page--tenants .tenant-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .module-page--tenants .tenant-drawer-identity {
+    flex-wrap: wrap;
+  }
+
+  .module-page--tenants .tenant-drawer-title-group {
+    flex: 1;
+  }
+}

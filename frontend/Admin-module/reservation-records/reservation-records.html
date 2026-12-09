@@ -1,0 +1,128 @@
+<div data-module-view>
+  <section class="module-page module-page--reservation-records" aria-labelledby="reservation-records-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY SERVICES</p>
+        <h1 id="reservation-records-title">Reservation Records</h1>
+        <p>Review the history of reservations, charges, and facility usage.</p>
+      </div>
+      <label class="records-preview-role">Preview as
+        <select class="form-select form-select-sm" data-record-role aria-label="Preview as">
+          <option value="admin">Admin / designated personnel</option>
+          <option value="treasurer">Treasurer</option>
+          <option value="resident">Resident · AG-122</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="reservation-info-banner records-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">Reservation records are historical. Charges are documentation only; the Treasurer records payments separately in <a href="#financial/payments">Payment Records</a>. Usage notes are staff-entered observations only; this preview has no sensors or attendance tracking.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row records-summary-row" aria-label="Reservation records summary">
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span><span class="module-summary-label">Reservations this month</span><strong>34</strong><small>All reservation outcomes</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-teal"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span class="module-summary-label">Completed</span><strong>26</strong><small>Completed this month</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-amber"><i class="bi bi-calendar2-x" aria-hidden="true"></i></span><span class="module-summary-label">Cancelled or declined</span><strong>8</strong><small>Decision records retained</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-receipt" aria-hidden="true"></i></span><span class="module-summary-label">Charges recorded</span><strong>₱29,700</strong><small>Payment recorded separately</small>
+      </div></article></div>
+    </div>
+
+    <section class="card module-list-card records-usage-card" data-usage-summary aria-labelledby="facility-usage-title">
+      <div class="card-header module-list-header records-usage-header">
+        <div><h2 id="facility-usage-title">Facility usage summary</h2><p>Completed reservations per facility.</p></div>
+        <label class="records-period-select"><span class="visually-hidden">Usage summary period</span>
+          <select class="form-select form-select-sm" data-usage-period aria-label="Usage summary period">
+            <option>November 2026</option><option>October 2026</option><option>September 2026</option>
+          </select>
+        </label>
+      </div>
+      <div class="records-usage-list" data-usage-bars aria-live="polite"></div>
+    </section>
+
+    <section class="card module-list-card records-list-card" aria-labelledby="records-list-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="records-list-title">Reservation records</h2><p>History of all reservations, charges, and usage.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-record-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+      </div>
+      <div class="module-toolbar records-toolbar">
+        <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search records</span><input type="search" class="form-control" placeholder="Search record, account, facility…" data-record-search></label>
+        <select class="form-select records-filter" aria-label="Filter by facility" data-record-facility><option value="All">All facilities</option><option>Clubhouse</option><option>Swimming pool</option><option>Basketball court</option><option>Function hall</option><option>Pavilion</option></select>
+        <select class="form-select records-filter" aria-label="Filter by outcome" data-record-outcome><option value="All">All outcomes</option><option>Completed</option><option>Cancelled</option><option>Declined</option></select>
+        <select class="form-select records-filter" aria-label="Filter by payment" data-record-payment><option value="All">All payment statuses</option><option>Recorded</option><option>Not recorded</option><option>Not applicable</option></select>
+        <select class="form-select records-filter" aria-label="Filter by period" data-record-period><option value="any">Any period</option><option value="this-month">This month</option><option value="last-month">Last month</option><option value="last-3-months">Last 3 months</option></select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-record-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 records-table">
+          <thead><tr>
+            <th><button class="table-sort" type="button" data-record-sort="recordId">Record<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="account">Account<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="facility">Facility<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="date">Date<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="charge">Charge<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="paymentStatus">Payment<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-record-sort="outcome">Outcome<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-record-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer records-table-footer"><span data-record-count></span><nav aria-label="Reservation record pages"><ul class="pagination pagination-sm mb-0">
+        <li class="page-item"><button class="page-link" type="button" data-record-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-record-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-record-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+      </ul></nav></div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end reservation-detail-drawer records-detail-drawer" tabindex="-1" id="reservation-record-detail" aria-labelledby="record-detail-title">
+      <div class="offcanvas-header reservation-drawer-header"><div data-record-detail-heading></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close reservation record details"></button></div>
+      <div class="offcanvas-body reservation-drawer-body" data-record-detail-body></div>
+    </aside>
+
+    <div class="modal fade reservation-modal" id="record-usage-modal" tabindex="-1" aria-labelledby="record-usage-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-usage-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="record-usage-title">Add usage note</h2><p class="text-secondary small mb-0 mt-1">Staff-entered note after facility use.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close usage note form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="record-usage-note">Usage note <span class="text-secondary fw-normal">(required)</span></label>
+          <textarea class="form-control" id="record-usage-note" name="note" rows="3" required></textarea>
+          <div class="invalid-feedback">Enter a usage note before saving.</div>
+          <div class="form-check mt-3"><input class="form-check-input" id="record-issue-noticed" name="issueNoticed" type="checkbox"><label class="form-check-label small" for="record-issue-noticed">Issue noticed</label></div>
+          <label class="form-label fw-semibold small mt-3" for="record-usage-date">Date</label><input class="form-control" id="record-usage-date" name="date" type="date" required>
+          <input type="hidden" name="recordId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save usage note</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade reservation-modal" id="record-correction-modal" tabindex="-1" aria-labelledby="record-correction-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-correction-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="record-correction-title">Add correction note</h2><p class="text-secondary small mb-0 mt-1">Historical reservation details cannot be edited.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close correction note form"></button></div>
+        <div class="modal-body"><label class="form-label fw-semibold small" for="record-correction-reason">Reason for correction <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control" id="record-correction-reason" name="reason" rows="3" required></textarea><div class="invalid-feedback">Enter a reason for this correction note.</div><input type="hidden" name="recordId"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save correction note</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade reservation-modal" id="record-payment-modal" tabindex="-1" aria-labelledby="record-payment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-payment-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="record-payment-title">Link payment</h2><p class="text-secondary small mb-0 mt-1">Choose a payment recorded for this account and invoice.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close payment link form"></button></div>
+        <div class="modal-body"><label class="form-label fw-semibold small" for="record-payment-select">Payment record</label><select class="form-select" id="record-payment-select" name="paymentId" required data-payment-options></select><div class="invalid-feedback">Choose a matching payment record.</div><input type="hidden" name="recordId"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Link payment</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade reservation-modal" id="record-maintenance-modal" tabindex="-1" aria-labelledby="record-maintenance-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="record-maintenance-title">Create maintenance request?</h2><p class="text-secondary small mb-0 mt-1">This will open a sample request in Maintenance Requests.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close maintenance confirmation"></button></div>
+        <div class="modal-body"><p class="mb-0 small" data-maintenance-confirmation></p></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-confirm-maintenance>Confirm request</button></div>
+      </div></div>
+    </div>
+  </section>
+</div>

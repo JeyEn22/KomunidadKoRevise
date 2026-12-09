@@ -1,0 +1,230 @@
+<div data-module-view>
+  <section class="module-page module-page--concerns-reservations-report concerns-report-page" aria-labelledby="concerns-report-title">
+    <div class="module-page-heading concerns-report-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> INSIGHTS &amp; SYSTEM</p>
+        <h1 id="concerns-report-title">Concerns &amp; Reservations Report</h1>
+        <p>Generate and review summaries of concerns, incidents, and facility reservations.</p>
+      </div>
+      <label class="concerns-report-role">
+        <span>Preview as</span>
+        <select class="form-select form-select-sm" aria-label="Preview as" data-report-role>
+          <option value="Community Admin">Community Admin</option>
+          <option value="Officer">Officer (Secretary)</option>
+          <option value="Security personnel">Security personnel</option>
+          <option value="Maintenance staff">Maintenance staff</option>
+          <option value="Resident">Resident</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="alert alert-warning concerns-report-access" role="alert" data-report-access hidden>
+      You don't have access to these reports.
+    </div>
+
+    <div data-report-content>
+      <nav class="concerns-report-tabs" role="tablist" aria-label="Concerns and reservation report types">
+        <button class="concerns-report-tab active" type="button" role="tab" id="concerns-tab-maintenance" aria-controls="concerns-panel-maintenance" aria-selected="true" data-report-tab="maintenance">Maintenance concerns</button>
+        <button class="concerns-report-tab" type="button" role="tab" id="concerns-tab-incidents" aria-controls="concerns-panel-incidents" aria-selected="false" tabindex="-1" data-report-tab="incidents">Incident reports</button>
+        <button class="concerns-report-tab" type="button" role="tab" id="concerns-tab-reservations" aria-controls="concerns-panel-reservations" aria-selected="false" tabindex="-1" data-report-tab="reservations">Facility reservations</button>
+      </nav>
+
+      <section class="card concerns-report-filter-card" aria-label="Report filters">
+        <form class="concerns-report-filter-form" data-report-filter-form>
+          <label>
+            <span>Period</span>
+            <select class="form-select" data-report-period aria-label="Period">
+              <option>November 2026</option>
+              <option>October 2026</option>
+              <option>September 2026</option>
+              <option>Q4 2026</option>
+              <option>Year 2026</option>
+            </select>
+          </label>
+          <label>
+            <span>Block</span>
+            <select class="form-select" data-report-block aria-label="Block">
+              <option>All blocks</option>
+              <option>Blocks 01 to 04</option>
+              <option>Blocks 05 to 08</option>
+              <option>Blocks 09 to 12</option>
+            </select>
+          </label>
+          <label class="concerns-report-category-filter">
+            <span data-category-label>Category</span>
+            <select class="form-select" data-report-category aria-label="Category"></select>
+          </label>
+          <div class="concerns-report-filter-actions">
+            <button class="btn btn-primary" type="submit" data-generate-report>
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Generate report
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-pdf>
+              <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-csv>
+              <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>CSV
+            </button>
+          </div>
+        </form>
+        <div class="concerns-report-filter-foot">
+          <span>Aggregate records only. Charges are not payment receipts; payments are recorded in Payment Records.</span>
+          <span class="concerns-report-run-status" data-report-run-status role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div class="alert alert-warning concerns-report-open-warning" data-open-warning role="status" hidden></div>
+
+      <section class="concerns-report-panel" id="concerns-panel-maintenance" role="tabpanel" aria-labelledby="concerns-tab-maintenance" data-report-panel="maintenance">
+        <div class="row g-3 module-summary-row concerns-report-summary" data-maintenance-summary></div>
+        <div class="row g-3 concerns-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card concerns-report-card h-100" aria-labelledby="maintenance-categories-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="maintenance-categories-title">Concerns by category</h2>
+                  <p>Reported maintenance concerns for the selected period and block.</p>
+                </div>
+                <a href="#concerns/maintenance" data-source-link="maintenance">View in Maintenance Requests <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="concerns-report-bars" data-maintenance-bars></div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card concerns-report-card h-100" aria-labelledby="maintenance-status-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="maintenance-status-title">Status summary</h2>
+                  <p>Status recorded by authorized personnel; “Resolved” does not guarantee a repair.</p>
+                </div>
+              </header>
+              <div class="table-responsive">
+                <table class="table concerns-report-table mb-0" data-report-export-table>
+                  <thead><tr><th scope="col">Status</th><th scope="col" class="text-end">Count</th></tr></thead>
+                  <tbody data-maintenance-status-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+        <section class="card concerns-report-card" aria-labelledby="maintenance-block-title">
+          <header class="concerns-report-card-header">
+            <div>
+              <h2 id="maintenance-block-title">Concerns by block</h2>
+              <p>Aggregate counts by coded location.</p>
+            </div>
+            <a href="#concerns/maintenance" data-source-link="maintenance">View in Maintenance Requests <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </header>
+          <div class="table-responsive">
+            <table class="table concerns-report-table mb-0" data-report-export-table>
+              <thead><tr><th scope="col">Block</th><th scope="col" class="text-end">Reported</th><th scope="col" class="text-end">Resolved</th><th scope="col" class="text-end">Still open</th></tr></thead>
+              <tbody data-maintenance-block-rows></tbody>
+            </table>
+          </div>
+          <p class="concerns-report-table-note">Average days to resolve is based on recorded dates. Open concerns are excluded from the average.</p>
+        </section>
+      </section>
+
+      <section class="concerns-report-panel" id="concerns-panel-incidents" role="tabpanel" aria-labelledby="concerns-tab-incidents" data-report-panel="incidents" hidden>
+        <div class="row g-3 module-summary-row concerns-report-summary" data-incident-summary></div>
+        <div class="row g-3 concerns-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card concerns-report-card h-100" aria-labelledby="incident-types-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="incident-types-title">Incidents by type</h2>
+                  <p>Aggregate incident counts only; no names or incident details.</p>
+                </div>
+                <a href="#security/incidents" data-source-link="incidents">View in Community Incident Reports <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="concerns-report-bars" data-incident-bars></div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card concerns-report-card h-100" aria-labelledby="incident-severity-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="incident-severity-title">Incidents by severity</h2>
+                  <p>Reported severity categories for the selected period.</p>
+                </div>
+              </header>
+              <div class="table-responsive">
+                <table class="table concerns-report-table mb-0" data-report-export-table>
+                  <thead><tr><th scope="col">Severity</th><th scope="col" class="text-end">Count</th></tr></thead>
+                  <tbody data-incident-severity-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+        <p class="concerns-report-inline-note">Aggregate counts only. No names or incident details are shown in this report. This is not an emergency channel and does not include CCTV or predictions.</p>
+      </section>
+
+      <section class="concerns-report-panel" id="concerns-panel-reservations" role="tabpanel" aria-labelledby="concerns-tab-reservations" data-report-panel="reservations" hidden>
+        <div class="row g-3 module-summary-row concerns-report-summary" data-reservation-summary></div>
+        <div class="row g-3 concerns-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card concerns-report-card h-100" aria-labelledby="reservations-facility-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="reservations-facility-title">Reservations by facility</h2>
+                  <p>Requests, outcomes, and recorded charges by facility.</p>
+                </div>
+                <a href="#reservations/records" data-source-link="reservations">View in Reservation Records <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="table-responsive">
+                <table class="table concerns-report-table mb-0" data-report-export-table>
+                  <thead><tr><th scope="col">Facility</th><th scope="col" class="text-end">Requests</th><th scope="col" class="text-end">Completed</th><th scope="col" class="text-end">Cancelled or declined</th><th scope="col" class="text-end">Charges</th></tr></thead>
+                  <tbody data-reservation-facility-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card concerns-report-card h-100" aria-labelledby="reservation-payment-title">
+              <header class="concerns-report-card-header">
+                <div>
+                  <h2 id="reservation-payment-title">Charges and payment</h2>
+                  <p>Charges are recorded separately from payment.</p>
+                </div>
+                <a href="#financial/payments" data-source-link="reservations">View in Payment Records <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="concerns-report-payment-list" data-reservation-payment-summary></div>
+              <p class="concerns-report-inline-note">Payment is recorded in Payment Records.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="card concerns-report-footer" data-report-footer>
+        <div class="concerns-report-footer-copy">
+          <p data-report-generated>Generated — · Period: November 2026 · Prepared by: Community Admin</p>
+          <p data-report-reviewed>Reviewed by: Pending</p>
+          <div class="concerns-report-history" data-report-history hidden></div>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" type="button" data-mark-reviewed hidden>
+          <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Mark as reviewed
+        </button>
+      </footer>
+      <p class="concerns-report-disclaimer">Sample aggregate records only; actions in this preview are not saved to a database. No resident, reporter, or involved-person names are included. Staff performance is not measured; “Resolved” is a recorded status, not proof that a concern was repaired.</p>
+    </div>
+  </section>
+
+  <div class="modal fade concerns-report-review-modal" id="concerns-report-review-modal" tabindex="-1" aria-labelledby="concerns-report-review-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="concerns-report-review-title">Mark report as reviewed?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2" data-review-confirm-copy>Confirm review of this concerns and reservations report.</p>
+          <p class="small text-muted mb-0">The reviewed version will be retained. Regenerating it creates a new version with its own audit history.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="button" data-confirm-review>Confirm review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

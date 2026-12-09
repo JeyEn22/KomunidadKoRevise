@@ -1,0 +1,166 @@
+<div data-module-view>
+  <section class="module-page module-page--tenants" aria-labelledby="tenants-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> PEOPLE &amp; HOUSEHOLDS</p>
+        <h1 id="tenants-page-title">Households &amp; Tenants</h1>
+        <p>Manage tenants, their leases, and the households they belong to.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-add-tenant>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add tenant
+      </button>
+    </div>
+
+    <div class="row g-3 module-summary-row tenant-summary-row" aria-label="Tenant summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Active tenants</span><strong>582</strong><small>Across occupied rental units</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-house-check" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Rented units</span><strong>214</strong><small>Linked to property owners</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 tenant-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-calendar2-week" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Lease expiring (30 days)</span><strong>17</strong><small>Review renewals soon</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100">
+          <div class="card-body">
+            <span class="module-summary-icon tint-violet"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+            <span class="module-summary-label">Pending verification</span><strong>9</strong><small>Awaiting owner or admin approval</small>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="card module-list-card tenant-directory-card" aria-labelledby="tenant-directory-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="tenant-directory-title">Tenant directory</h2>
+          <p>Tenants are linked to a property owner and a household.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-tenant-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar tenant-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search tenants, owners, or lots</span>
+          <input type="search" class="form-control" placeholder="Search name, owner, lot…" data-tenant-search>
+        </label>
+        <select class="form-select module-status-filter" aria-label="Filter by tenant status" data-tenant-status>
+          <option>All</option>
+          <option>Active</option>
+          <option>Expiring soon</option>
+          <option>Pending verification</option>
+          <option>Lease ended</option>
+        </select>
+        <select class="form-select tenant-lease-filter" aria-label="Filter by lease type" data-tenant-lease>
+          <option>All lease types</option>
+          <option>Fixed-term</option>
+          <option>Month-to-month</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-tenant-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 tenant-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="table-sort" type="button" data-tenant-sort="tenantName">Tenant<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-tenant-sort="owner">Landlord / Owner<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-tenant-sort="property">Property<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-tenant-sort="leaseEnd">Lease period<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-tenant-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody data-tenant-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-tenant-result-count></span>
+        <nav aria-label="Tenant directory pages">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><button class="page-link" type="button" data-tenant-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+            <li class="page-item disabled"><span class="page-link" data-tenant-page>1 / 2</span></li>
+            <li class="page-item"><button class="page-link" type="button" data-tenant-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end tenant-detail-drawer" tabindex="-1" id="tenant-detail-drawer" aria-labelledby="tenant-detail-title">
+      <div class="offcanvas-header tenant-drawer-header">
+        <div class="tenant-drawer-identity" data-tenant-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close tenant details"></button>
+      </div>
+      <div class="offcanvas-body tenant-drawer-body" data-tenant-detail-body></div>
+    </aside>
+
+    <div class="modal fade tenant-page-modal" id="tenant-form-modal" tabindex="-1" aria-labelledby="tenant-form-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="tenant-form">
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="tenant-form-title">Add tenant</h2><p class="text-secondary small mb-0 mt-1">Link the tenant to a property owner and household.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-name">Tenant name</label><input class="form-control" id="tenant-name" name="name" maxlength="120" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-phone">Contact number</label><input class="form-control" id="tenant-phone" name="phone" type="tel" maxlength="32" placeholder="+63 9XX XXX XXXX" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-email">Email address</label><input class="form-control" id="tenant-email" name="email" type="email" maxlength="254" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-owner">Landlord / Owner</label><select class="form-select" id="tenant-owner" name="owner" required><option value="">Choose property owner</option><option>Maria Santos</option><option>Rico Tan</option><option>Grace Lim</option></select></div>
+              <div class="col-6 col-md-3"><label class="form-label fw-semibold small" for="tenant-block">Block</label><input class="form-control" id="tenant-block" name="block" maxlength="12" placeholder="12" required></div>
+              <div class="col-6 col-md-3"><label class="form-label fw-semibold small" for="tenant-lot">Lot</label><input class="form-control" id="tenant-lot" name="lot" maxlength="12" placeholder="08" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-lease-type">Lease type</label><select class="form-select" id="tenant-lease-type" name="leaseType" required><option>Fixed-term</option><option>Month-to-month</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-lease-start">Lease start</label><input class="form-control" id="tenant-lease-start" name="leaseStart" type="date" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-lease-end">Lease end</label><input class="form-control" id="tenant-lease-end" name="leaseEnd" type="date" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-occupants">Number of occupants</label><input class="form-control" id="tenant-occupants" name="occupantCount" type="number" min="1" max="20" value="1" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="tenant-rent">Monthly rent <span class="text-secondary fw-normal">(optional)</span></label><input class="form-control" id="tenant-rent" name="monthlyRent" type="number" min="0" step="100"></div>
+            </div>
+            <p class="tenant-form-note mt-3 mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>New tenants remain pending verification until their property owner or an administrator approves them.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Save tenant</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade tenant-page-modal" id="tenant-end-confirmation" tabindex="-1" aria-labelledby="tenant-end-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5" id="tenant-end-title">End this lease?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">Ending the lease will revoke this tenant’s gate/RFID pass, visitor privileges, and amenity access.</div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep lease</button><button type="button" class="btn btn-danger" data-confirm-end-lease>End lease</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade tenant-page-modal" id="tenant-renew-modal" tabindex="-1" aria-labelledby="tenant-renew-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="tenant-renew-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="tenant-renew-title">Renew lease</h2><p class="text-secondary small mb-0 mt-1" data-renew-tenant-name></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="mb-3"><label class="form-label fw-semibold small" for="renew-lease-start">Renewal start</label><input class="form-control" id="renew-lease-start" name="leaseStart" type="date" required></div>
+            <div><label class="form-label fw-semibold small" for="renew-lease-end">Renewal end</label><input class="form-control" id="renew-lease-end" name="leaseEnd" type="date" required></div>
+            <p class="tenant-form-note mt-3 mb-0">Renewal changes are a frontend preview and are not submitted for approval.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save renewal</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

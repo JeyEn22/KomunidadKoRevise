@@ -1,0 +1,241 @@
+<div data-module-view>
+  <section class="module-page module-page--maintenance" aria-labelledby="maintenance-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY COMMUNICATION</p>
+        <h1 id="maintenance-page-title">Maintenance Requests</h1>
+        <p>Review, assign, and track concerns reported by residents.</p>
+      </div>
+      <div class="maintenance-header-actions">
+        <label class="maintenance-role-control" for="maintenance-preview-role">
+          <span>Preview as</span>
+          <select class="form-select form-select-sm" id="maintenance-preview-role" data-maintenance-role>
+            <option value="admin">Admin or officer</option>
+            <option value="staff">Maintenance staff · R. Mendoza</option>
+            <option value="resident">Resident · Sofia Cruz</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="button" data-maintenance-primary>
+          <i class="bi bi-plus-lg me-2" aria-hidden="true"></i><span data-maintenance-primary-label>Log request</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="maintenance-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">This page documents and coordinates resident concerns. It does not control equipment, dispatch staff, or guarantee a repair. Security incidents and collection schedules are handled on their respective pages.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row maintenance-summary-row" aria-label="Maintenance request summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Open requests</span><strong data-maintenance-summary="open">8</strong><small>Across all categories</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 maintenance-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-person-exclamation" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Unassigned</span><strong data-maintenance-summary="unassigned">3</strong><small>Awaiting an assignment</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-tools" aria-hidden="true"></i></span>
+          <span class="module-summary-label">In progress</span><strong data-maintenance-summary="inProgress">4</strong><small>Work updates recorded</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Resolved this month</span><strong data-maintenance-summary="resolved">19</strong><small>Recorded as resolved</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card maintenance-list-card" aria-labelledby="maintenance-list-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="maintenance-list-title" data-maintenance-list-title>Maintenance requests</h2><p data-maintenance-list-description>Review, assign, and track concerns reported by residents.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-maintenance-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar maintenance-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search requests, location, or resident</span>
+          <input type="search" class="form-control" placeholder="Search request, location, resident…" data-maintenance-search>
+        </label>
+        <select class="form-select maintenance-filter" aria-label="Filter by category" data-maintenance-category>
+          <option value="All">All categories</option><option>Streetlights</option><option>Water</option><option>Roads</option><option>Drainage</option><option>Garbage collection</option><option>Animals</option><option>Trees</option><option>Vacant lots</option><option>Other</option>
+        </select>
+        <select class="form-select maintenance-filter" aria-label="Filter by priority" data-maintenance-priority>
+          <option value="All">All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+        </select>
+        <select class="form-select maintenance-filter" aria-label="Filter by status" data-maintenance-status>
+          <option value="All">All statuses</option><option>New</option><option>Assigned</option><option>In progress</option><option>Resolved</option><option>Closed</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-maintenance-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 maintenance-table">
+          <thead><tr>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="requestNo">Request<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="title">Concern<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="location">Location<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="priority">Priority<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="assignedTo">Assigned to<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-maintenance-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col" class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-maintenance-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-maintenance-result-count></span>
+        <nav aria-label="Maintenance request pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-maintenance-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+          <li class="page-item disabled"><span class="page-link" data-maintenance-page>1 / 2</span></li>
+          <li class="page-item"><button class="page-link" type="button" data-maintenance-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end maintenance-detail-drawer" tabindex="-1" id="maintenance-detail-drawer" aria-labelledby="maintenance-detail-title">
+      <div class="offcanvas-header maintenance-drawer-header">
+        <div class="maintenance-detail-identity" data-maintenance-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close request details"></button>
+      </div>
+      <div class="offcanvas-body maintenance-drawer-body" data-maintenance-detail-body></div>
+    </aside>
+
+    <div class="modal fade maintenance-modal" id="maintenance-request-modal" tabindex="-1" aria-labelledby="maintenance-request-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="maintenance-request-form" novalidate>
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="maintenance-request-title">Log request</h2><p class="text-secondary small mb-0 mt-1" data-maintenance-request-intro>Record a concern reported in person or by phone.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close request form"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6" data-reporter-field>
+                <label class="form-label fw-semibold small" for="maintenance-reporter">Reported by</label>
+                <select class="form-select" id="maintenance-reporter" name="reporterId" aria-describedby="maintenance-reporter-error">
+                  <option value="">Choose resident</option><option value="resident-sofia">Sofia Cruz · AG-114</option><option value="resident-james">James Reyes · AG-115</option><option value="resident-marco">Marco Tan · AG-118</option><option value="resident-grace">Grace Lim · AG-117</option><option value="resident-anna">Anna Dela Cruz · AG-119</option>
+                </select>
+                <div class="invalid-feedback" id="maintenance-reporter-error" data-maintenance-error="reporterId"></div>
+              </div>
+              <div class="col-12 col-md-6" data-priority-field>
+                <label class="form-label fw-semibold small" for="maintenance-form-priority">Priority</label>
+                <select class="form-select" id="maintenance-form-priority" name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="maintenance-form-title">Concern title</label>
+                <input class="form-control" id="maintenance-form-title" name="title" maxlength="120" required aria-describedby="maintenance-title-error">
+                <div class="invalid-feedback" id="maintenance-title-error" data-maintenance-error="title"></div>
+              </div>
+              <div class="col-12 col-md-6" data-category-field>
+                <label class="form-label fw-semibold small" for="maintenance-form-category">Category</label>
+                <select class="form-select" id="maintenance-form-category" name="category" required aria-describedby="maintenance-category-error">
+                  <option value="">Choose category</option><option>Streetlights</option><option>Water</option><option>Roads</option><option>Drainage</option><option>Garbage collection</option><option>Animals</option><option>Trees</option><option>Vacant lots</option><option>Other</option>
+                </select>
+                <div class="invalid-feedback" id="maintenance-category-error" data-maintenance-error="category"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="maintenance-form-description">Description</label>
+                <textarea class="form-control" id="maintenance-form-description" name="description" rows="3" maxlength="1000" required aria-describedby="maintenance-description-error"></textarea>
+                <div class="invalid-feedback" id="maintenance-description-error" data-maintenance-error="description"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="maintenance-form-location">Location (Block, Lot, or Road)</label>
+                <input class="form-control" id="maintenance-form-location" name="location" maxlength="100" placeholder="e.g. Blk 04 · Lot 19" required aria-describedby="maintenance-location-error">
+                <div class="invalid-feedback" id="maintenance-location-error" data-maintenance-error="location"></div>
+              </div>
+              <div class="col-12" data-photo-field>
+                <label class="form-label fw-semibold small" for="maintenance-form-photos">Photos (optional)</label>
+                <input class="form-control" id="maintenance-form-photos" name="photos" type="file" accept="image/*" multiple>
+              </div>
+            </div>
+            <p class="maintenance-form-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>New requests are recorded as New and Unassigned. This page does not dispatch staff or perform repairs.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-maintenance-save-request>Save request</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade maintenance-modal" id="maintenance-assign-modal" tabindex="-1" aria-labelledby="maintenance-assign-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="maintenance-assign-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="maintenance-assign-title">Assign request</h2><p class="text-secondary small mb-0 mt-1">Assigning records ownership; it does not dispatch staff.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close assignment form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="requestId">
+            <label class="form-label fw-semibold small" for="maintenance-assignee">Assigned to</label>
+            <select class="form-select mb-3" id="maintenance-assignee" name="assignedTo" required><option value="">Choose staff or department head</option><option>R. Mendoza</option><option>Grounds team</option><option>Admin office</option><option>Department head · Ramon Santos</option></select>
+            <label class="form-label fw-semibold small" for="maintenance-assigned-category">Category</label>
+            <select class="form-select mb-3" id="maintenance-assigned-category" name="category" required><option value="">Choose category</option><option>Streetlights</option><option>Water</option><option>Roads</option><option>Drainage</option><option>Garbage collection</option><option>Animals</option><option>Trees</option><option>Vacant lots</option><option>Other</option></select>
+            <label class="form-label fw-semibold small" for="maintenance-assign-priority">Priority</label>
+            <select class="form-select mb-3" id="maintenance-assign-priority" name="priority"><option>High</option><option>Medium</option><option>Low</option></select>
+            <label class="form-label fw-semibold small" for="maintenance-target-date">Target date</label>
+            <input class="form-control mb-3" id="maintenance-target-date" name="targetDate" type="date">
+            <label class="form-label fw-semibold small" for="maintenance-internal-note">Internal note</label>
+            <textarea class="form-control" id="maintenance-internal-note" name="internalNote" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save assignment</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade maintenance-modal" id="maintenance-status-modal" tabindex="-1" aria-labelledby="maintenance-status-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="maintenance-status-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="maintenance-status-title">Update status</h2><p class="text-secondary small mb-0 mt-1">A Resolved status records an update; it is not a repair guarantee.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close status form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="requestId">
+            <label class="form-label fw-semibold small" for="maintenance-next-status">New status</label>
+            <select class="form-select mb-3" id="maintenance-next-status" name="status"><option>New</option><option>Assigned</option><option>In progress</option><option>Resolved</option><option>Closed</option></select>
+            <label class="form-label fw-semibold small" for="maintenance-status-note">Progress note or reason</label>
+            <textarea class="form-control" id="maintenance-status-note" name="note" rows="3" maxlength="700" aria-describedby="maintenance-status-note-error"></textarea>
+            <div class="invalid-feedback" id="maintenance-status-note-error" data-status-note-error></div>
+            <p class="small text-secondary mt-2 mb-0">A note is required for Resolved and Closed updates.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save status</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade maintenance-modal" id="maintenance-progress-modal" tabindex="-1" aria-labelledby="maintenance-progress-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="maintenance-progress-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="maintenance-progress-title">Add progress note</h2><p class="text-secondary small mb-0 mt-1">Record an update for this request.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close progress form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="requestId">
+            <label class="form-label fw-semibold small" for="maintenance-progress-note">Progress note</label>
+            <textarea class="form-control mb-3" id="maintenance-progress-note" name="note" rows="3" maxlength="700" required></textarea>
+            <label class="form-label fw-semibold small" for="maintenance-after-photos">After-work photos (optional)</label>
+            <input class="form-control" id="maintenance-after-photos" name="photos" type="file" accept="image/*" multiple>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Add note</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade maintenance-modal" id="maintenance-incident-modal" tabindex="-1" aria-labelledby="maintenance-incident-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="maintenance-incident-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="maintenance-incident-title">Move to incident report?</h2><p class="text-secondary small mb-0 mt-1">Use this for a security-related incident only.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close incident confirmation"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="requestId">
+            <p class="small text-secondary" data-incident-request-summary></p>
+            <label class="form-label fw-semibold small" for="maintenance-incident-reason">Reason for moving this request</label>
+            <textarea class="form-control" id="maintenance-incident-reason" name="reason" rows="3" maxlength="700" required></textarea>
+            <div class="invalid-feedback" data-incident-reason-error></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Confirm move</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

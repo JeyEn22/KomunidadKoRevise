@@ -1,0 +1,155 @@
+<div data-module-view>
+  <section class="module-page module-page--service-vehicles" aria-labelledby="service-vehicles-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY SERVICES</p>
+        <h1 id="service-vehicles-title">Service Vehicles</h1>
+        <p>Manage community vehicles, staff assignments, and maintenance schedules.</p>
+      </div>
+      <div class="service-vehicles-heading-actions">
+        <label class="service-vehicles-preview-role">Preview as
+          <select class="form-select form-select-sm" data-vehicle-role aria-label="Preview as">
+            <option value="admin">Admin / designated personnel</option>
+            <option value="staff:R. Mendoza">Staff · R. Mendoza</option>
+            <option value="staff:L. Cabrera">Staff · L. Cabrera</option>
+            <option value="staff:Grounds team">Staff · Grounds team</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary btn-sm" data-add-vehicle><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add vehicle</button>
+      </div>
+    </div>
+
+    <div class="reservation-info-banner service-vehicles-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">These are community vehicle, staff assignment, and maintenance reminder records only. They do not dispatch vehicles, track trips or location, monitor fuel, control equipment, or record payroll. Contractor vehicles are listed in <a href="#waste/schedules">Garbage Collection Schedules</a>.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row service-vehicles-summary-row" aria-label="Service vehicle summary">
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-truck" aria-hidden="true"></i></span><span class="module-summary-label">Community vehicles</span><strong data-summary-vehicle-count>5</strong><small>HOA fleet records</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-teal"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span class="module-summary-label">In service</span><strong data-summary-in-service>3</strong><small>Available for community work</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-red"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span><span class="module-summary-label">Under maintenance</span><strong data-summary-under-maintenance>1</strong><small>Return date is a staff estimate</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100 service-vehicles-summary-warning"><div class="card-body">
+        <span class="module-summary-icon tint-amber"><i class="bi bi-calendar2-week" aria-hidden="true"></i></span><span class="module-summary-label">Maintenance due (30 days)</span><strong data-summary-maintenance-due>2</strong><small>Review reminders and records</small>
+      </div></article></div>
+    </div>
+
+    <section class="card module-list-card service-vehicles-list-card" aria-labelledby="community-vehicles-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="community-vehicles-title">Community vehicles</h2><p>Manage community vehicles, staff assignments, and maintenance schedules.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-vehicle-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+      </div>
+      <div class="module-toolbar service-vehicles-toolbar">
+        <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search community vehicles</span><input type="search" class="form-control" placeholder="Search vehicle, plate, staff…" data-vehicle-search></label>
+        <select class="form-select service-vehicles-filter" aria-label="Filter by vehicle type" data-vehicle-type-filter><option value="All">All types</option><option>Pickup</option><option>Motorcycle</option><option>Van</option><option>Electric cart</option><option>Other</option></select>
+        <select class="form-select service-vehicles-filter" aria-label="Filter by vehicle status" data-vehicle-status-filter><option value="All">All statuses</option><option>In service</option><option>Under maintenance</option><option>Out of service</option></select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-vehicle-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 service-vehicles-table">
+          <thead><tr>
+            <th><button class="table-sort" type="button" data-vehicle-sort="name">Vehicle<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-vehicle-sort="type">Type<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-vehicle-sort="assignedStaff">Assigned staff<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-vehicle-sort="nextMaintenanceDate">Next maintenance<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-vehicle-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-vehicle-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer"><span data-vehicle-count></span><nav aria-label="Community vehicle pages"><ul class="pagination pagination-sm mb-0">
+        <li class="page-item"><button class="page-link" type="button" data-vehicle-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-vehicle-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-vehicle-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+      </ul></nav></div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end service-vehicle-detail-drawer" tabindex="-1" id="service-vehicle-detail" aria-labelledby="service-vehicle-detail-title">
+      <div class="offcanvas-header reservation-drawer-header"><div data-vehicle-detail-heading></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close vehicle details"></button></div>
+      <div class="offcanvas-body reservation-drawer-body" data-vehicle-detail-body></div>
+    </aside>
+
+    <div class="modal fade service-vehicle-modal" id="service-vehicle-edit-modal" tabindex="-1" aria-labelledby="service-vehicle-edit-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><form class="modal-content" data-vehicle-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-edit-title">Add vehicle</h2><p class="text-secondary small mb-0 mt-1">Maintain a community fleet reference record.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close vehicle form"></button></div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-name">Vehicle name</label><input class="form-control" id="community-vehicle-name" name="name" required></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-plate">Plate number</label><input class="form-control" id="community-vehicle-plate" name="plateNumber" required></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-type">Type</label><select class="form-select" id="community-vehicle-type" name="type" required><option value="">Choose type</option><option>Pickup</option><option>Motorcycle</option><option>Van</option><option>Electric cart</option><option>Other</option></select></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-model">Make and model</label><input class="form-control" id="community-vehicle-model" name="makeModel"></div>
+            <div class="col-md-4"><label class="form-label fw-semibold small" for="community-vehicle-year">Year</label><input class="form-control" id="community-vehicle-year" name="year" type="number" min="1900" max="2100"></div>
+            <div class="col-md-4"><label class="form-label fw-semibold small" for="community-vehicle-acquired">Acquired date</label><input class="form-control" id="community-vehicle-acquired" name="acquiredDate" type="date"></div>
+            <div class="col-md-4"><label class="form-label fw-semibold small" for="community-vehicle-assignee">Assigned staff <span class="text-secondary fw-normal">(optional)</span></label><select class="form-select" id="community-vehicle-assignee" name="assignedStaff"><option value="">Unassigned</option><option>R. Mendoza</option><option>L. Cabrera</option><option>Grounds team</option><option>Facilities team</option></select></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-registration">Registration valid until</label><input class="form-control" id="community-vehicle-registration" name="registrationValidUntil" type="date"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-insurance">Insurance valid until</label><input class="form-control" id="community-vehicle-insurance" name="insuranceValidUntil" type="date"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold small" for="community-vehicle-status">Status</label><select class="form-select" id="community-vehicle-status" name="status" required><option>In service</option><option>Under maintenance</option><option>Out of service</option></select></div>
+            <div class="col-md-6" data-vehicle-return-wrap hidden><label class="form-label fw-semibold small" for="community-vehicle-return">Expected return date</label><input class="form-control" id="community-vehicle-return" name="expectedReturnDate" type="date"></div>
+            <div class="col-12" data-vehicle-reason-wrap hidden><label class="form-label fw-semibold small" for="community-vehicle-status-reason">Status reason <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control" id="community-vehicle-status-reason" name="statusReason" rows="2"></textarea></div>
+          </div>
+          <p class="service-vehicles-form-error mt-3 mb-0" data-vehicle-form-error role="alert" hidden></p><input type="hidden" name="vehicleId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-vehicle-save>Save vehicle</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade service-vehicle-modal" id="service-vehicle-assignment-modal" tabindex="-1" aria-labelledby="service-vehicle-assignment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-assignment-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-assignment-title">Assign staff</h2><p class="text-secondary small mb-0 mt-1">Record an assignment only; this does not dispatch the vehicle.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close assignment form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="vehicle-assignment-staff">Staff member</label><select class="form-select mb-3" id="vehicle-assignment-staff" name="staff" required><option value="">Choose staff member</option><option>R. Mendoza</option><option>L. Cabrera</option><option>Grounds team</option><option>Facilities team</option></select>
+          <label class="form-label fw-semibold small" for="vehicle-assignment-start">Start date</label><input class="form-control mb-3" id="vehicle-assignment-start" name="startDate" type="date" required>
+          <label class="form-label fw-semibold small" for="vehicle-assignment-note">Note</label><textarea class="form-control" id="vehicle-assignment-note" name="note" rows="2"></textarea>
+          <p class="service-vehicles-form-error mt-3 mb-0" data-assignment-error role="alert" hidden></p><input type="hidden" name="vehicleId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save assignment</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade service-vehicle-modal" id="service-vehicle-maintenance-modal" tabindex="-1" aria-labelledby="service-vehicle-maintenance-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-maintenance-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-maintenance-title">Schedule maintenance</h2><p class="text-secondary small mb-0 mt-1">Add a reminder; work is recorded by staff, not performed by this system.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close maintenance form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="vehicle-maintenance-task">Task</label><select class="form-select mb-3" id="vehicle-maintenance-task" name="task" required><option value="">Choose task</option><option>Oil change</option><option>Tire rotation</option><option>Registration renewal</option><option>Insurance renewal</option><option>Battery check</option><option>Repair</option><option value="Other">Other</option></select>
+          <div data-maintenance-other-wrap hidden><label class="form-label fw-semibold small" for="vehicle-maintenance-other">Other task</label><input class="form-control mb-3" id="vehicle-maintenance-other" name="otherTask"></div>
+          <label class="form-label fw-semibold small" for="vehicle-maintenance-due">Due date</label><input class="form-control mb-3" id="vehicle-maintenance-due" name="dueDate" type="date" required>
+          <label class="form-label fw-semibold small" for="vehicle-maintenance-note">Note</label><textarea class="form-control" id="vehicle-maintenance-note" name="note" rows="2"></textarea>
+          <p class="service-vehicles-form-error mt-3 mb-0" data-maintenance-error role="alert" hidden></p><input type="hidden" name="vehicleId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Schedule maintenance</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade service-vehicle-modal" id="service-vehicle-done-modal" tabindex="-1" aria-labelledby="service-vehicle-done-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-done-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-done-title">Mark maintenance as done</h2><p class="text-secondary small mb-0 mt-1">Record work completed by staff.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close maintenance completion form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="vehicle-done-date">Date completed</label><input class="form-control mb-3" id="vehicle-done-date" name="completedDate" type="date" required>
+          <label class="form-label fw-semibold small" for="vehicle-done-note">Work note <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control mb-3" id="vehicle-done-note" name="workNote" rows="2" required></textarea>
+          <div data-done-admin-fields>
+            <label class="form-label fw-semibold small" for="vehicle-done-expense">Expense reference <span class="text-secondary fw-normal">(optional)</span></label><input class="form-control mb-3" id="vehicle-done-expense" name="expenseRef" placeholder="EXP-1042">
+            <label class="form-label fw-semibold small" for="vehicle-done-repeat">Repeat every <span class="text-secondary fw-normal">(optional)</span></label><div class="input-group"><input class="form-control" id="vehicle-done-repeat" name="repeatMonths" type="number" min="1" max="60" placeholder="Months"><span class="input-group-text">months</span></div>
+          </div>
+          <p class="service-vehicles-form-error mt-3 mb-0" data-done-error role="alert" hidden></p><input type="hidden" name="vehicleId"><input type="hidden" name="maintenanceId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save completion</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade service-vehicle-modal" id="service-vehicle-out-modal" tabindex="-1" aria-labelledby="service-vehicle-out-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-out-form novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="service-vehicle-out-title">Set out of service</h2><p class="text-secondary small mb-0 mt-1">The reason will remain in the vehicle history. The record cannot be deleted.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close out-of-service form"></button></div>
+        <div class="modal-body">
+          <label class="form-label fw-semibold small" for="vehicle-out-reason">Reason <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control" id="vehicle-out-reason" name="reason" rows="3" required></textarea>
+          <p class="service-vehicles-form-error mt-3 mb-0" data-out-error role="alert" hidden></p><input type="hidden" name="vehicleId">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Confirm out of service</button></div>
+      </form></div>
+    </div>
+  </section>
+</div>

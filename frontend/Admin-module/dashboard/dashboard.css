@@ -1,0 +1,93 @@
+.dashboard-page { max-width: 1540px; margin: 0 auto; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 18px; }
+.eyebrow { color: var(--kk-blue); font-size: .64rem; font-weight: 700; letter-spacing: .1em; }
+.eyebrow-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--kk-teal); vertical-align: 1px; }
+.page-heading h1 { margin: 0; color: var(--kk-text); font-size: clamp(1.45rem, 2vw, 1.85rem); font-weight: 700; letter-spacing: -.055em; }
+.page-subtitle { margin: 7px 0 0; color: var(--kk-muted); font-size: .82rem; }
+.dashboard-quick-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 20px; }
+.dashboard-quick-actions .btn { display: inline-flex; align-items: center; gap: 7px; background: #fff; font-size: .72rem; }
+.election-dashboard-card { overflow: hidden; border-left: 4px solid var(--kk-blue); }
+.election-card-main { padding: 18px 20px; }
+.election-card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.election-label { color: var(--kk-blue); font-size: .62rem; font-weight: 700; letter-spacing: .1em; }
+.election-card-title h2 { margin: 5px 0 4px; font-size: 1rem; font-weight: 700; }
+.election-card-title p { margin: 0; color: var(--kk-muted); font-size: .72rem; }
+.election-phase-badge { flex: 0 0 auto; padding: 6px 10px; border-radius: 99px; background: var(--kk-blue-soft); color: var(--kk-blue); font-size: .65rem; font-weight: 700; }
+.election-mini-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.election-mini-timeline > div { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--kk-border); border-radius: .6rem; }
+.election-mini-timeline span { color: var(--kk-muted); font-size: .64rem; }
+.election-mini-timeline strong { font-size: .72rem; }
+.election-checklist { margin-top: 15px; }
+.election-checklist h3 { margin: 0 0 7px; font-size: .74rem; font-weight: 700; }
+.election-checklist ul, .attention-list, .compact-record-list { margin: 0; padding: 0; list-style: none; }
+.election-checklist li { display: grid; grid-template-columns: 19px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 0; color: #53647E; font-size: .68rem; }
+.election-checklist li > i { color: var(--kk-teal); font-size: .83rem; }
+.election-checklist li strong { color: var(--kk-muted); font-size: .63rem; font-weight: 500; text-align: right; }
+.election-checklist .btn-link { font-size: .68rem; }
+.dashboard-summary-grid { margin-bottom: 19px; }
+.dashboard-stat-link { color: inherit; transition: transform .15s, border-color .15s; }
+.dashboard-stat-link:hover { border-color: #B5C9F0; color: inherit; transform: translateY(-2px); }
+.stat-card { min-height: 150px; }
+.stat-card .card-body { padding: 17px 19px; }
+.stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.stat-icon { display: inline-grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; font-size: 1.02rem; }
+.stat-icon-blue { background: var(--kk-blue-soft); color: var(--kk-blue); }
+.stat-icon-teal { background: var(--kk-green-soft); color: var(--kk-teal); }
+.stat-icon-amber { background: var(--kk-amber-soft); color: #C77B08; }
+.stat-icon-violet { background: #F1EDFF; color: #7657D6; }
+.stat-label { margin: 0 0 4px; color: var(--kk-muted); font-size: .72rem; }
+.stat-value { color: var(--kk-text); font-size: clamp(1.28rem, 2vw, 1.58rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.3; }
+.stat-foot { margin: 5px 0 0; color: #8996A8; font-size: .66rem; }
+.dashboard-insights { margin-bottom: 19px; }
+.dashboard-panel { overflow: hidden; }
+.panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; padding: 17px 19px 12px; border: 0; background: transparent; }
+.panel-header h2 { margin: 0; color: var(--kk-text); font-size: .9rem; font-weight: 700; letter-spacing: -.025em; }
+.panel-header p { margin: 5px 0 0; color: #8996A8; font-size: .68rem; }
+.panel-header .btn-link { white-space: nowrap; font-size: .68rem; }
+.attention-list { padding: 0 19px 16px; }
+.attention-list li { border-top: 1px solid #EDF1F6; }
+.attention-list a { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 10px; color: #53647E; font-size: .7rem; }
+.attention-list a:hover { color: var(--kk-blue); }
+.attention-count { display: inline-grid; min-width: 26px; height: 25px; place-items: center; padding: 0 7px; border-radius: 99px; background: var(--kk-amber-soft); color: #A85D00; font-size: .67rem; font-weight: 700; }
+.attention-clear { color: #8A98AB; font-size: .65rem; }
+.attention-clear i { margin-right: 4px; color: var(--kk-teal); }
+.attention-list .is-clear a { color: #9AA5B4; }
+.dashboard-panel > .card-body { padding: 0 19px 18px; }
+.chart-legend { display: flex; gap: 17px; margin: 0 0 10px; color: var(--kk-muted); font-size: .64rem; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 3px; }
+.legend-collected { background: var(--kk-blue); }
+.legend-expenses { background: var(--kk-teal); }
+.collection-chart { display: grid; height: 190px; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 5px 6px 0; border-bottom: 1px solid var(--kk-border); background: repeating-linear-gradient(to bottom, transparent 0, transparent 46px, #EDF1F6 47px, transparent 48px); }
+.chart-month { display: flex; min-width: 0; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; }
+.chart-bars { display: flex; height: 162px; align-items: flex-end; gap: 8px; }
+.chart-bar { display: block; width: clamp(22px, 3.2vw, 42px); height: var(--bar-height); min-height: 2px; border-radius: 5px 5px 0 0; transition: filter .15s; }
+.chart-bar:hover { filter: brightness(.86); }
+.chart-bar-collected { background: var(--kk-blue); }
+.chart-bar-expenses { background: var(--kk-teal); }
+.chart-month-label { padding-bottom: 7px; color: var(--kk-muted); font-size: .64rem; white-space: nowrap; }
+.dashboard-small-cards { margin-bottom: 3px; }
+.compact-record-list { padding: 0 18px 12px; }
+.compact-record-list li { border-top: 1px solid #EDF1F6; }
+.compact-record-list a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; color: var(--kk-text); font-size: .67rem; }
+.compact-record-list a:hover { color: var(--kk-blue); }
+.compact-record-list strong { font-weight: 650; }
+.compact-record-list small { flex: 0 0 auto; color: var(--kk-muted); font-size: .63rem; }
+.compact-record-list .record-status { padding: 4px 7px; border-radius: 99px; background: var(--kk-amber-soft); color: #A85D00; }
+.resident-dashboard-message { max-width: 620px; margin: 40px auto; text-align: center; }
+.resident-dashboard-message .card-body { padding: 36px; }
+.resident-dashboard-message h1 { margin: 16px 0 8px; font-size: 1.3rem; }
+.resident-dashboard-message p { margin: 0 0 20px; color: var(--kk-muted); font-size: .8rem; }
+.prototype-note { color: var(--kk-muted); font-size: .72rem; }
+
+@media (max-width: 767.98px) {
+  .page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
+  .dashboard-quick-actions .btn { flex: 1 1 calc(50% - 9px); justify-content: center; padding-right: .55rem; padding-left: .55rem; font-size: .66rem; }
+  .election-card-main { padding: 15px; }
+  .election-card-title { flex-direction: column; gap: 10px; }
+  .election-mini-timeline { grid-template-columns: 1fr; }
+  .election-checklist li { grid-template-columns: 18px minmax(0, 1fr); }
+  .election-checklist li strong, .election-checklist li .btn-link { grid-column: 2; justify-self: start; text-align: left; }
+  .panel-header { padding-right: 15px; padding-left: 15px; }
+  .dashboard-panel > .card-body { padding-right: 15px; padding-left: 15px; }
+}

@@ -1,0 +1,80 @@
+.homeowners-page [hidden] { display: none !important; }
+.homeowners-heading { align-items: flex-end; }
+.homeowners-heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; flex-wrap: wrap; }
+.homeowners-heading-actions > label { color: var(--kk-muted); font-size: .78rem; font-weight: 600; }
+.homeowners-heading-actions select { min-width: 150px; }
+.homeowners-summary .module-summary-card strong { font-variant-numeric: tabular-nums; }
+.homeowners-warning-card { border-color: #F1D69D; background: #FFFCF4; }
+.homeowners-warning-card .module-summary-icon { background: #FFF1D2; color: #A96800; }
+.homeowners-directory { overflow: hidden; }
+.homeowners-toolbar { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; padding: 1rem 1.25rem; }
+.homeowners-toolbar .module-search { flex: 1 1 240px; }
+.homeowners-toolbar > select { width: auto; min-width: 170px; }
+.homeowners-table { min-width: 800px; }
+.homeowners-table th { white-space: nowrap; }
+.homeowner-primary { display: flex; flex-direction: column; min-width: 145px; }
+.homeowner-primary strong { color: var(--kk-text); font-weight: 650; }
+.homeowner-primary small { color: var(--kk-muted); font-size: .76rem; margin-top: .12rem; }
+.homeowner-property-cell { display: flex; flex-direction: column; gap: .2rem; }
+.homeowner-property-cell small { color: var(--kk-muted); }
+.homeowner-status { display: inline-flex; align-items: center; border-radius: 999px; padding: .3rem .6rem; font-size: .73rem; font-weight: 650; white-space: nowrap; }
+.homeowner-status--active { color: #18764B; background: #E5F5EC; }
+.homeowner-status--pending-verification { color: #936000; background: #FFF2D3; }
+.homeowner-status--inactive { color: #667085; background: #EDF0F4; }
+.homeowners-privacy-note { color: var(--kk-muted); font-size: .78rem; margin: .55rem 0 0; max-width: 1000px; }
+.homeowners-access-message { margin-bottom: 0; }
+.homeowners-role-message { padding: 1.5rem; }
+.homeowners-role-message h2 { font-size: 1.1rem; }
+.homeowners-drawer { --bs-offcanvas-width: min(680px, 100vw); }
+.homeowners-drawer .offcanvas-header { align-items: flex-start; border-bottom: 1px solid var(--kk-border); padding: 1.25rem 1.4rem; }
+.homeowners-drawer .offcanvas-title { font-size: 1.25rem; font-weight: 700; }
+.homeowners-drawer .offcanvas-body { padding: 1.25rem 1.4rem 2rem; }
+.homeowner-detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+.homeowner-detail-section { border: 1px solid var(--kk-border); border-radius: .75rem; background: #fff; margin-bottom: 1rem; overflow: hidden; }
+.homeowner-detail-section > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .85rem 1rem; border-bottom: 1px solid var(--kk-border); }
+.homeowner-detail-section h3 { font-size: .95rem; font-weight: 700; margin: 0; }
+.homeowner-detail-section-body { padding: 1rem; }
+.homeowner-profile-grid,.homeowner-linked-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
+.homeowner-profile-grid dt,.homeowner-linked-item small { color: var(--kk-muted); font-size: .73rem; font-weight: 600; margin-bottom: .2rem; }
+.homeowner-profile-grid dd { color: var(--kk-text); font-size: .88rem; font-weight: 550; margin: 0; overflow-wrap: anywhere; }
+.homeowner-property-item,.homeowner-member-item,.homeowner-linked-item { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; padding: .75rem 0; border-bottom: 1px solid var(--kk-border); }
+.homeowner-property-item:first-child,.homeowner-member-item:first-child,.homeowner-linked-item:first-child { padding-top: 0; }
+.homeowner-property-item:last-child,.homeowner-member-item:last-child,.homeowner-linked-item:last-child { padding-bottom: 0; border-bottom: 0; }
+.homeowner-property-item strong,.homeowner-member-item strong,.homeowner-linked-item strong { display: block; color: var(--kk-text); font-size: .86rem; }
+.homeowner-property-item small,.homeowner-member-item small,.homeowner-linked-item small { display: block; color: var(--kk-muted); font-size: .76rem; margin-top: .17rem; }
+.homeowner-property-notice { color: var(--kk-muted); font-size: .76rem; margin: .8rem 0 0; }
+.homeowner-member-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+.homeowner-linked-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.homeowner-linked-item { display: block; }
+.homeowner-linked-item a { text-decoration: none; }
+.homeowner-change-history { list-style: none; margin: 0; padding: 0; }
+.homeowner-change-history li { position: relative; border-left: 2px solid #DCE6F4; margin-left: .35rem; padding: 0 0 1rem 1rem; }
+.homeowner-change-history li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.homeowner-change-history li::before { position: absolute; content: ""; left: -5px; top: .22rem; width: 8px; height: 8px; border-radius: 50%; background: var(--kk-blue); }
+.homeowner-change-history strong,.homeowner-change-history small,.homeowner-change-history span { display: block; }
+.homeowner-change-history strong { font-size: .83rem; }
+.homeowner-change-history small,.homeowner-change-history span { color: var(--kk-muted); font-size: .75rem; margin-top: .15rem; }
+.homeowners-property-fieldset { border: 1px solid var(--kk-border); border-radius: .65rem; padding: .85rem; }
+.homeowners-property-fieldset legend { float: none; width: auto; padding: 0 .3rem; font-size: .9rem; font-weight: 650; margin-bottom: .35rem; }
+.homeowner-register-property-row { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: .65rem; margin-bottom: .65rem; }
+.homeowner-register-property-row:last-child { margin-bottom: 0; }
+.homeowner-register-property-row label,.homeowner-register-member-row label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: .3rem; }
+.homeowners-register-members { border-top: 1px solid var(--kk-border); padding-top: 1rem; }
+.homeowners-register-members h3 { font-size: .9rem; font-weight: 700; }
+.homeowner-register-member-row { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: end; gap: .65rem; margin-bottom: .65rem; }
+.homeowner-action-fields { display: grid; gap: .9rem; }
+.homeowner-dues-note { border-radius: .5rem; background: #F2F6FC; color: var(--kk-muted); font-size: .8rem; padding: .75rem; }
+@media (max-width: 767.98px) {
+  .homeowners-heading { align-items: flex-start; }
+  .homeowners-heading-actions { justify-content: flex-start; width: 100%; }
+  .homeowners-heading-actions select { flex: 1 1 140px; }
+  .homeowners-toolbar > select { flex: 1 1 140px; }
+  .homeowners-toolbar > button { flex: 1 1 auto; }
+  .homeowner-register-property-row { grid-template-columns: 1fr 1fr; }
+  .homeowner-register-property-row > button { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 479.98px) {
+  .homeowner-profile-grid,.homeowner-linked-grid { grid-template-columns: 1fr; }
+  .homeowner-register-member-row { grid-template-columns: 1fr; }
+  .homeowners-drawer .offcanvas-header,.homeowners-drawer .offcanvas-body { padding-left: 1rem; padding-right: 1rem; }
+}

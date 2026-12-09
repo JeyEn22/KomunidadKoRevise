@@ -1,0 +1,412 @@
+.module-page--delinquency-records .module-summary-icon {
+  background: #EDF3FF;
+  color: #2563EB;
+}
+
+.module-page--delinquency-records .delinquency-summary-card--warning .module-summary-icon {
+  background: #FFF4D6;
+  color: #A85D00;
+}
+
+.module-page--delinquency-records .delinquency-summary-card--warning .module-summary-label,
+.module-page--delinquency-records .delinquency-summary-card--warning strong {
+  color: #A85D00;
+}
+
+.module-page--delinquency-records .delinquency-summary-card--danger .module-summary-icon {
+  background: #FDE8E7;
+  color: #B42318;
+}
+
+.module-page--delinquency-records .delinquency-summary-card--danger .module-summary-label,
+.module-page--delinquency-records .delinquency-summary-card--danger strong {
+  color: #B42318;
+}
+
+.module-page--delinquency-records .delinquency-summary-row > div:nth-child(4) .module-summary-icon {
+  background: #E7F6F1;
+  color: #16835F;
+}
+
+.delinquency-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 17px;
+  border: 1px solid #CFE0F7;
+  border-radius: var(--kk-radius);
+  background: #F0F6FF;
+  color: #314D70;
+  font-size: .75rem;
+  line-height: 1.6;
+}
+
+.delinquency-info-banner > i {
+  margin-top: 2px;
+  color: var(--kk-blue);
+  font-size: 1rem;
+}
+
+.delinquency-info-banner p {
+  max-width: 1050px;
+}
+
+.module-page--delinquency-records .delinquency-records-card {
+  overflow: hidden;
+}
+
+.module-page--delinquency-records .delinquency-toolbar {
+  align-items: center;
+}
+
+.module-page--delinquency-records .delinquency-status-filter,
+.module-page--delinquency-records .delinquency-months-filter {
+  width: auto;
+  min-width: 165px;
+  min-height: 38px;
+  font-size: .76rem;
+}
+
+.module-page--delinquency-records .delinquency-table {
+  min-width: 900px;
+}
+
+.module-page--delinquency-records .delinquency-table th,
+.module-page--delinquency-records .delinquency-table td {
+  padding-right: .9rem;
+  padding-left: .9rem;
+  white-space: nowrap;
+}
+
+.delinquency-account-cell {
+  display: grid;
+  gap: 3px;
+}
+
+.delinquency-account-cell strong {
+  color: var(--kk-text);
+  font-weight: 650;
+}
+
+.delinquency-account-cell small {
+  color: #8492A6;
+  font-size: .65rem;
+}
+
+.delinquency-status {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: .64rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.delinquency-status::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.delinquency-status--for-review {
+  background: #FFF4D6;
+  color: #966000;
+}
+
+.delinquency-status--notice-issued {
+  background: #EEF2F7;
+  color: #59677B;
+}
+
+.delinquency-status--documented-as-delinquent {
+  background: #FDE8E7;
+  color: #B42318;
+}
+
+.delinquency-status--resolved {
+  background: #E7F6F1;
+  color: #16835F;
+}
+
+.delinquency-last-notice {
+  display: grid;
+  gap: 3px;
+}
+
+.delinquency-last-notice small {
+  color: #8492A6;
+  font-size: .64rem;
+}
+
+.delinquency-detail-drawer {
+  --bs-offcanvas-width: min(660px, 100vw);
+  background: var(--kk-bg);
+}
+
+.delinquency-drawer-header {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--kk-border);
+  background: var(--kk-surface);
+}
+
+.delinquency-drawer-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.delinquency-drawer-identity h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.delinquency-drawer-identity p {
+  margin: 6px 0 11px;
+  color: var(--kk-muted);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.delinquency-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.delinquency-drawer-actions .btn {
+  font-size: .68rem;
+}
+
+.delinquency-role-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.delinquency-role-control label {
+  color: var(--kk-muted);
+  font-size: .62rem;
+}
+
+.delinquency-role-control .form-select {
+  width: auto;
+  min-height: 30px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  font-size: .64rem;
+}
+
+.delinquency-role-note {
+  margin: 7px 0 0;
+  color: #8A5A00;
+  font-size: .65rem;
+}
+
+.delinquency-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+}
+
+.delinquency-detail-section {
+  padding: 15px;
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius);
+  background: var(--kk-surface);
+}
+
+.delinquency-detail-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--kk-text);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.delinquency-detail-section h3 i {
+  color: var(--kk-blue);
+  font-size: .9rem;
+}
+
+.delinquency-invoice-list,
+.delinquency-notice-list,
+.delinquency-audit-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.delinquency-invoice-item,
+.delinquency-notice-item,
+.delinquency-audit-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #EEF1F5;
+}
+
+.delinquency-invoice-item:first-child,
+.delinquency-notice-item:first-child,
+.delinquency-audit-item:first-child {
+  padding-top: 0;
+}
+
+.delinquency-invoice-item:last-child,
+.delinquency-notice-item:last-child,
+.delinquency-audit-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.delinquency-invoice-copy,
+.delinquency-notice-copy,
+.delinquency-audit-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.delinquency-invoice-copy strong,
+.delinquency-notice-copy strong,
+.delinquency-audit-copy strong {
+  color: var(--kk-text);
+  font-size: .7rem;
+  font-weight: 650;
+}
+
+.delinquency-invoice-copy small,
+.delinquency-notice-copy small,
+.delinquency-audit-copy small,
+.delinquency-empty-note {
+  margin: 0;
+  color: var(--kk-muted);
+  font-size: .65rem;
+  line-height: 1.5;
+}
+
+.delinquency-invoice-copy a {
+  color: var(--kk-blue);
+  text-decoration: none;
+}
+
+.delinquency-invoice-copy a:hover {
+  text-decoration: underline;
+}
+
+.delinquency-invoice-amount {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  color: var(--kk-text);
+  font-size: .67rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.delinquency-invoice-amount small {
+  color: var(--kk-muted);
+  font-size: .61rem;
+  font-weight: 500;
+}
+
+.delinquency-decision-summary {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #F4F7FB;
+}
+
+.delinquency-decision-summary strong {
+  color: var(--kk-text);
+  font-size: .7rem;
+}
+
+.delinquency-decision-summary span,
+.delinquency-decision-summary small {
+  color: var(--kk-muted);
+  font-size: .64rem;
+  line-height: 1.5;
+}
+
+.delinquency-modal-note {
+  color: var(--kk-muted);
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+#modal-mount .delinquency-modal [data-decision-error][hidden],
+#modal-mount .delinquency-modal [data-resolve-error][hidden] {
+  display: none !important;
+}
+
+#module-content:has(.module-page--delinquency-records) {
+  overflow-x: clip;
+}
+
+@media (max-width: 767.98px) {
+  .module-page--delinquency-records .delinquency-toolbar {
+    align-items: stretch;
+  }
+
+  .module-page--delinquency-records .delinquency-status-filter,
+  .module-page--delinquency-records .delinquency-months-filter {
+    width: 100%;
+  }
+
+  .delinquency-info-banner {
+    padding: 12px 13px;
+  }
+
+  .delinquency-drawer-header {
+    padding: 18px 16px;
+  }
+
+  .delinquency-drawer-body {
+    padding: 13px;
+  }
+
+  .delinquency-detail-section {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .delinquency-role-control {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .delinquency-role-control .form-select {
+    width: 100%;
+  }
+
+  .delinquency-invoice-item {
+    flex-direction: column;
+  }
+
+  .delinquency-invoice-amount {
+    width: 100%;
+    text-align: left;
+  }
+}

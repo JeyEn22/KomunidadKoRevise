@@ -1,0 +1,512 @@
+.module-page--expenses-summaries .module-summary-icon {
+  background: #EDF3FF;
+  color: #2563EB;
+}
+
+.module-page--expenses-summaries .expense-summary-row > div:nth-child(1) .module-summary-icon {
+  background: #E7F6F1;
+  color: #16835F;
+}
+
+.module-page--expenses-summaries .expense-summary-row > div:nth-child(3) .module-summary-icon {
+  background: #E8F7F1;
+  color: #16835F;
+}
+
+.module-page--expenses-summaries .expense-summary-card--warning .module-summary-icon {
+  background: #FFF4D6;
+  color: #A85D00;
+}
+
+.module-page--expenses-summaries .expense-summary-card--warning .module-summary-label,
+.module-page--expenses-summaries .expense-summary-card--warning strong {
+  color: #A85D00;
+}
+
+.module-page--expenses-summaries .expense-financial-summary {
+  overflow: hidden;
+}
+
+.module-page--expenses-summaries .expense-summary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--kk-border);
+}
+
+.module-page--expenses-summaries .expense-summary-header h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: .93rem;
+  font-weight: 700;
+}
+
+.module-page--expenses-summaries .expense-summary-header p {
+  margin: 5px 0 0;
+  color: var(--kk-muted);
+  font-size: .7rem;
+}
+
+.module-page--expenses-summaries .expense-summary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.module-page--expenses-summaries .expense-summary-controls .form-select {
+  width: auto;
+  min-width: 155px;
+  min-height: 36px;
+  font-size: .74rem;
+}
+
+.module-page--expenses-summaries .expense-summary-content {
+  padding: 17px 20px 10px;
+}
+
+.module-page--expenses-summaries .expense-summary-panel {
+  height: 100%;
+  padding: 15px;
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius);
+  background: var(--kk-surface);
+}
+
+.module-page--expenses-summaries .expense-summary-panel h3 {
+  margin: 0 0 15px;
+  color: var(--kk-text);
+  font-size: .81rem;
+  font-weight: 700;
+}
+
+.module-page--expenses-summaries .expense-summary-panel h3 span {
+  color: var(--kk-muted);
+  font-size: .67rem;
+  font-weight: 500;
+}
+
+.module-page--expenses-summaries .expense-category-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.module-page--expenses-summaries .expense-category-row {
+  display: grid;
+  grid-template-columns: minmax(78px, .7fr) minmax(80px, 2fr) minmax(90px, .8fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.module-page--expenses-summaries .expense-category-name {
+  overflow: hidden;
+  color: var(--kk-muted);
+  font-size: .68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-category-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #EDF1F6;
+}
+
+.module-page--expenses-summaries .expense-category-fill {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--kk-blue), var(--kk-teal));
+  transition: width .25s ease;
+}
+
+.module-page--expenses-summaries .expense-category-amount {
+  color: var(--kk-text);
+  font-size: .7rem;
+  font-weight: 650;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 11px;
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-text);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.module-page--expenses-summaries .expense-monthly-table {
+  min-width: 370px;
+  font-size: .67rem;
+}
+
+.module-page--expenses-summaries .expense-monthly-table th {
+  padding: 0 5px 9px;
+  color: var(--kk-muted);
+  font-size: .61rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-monthly-table td {
+  padding: 10px 5px;
+  border-top: 1px solid #EEF1F5;
+  color: var(--kk-text);
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-monthly-table td:first-child {
+  font-weight: 650;
+}
+
+.module-page--expenses-summaries .expense-summary-footnote {
+  padding: 0 20px 15px;
+  color: var(--kk-muted);
+  font-size: .66rem;
+}
+
+.module-page--expenses-summaries .expense-summary-footnote i {
+  color: var(--kk-blue);
+}
+
+.module-page--expenses-summaries .expense-records-card {
+  overflow: hidden;
+}
+
+.module-page--expenses-summaries .expense-toolbar {
+  align-items: center;
+}
+
+.module-page--expenses-summaries .expense-category-filter,
+.module-page--expenses-summaries .expense-status-filter {
+  width: auto;
+  min-width: 155px;
+  min-height: 38px;
+  font-size: .76rem;
+}
+
+.module-page--expenses-summaries .expense-table {
+  min-width: 990px;
+}
+
+.module-page--expenses-summaries .expense-table th,
+.module-page--expenses-summaries .expense-table td {
+  padding-right: .9rem;
+  padding-left: .9rem;
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-number-cell {
+  display: grid;
+  gap: 3px;
+}
+
+.module-page--expenses-summaries .expense-number-cell strong {
+  color: var(--kk-text);
+  font-weight: 650;
+}
+
+.module-page--expenses-summaries .expense-number-cell small {
+  color: #8A98AB;
+  font-size: .63rem;
+}
+
+.module-page--expenses-summaries .expense-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  font-size: .66rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-page--expenses-summaries .expense-status::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.module-page--expenses-summaries .expense-status--pending-approval {
+  background: var(--kk-amber-soft);
+  color: #A85D00;
+}
+
+.module-page--expenses-summaries .expense-status--approved,
+.module-page--expenses-summaries .expense-status--recorded-as-paid {
+  background: var(--kk-green-soft);
+  color: #16835F;
+}
+
+.module-page--expenses-summaries .expense-status--rejected {
+  background: #FEECEC;
+  color: #C53030;
+}
+
+.module-page--expenses-summaries .expense-status--voided {
+  background: #EEF1F5;
+  color: #69778A;
+}
+
+.module-page--expenses-summaries .expense-view-button {
+  min-width: 70px;
+}
+
+.module-page--expenses-summaries .expense-detail-drawer {
+  --bs-offcanvas-width: min(660px, 100vw);
+  background: var(--kk-bg);
+}
+
+.module-page--expenses-summaries .expense-drawer-header {
+  align-items: flex-start;
+  gap: 15px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--kk-border);
+  background: var(--kk-surface);
+}
+
+.module-page--expenses-summaries .expense-drawer-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.module-page--expenses-summaries .expense-drawer-identity h2 {
+  margin: 0;
+  color: var(--kk-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.module-page--expenses-summaries .expense-drawer-identity p {
+  margin: 6px 0 11px;
+  color: var(--kk-muted);
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.module-page--expenses-summaries .expense-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.module-page--expenses-summaries .expense-drawer-actions .btn {
+  font-size: .68rem;
+}
+
+.module-page--expenses-summaries .expense-acting-role {
+  width: auto;
+  min-width: 135px;
+  min-height: 32px;
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+  font-size: .66rem;
+}
+
+.module-page--expenses-summaries .expense-role-note {
+  margin: 9px 0 0 !important;
+  color: #74839A !important;
+  font-size: .62rem !important;
+}
+
+.module-page--expenses-summaries .expense-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 17px 21px 24px;
+}
+
+.module-page--expenses-summaries .expense-detail-section {
+  padding: 15px;
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius);
+  background: var(--kk-surface);
+  box-shadow: var(--kk-shadow);
+}
+
+.module-page--expenses-summaries .expense-detail-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--kk-text);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.module-page--expenses-summaries .expense-detail-section h3 i {
+  color: var(--kk-blue);
+  font-size: 1rem;
+}
+
+.module-page--expenses-summaries .expense-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 15px;
+}
+
+.module-page--expenses-summaries .expense-info-grid > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.module-page--expenses-summaries .expense-info-grid span,
+.module-page--expenses-summaries .expense-doc-copy small,
+.module-page--expenses-summaries .expense-audit-copy small {
+  color: var(--kk-muted);
+  font-size: .66rem;
+}
+
+.module-page--expenses-summaries .expense-info-grid strong {
+  color: var(--kk-text);
+  font-size: .72rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.module-page--expenses-summaries .expense-document-list,
+.module-page--expenses-summaries .expense-audit-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-page--expenses-summaries .expense-document-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #EEF1F5;
+}
+
+.module-page--expenses-summaries .expense-document-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.module-page--expenses-summaries .expense-document-item > i {
+  margin-top: 2px;
+  color: var(--kk-blue);
+}
+
+.module-page--expenses-summaries .expense-doc-copy,
+.module-page--expenses-summaries .expense-audit-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.module-page--expenses-summaries .expense-doc-copy strong,
+.module-page--expenses-summaries .expense-audit-copy strong {
+  color: var(--kk-text);
+  font-size: .69rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.module-page--expenses-summaries .expense-audit-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.module-page--expenses-summaries .expense-audit-item::before {
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--kk-blue);
+  content: "";
+}
+
+.module-page--expenses-summaries .expense-form-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #F1F6FF;
+  color: #536982;
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+.module-page--expenses-summaries .expense-form-note i {
+  color: var(--kk-blue);
+}
+
+.module-page--expenses-summaries [data-expense-attachment-error][hidden] {
+  display: none !important;
+}
+
+@media (max-width: 991.98px) {
+  .module-page--expenses-summaries .expense-monthly-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .module-page--expenses-summaries .expense-summary-header {
+    flex-direction: column;
+  }
+
+  .module-page--expenses-summaries .expense-summary-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .module-page--expenses-summaries .expense-summary-controls .form-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .module-page--expenses-summaries .expense-summary-content {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .module-page--expenses-summaries .expense-category-row {
+    grid-template-columns: minmax(75px, .8fr) minmax(60px, 1.4fr) minmax(82px, .8fr);
+    gap: 7px;
+  }
+
+  .module-page--expenses-summaries .expense-summary-footnote {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .module-page--expenses-summaries .expense-toolbar {
+    align-items: stretch;
+  }
+
+  .module-page--expenses-summaries .expense-category-filter,
+  .module-page--expenses-summaries .expense-status-filter {
+    width: 100%;
+  }
+
+  .module-page--expenses-summaries .expense-drawer-header {
+    padding: 18px 16px;
+  }
+
+  .module-page--expenses-summaries .expense-drawer-body {
+    padding: 14px 14px 20px;
+  }
+}
+
+#module-content:has(.module-page--expenses-summaries) {
+  overflow-x: clip;
+}

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="A connected workspace for subdivision and HOA teams to organize resident information, community updates, and everyday services.">
+  <title>KomunidadKo — Community operations, connected</title>
+  <link rel="stylesheet" href="styles.css?v=20261207-12">
+  <script src="app.js?v=20261207-14" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="KomunidadKo home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M5 18.5 20 7l15 11.5v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-14Z" fill="currentColor" opacity=".14"/>
+            <path d="M5 18.5 20 7l15 11.5M10 17v15.5h20V17M16 32.5V22h8v10.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M29 12V8h4v7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">komunidad<span>ko</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#communities" data-nav>Directory</a>
+        <a href="#platform" data-nav>Platform</a>
+        <a href="#for-hoas" data-nav>For HOAs</a>
+        <a href="account/">Sign in</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-dark button-small" href="#owner-registration"><span class="header-label-desktop">Owner registration</span><span class="header-label-mobile">Register</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view view-home" data-page="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Community operations for HOAs &amp; subdivisions</div>
+          <h1>Run your HOA<br><span>with more clarity.</span></h1>
+          <p class="hero-lede">Bring resident information, community updates, and everyday services into one organized workspace—built for the people who keep your subdivision running.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#owner-registration">Register your community <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#product-demo"><span aria-hidden="true">▶</span> Watch a demo</a>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-mark" aria-hidden="true">✳</span>
+            <span>Start your subdivision's registration with KomunidadKo.</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-photo-main">
+            <img src="assets/images/community-hero.jpg" alt="Illustrative photo of a landscaped residential community">
+            <div class="hero-image-tag">COMMUNITY MANAGEMENT, MADE CLEAR</div>
+          </div>
+          <a class="hero-feature-card" href="#product-demo">
+            <span class="hero-feature-icon" aria-hidden="true">k.</span>
+            <span class="hero-feature-copy"><small>PRODUCT WALKTHROUGH</small><strong>Explore the HOA workspace</strong><span>See an illustrative preview</span></span>
+            <span class="hero-feature-arrow" aria-hidden="true">▶</span>
+          </a>
+          <span class="hero-photo-note">Illustrative photo</span>
+        </div>
+        <div class="hero-scroll"><span></span> BUILT FOR THE PEOPLE BEHIND THE COMMUNITY</div>
+      </section>
+
+      <section class="trust-strip" aria-label="Platform highlights">
+        <div><span class="strip-number">01</span><span>Community information,<br>in one place</span></div>
+        <div><span class="strip-number">02</span><span>Clear updates for<br>your residents</span></div>
+        <div><span class="strip-number">03</span><span>Everyday coordination,<br>made simpler</span></div>
+        <div class="strip-aside">Made for Philippine communities <span aria-hidden="true">✳</span></div>
+      </section>
+
+      <section class="section communities-section" id="communities">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Community directory</div>
+            <h2>Discover communities<br>built around <em>belonging.</em></h2>
+          </div>
+          <p>Explore subdivision communities as their verified public profiles are reviewed and published.</p>
+        </div>
+        <div class="directory-empty-state" role="status">
+          <span aria-hidden="true">⌕</span>
+          <h3>The community directory is growing</h3>
+          <p>Subdivision communities appear here after their registration has been reviewed.</p>
+          <a class="button button-outline" href="#owner-registration">Register your subdivision</a>
+        </div>
+      </section>
+
+      <section class="platform-section" id="platform">
+        <div class="platform-top">
+          <div>
+            <div class="eyebrow eyebrow-light">Designed for community teams</div>
+            <h2>One connected place for<br><em>community operations.</em></h2>
+          </div>
+          <p>Bring resident information, announcements, and day-to-day coordination into a clearer experience for HOA teams and residents.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-card-large">
+            <div class="feature-number">01 / FOR THE HOA</div>
+            <div class="feature-art feature-art-ledger" aria-hidden="true"><div class="art-panel"><i></i><i></i><i></i><i></i></div></div>
+            <h3>Less admin.<br>More time for people.</h3>
+            <p>Keep resident records, dues, announcements, and community services together in one clear workspace.</p>
+            <a href="#for-hoas" class="feature-link">See the HOA experience <span>→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-number">02 / FOR RESIDENTS</div>
+            <div class="feature-art feature-art-phone" aria-hidden="true"><div class="art-phone"><i></i><i></i><i></i></div></div>
+            <h3>Your community,<br>in your pocket.</h3>
+            <p>See updates, check dues, manage your home details, and stay close to what’s happening.</p>
+            <a href="#product-demo" class="feature-link">Explore the resident experience <span>→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="feature-number">03 / FOR THE GATE</div>
+            <div class="feature-art feature-art-gate" aria-hidden="true"><div class="art-gate"><i></i><i></i><i></i></div></div>
+            <h3>A safer welcome<br>at every gate.</h3>
+            <p>Give guards a clear view of visitor passes and the information they need to welcome people in.</p>
+            <a href="#for-hoas" class="feature-link">Explore HOA onboarding <span>→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-section" id="product-demo" aria-labelledby="product-demo-heading">
+        <div class="demo-copy">
+          <div class="eyebrow">Product walkthrough</div>
+          <h2 id="product-demo-heading">See your community at a <em>glance.</em></h2>
+          <p>Get a feel for how a connected HOA workspace can bring resident information, updates, and community activity together.</p>
+          <ul class="demo-points">
+            <li>Keep household information easy to find</li>
+            <li>Bring community updates into one clear feed</li>
+            <li>Give your team a shared view of daily activity</li>
+          </ul>
+          <div class="demo-actions">
+            <button class="button button-green" id="watch-demo" type="button" aria-haspopup="dialog" aria-controls="demo-dialog">Watch a demo <span aria-hidden="true">▶</span></button>
+            <a class="text-link" href="frontend/demo-login.html">Open the dashboard preview <span aria-hidden="true">→</span></a>
+            <span class="demo-note">Illustrative preview with sample data—not a live account.</span>
+          </div>
+        </div>
+        <div class="demo-visual">
+          <div class="dashboard-preview" role="img" aria-label="Illustrative HOA dashboard preview showing sample household, resident, announcement, and community activity summaries.">
+            <aside class="preview-sidebar">
+              <span class="preview-brand">k.</span>
+              <span class="preview-nav is-active"></span>
+              <span class="preview-nav"></span>
+              <span class="preview-nav"></span>
+              <span class="preview-nav"></span>
+              <span class="preview-nav"></span>
+            </aside>
+            <div class="preview-main">
+              <div class="preview-topbar"><span>COMMUNITY OVERVIEW</span><span class="preview-avatar">H</span></div>
+              <h3 class="preview-title">Welcome, HOA team</h3>
+              <p class="preview-subtitle">A snapshot of your community</p>
+              <div class="preview-stat-row">
+                <div><span>Households</span><b>128</b><small>Sample total</small></div>
+                <div><span>Residents</span><b>246</b><small>Sample total</small></div>
+                <div><span>Updates</span><b>03</b><small>Sample posts</small></div>
+              </div>
+              <div class="preview-lower">
+                <div class="preview-panel">
+                  <b>Recent community updates</b>
+                  <span><i></i> Monthly association meeting</span>
+                  <span><i></i> Water service advisory</span>
+                  <span><i></i> Weekend community activity</span>
+                </div>
+                <div class="preview-panel preview-activity">
+                  <b>Community activity</b>
+                  <span class="activity-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <small>Illustrative activity view</small>
+                </div>
+              </div>
+              <span class="preview-open">SAMPLE DATA · PREVIEW</span>
+            </div>
+          </div>
+          <p class="demo-caption">A concept preview to show the direction of the HOA workspace.</p>
+        </div>
+      </section>
+
+      <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" aria-describedby="demo-dialog-description">
+        <div class="demo-dialog-content">
+          <button class="demo-dialog-close" type="button" aria-label="Close demo" data-demo-close autofocus>×</button>
+          <div class="eyebrow">Product walkthrough</div>
+          <h2 id="demo-dialog-title">The video demo is coming soon.</h2>
+          <p id="demo-dialog-description">We’re preparing a short tour of the HOA workspace. For now, the dashboard preview on this page is an illustration with sample data, not a live account.</p>
+          <div class="demo-video-placeholder" aria-hidden="true">
+            <span class="demo-video-icon">▶</span>
+            <strong>KomunidadKo product demo</strong>
+            <span>Video placeholder · Coming soon</span>
+          </div>
+          <button class="button button-dark" type="button" data-demo-close>Close</button>
+        </div>
+      </dialog>
+
+      <section class="hoa-section" id="for-hoas">
+        <div class="hoa-illustration" aria-hidden="true">
+          <div class="hoa-orbit orbit-one"></div><div class="hoa-orbit orbit-two"></div>
+          <div class="hoa-home"><span class="home-roof"></span><span class="home-body"></span><span class="home-door"></span><span class="home-window one"></span><span class="home-window two"></span></div>
+          <span class="hoa-leaf leaf-one">✳</span><span class="hoa-leaf leaf-two">✦</span>
+          <div class="hoa-people"><i></i><i></i><i></i></div>
+        </div>
+        <div class="hoa-copy">
+          <div class="eyebrow">For homeowners associations</div>
+          <h2>Built around how<br>your community <em>works.</em></h2>
+          <p>Give your subdivision a professional online presence and a more organized way to keep HOA teams, homeowners, and guards connected.</p>
+          <div class="hoa-benefits">
+            <div><span>01</span><p><b>Create your community page</b><small>Share the details that make your neighborhood yours.</small></p></div>
+            <div><span>02</span><p><b>Invite your people</b><small>Send secure email invitations to homeowners and guards.</small></p></div>
+            <div><span>03</span><p><b>Make it your own</b><small>Choose the services and features your community needs.</small></p></div>
+          </div>
+          <a class="button button-green" href="#owner-registration">Owner invitation information <span aria-hidden="true">→</span></a>
+          <p class="hoa-footnote">HOA-led onboarding. Residents join through an invitation from their community.</p>
+        </div>
+      </section>
+
+      <section class="closing-cta" id="register">
+        <div class="closing-copy">
+          <div class="eyebrow eyebrow-light">A good place to begin</div>
+          <h2>Bring your community<br>into <em>one clear view.</em></h2>
+        </div>
+        <div class="closing-action">
+          <p>Register your subdivision to begin setting up your community on KomunidadKo.</p>
+          <a href="#owner-registration" class="button button-cream">Register your community <span aria-hidden="true">→</span></a>
+          <small>Owner registration · Application review · Account activation</small>
+        </div>
+        <div class="closing-pattern" aria-hidden="true">k.</div>
+      </section>
+    </section>
+
+    <section class="view view-registration" data-page="registration" hidden>
+      <div class="registration-shell">
+        <a class="registration-back" href="#" aria-label="Back to KomunidadKo home">← Back to KomunidadKo</a>
+        <div class="registration-intro">
+          <div class="eyebrow">Subdivision owner registration</div>
+          <h1>Bring your community<br><em>to KomunidadKo.</em></h1>
+          <p>Share your applicant, HOA, and subdivision details for review. After approval, you’ll receive an account activation link by email.</p>
+        </div>
+
+        <ol class="registration-progress" aria-label="Registration steps" hidden>
+          <li data-progress-step="1" aria-current="step"><span>01</span><b>Applicant &amp; HOA</b></li>
+          <li data-progress-step="2"><span>02</span><b>Subdivisions &amp; documents</b></li>
+          <li data-progress-step="3"><span>03</span><b>Review</b></li>
+        </ol>
+
+        <form id="owner-registration-form" class="registration-card" novalidate>
+          <div class="registration-error" id="registration-error" role="alert" aria-live="assertive" hidden></div>
+          <section class="registration-panel" data-registration-panel="1">
+            <div class="registration-panel-heading">
+              <span class="registration-step-number">01</span>
+              <div><h2>Applicant information</h2><p>Tell us who is submitting this HOA application.</p></div>
+            </div>
+            <div class="registration-fields">
+              <label class="registration-field" for="owner-name">
+                <span>Full name <i aria-hidden="true">*</i></span>
+                <input id="owner-name" name="name" type="text" autocomplete="name" maxlength="255" required>
+              </label>
+              <label class="registration-field" for="owner-email">
+                <span>Email address <i aria-hidden="true">*</i></span>
+                <input id="owner-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label class="registration-field" for="owner-phone">
+                <span>Contact number <i aria-hidden="true">*</i></span>
+                <input id="owner-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+63 9XX XXX XXXX" aria-describedby="owner-phone-help" required>
+                <small id="owner-phone-help">Use 7 to 15 digits; spaces, +, parentheses, periods, and hyphens are accepted.</small>
+              </label>
+              <div class="registration-field registration-field-wide">
+                <span id="applicant-position-label">Position in HOA <i aria-hidden="true">*</i></span>
+                <div class="branded-select" data-branded-select>
+                  <select id="applicant-position" name="applicant_position" class="branded-select-native" required aria-hidden="true" tabindex="-1">
+                    <option value="" selected disabled>Select your position</option>
+                    <option value="president">President</option>
+                    <option value="vice_president">Vice President</option>
+                    <option value="secretary">Secretary</option>
+                    <option value="treasurer">Treasurer</option>
+                    <option value="authorized_representative">Authorized Representative</option>
+                    <option value="other_officer">Other Officer</option>
+                  </select>
+                  <button class="branded-select-trigger" type="button" role="combobox" aria-labelledby="applicant-position-label" aria-controls="applicant-position-options" aria-expanded="false" aria-haspopup="listbox" aria-required="true" data-select-trigger hidden>
+                    <span data-select-value>Select your position</span>
+                    <span class="branded-select-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="branded-select-menu" id="applicant-position-options" role="listbox" aria-labelledby="applicant-position-label" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="registration-panel-heading registration-subheading">
+              <span class="registration-step-number" aria-hidden="true">HOA</span>
+              <div><h2>HOA information</h2><p>Official HOA details are separate from the subdivision profile.</p></div>
+            </div>
+            <div class="registration-fields">
+              <label class="registration-field registration-field-wide" for="hoa-name">
+                <span>Official HOA name <i aria-hidden="true">*</i></span>
+                <input id="hoa-name" name="hoa_name" type="text" maxlength="255" required>
+              </label>
+              <div class="registration-field">
+                <span id="hoa-registration-status-label">HOA registration status <i aria-hidden="true">*</i></span>
+                <div class="branded-select" data-branded-select>
+                  <select id="hoa-registration-status" name="hoa_registration_status" class="branded-select-native" required aria-hidden="true" tabindex="-1">
+                    <option value="" selected disabled>Select registration status</option>
+                    <option value="dhsud_registered">DHSUD Registered</option>
+                    <option value="not_yet_registered">Not Yet Registered</option>
+                  </select>
+                  <button class="branded-select-trigger" type="button" role="combobox" aria-labelledby="hoa-registration-status-label" aria-controls="hoa-registration-status-options" aria-expanded="false" aria-haspopup="listbox" aria-required="true" data-select-trigger hidden>
+                    <span data-select-value>Select registration status</span>
+                    <span class="branded-select-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="branded-select-menu" id="hoa-registration-status-options" role="listbox" aria-labelledby="hoa-registration-status-label" hidden></div>
+                </div>
+              </div>
+              <label class="registration-field registration-field-wide" for="hoa-registration-number" id="hoa-registration-number-field" hidden>
+                <span>DHSUD registration number <i aria-hidden="true">*</i></span>
+                <input id="hoa-registration-number" name="hoa_registration_number" type="text" maxlength="100">
+              </label>
+              <label class="registration-field" for="hoa-established-date">
+                <span>Date established <small>(optional)</small></span>
+                <input id="hoa-established-date" name="hoa_established_date" type="date">
+              </label>
+            </div>
+
+            <div class="registration-actions">
+              <span class="registration-action-note">We’ll email your account activation link after approval.</span>
+              <button class="button button-dark" type="button" data-next-registration-step="2">Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="registration-panel" data-registration-panel="2" hidden>
+            <div class="registration-panel-heading">
+              <span class="registration-step-number">02</span>
+              <div><h2>Subdivision information</h2><p>Add up to 10 subdivisions. Location fields use the Philippine Standard Geographic Code.</p></div>
+            </div>
+            <div class="subdivision-list" id="subdivision-list"></div>
+            <div class="subdivision-add-row">
+              <button class="button button-outline" type="button" data-registration-action="add-subdivision"><span aria-hidden="true">＋</span> Add another subdivision</button>
+              <span id="subdivision-count" aria-live="polite">1 subdivision</span>
+            </div>
+
+            <section class="document-section" aria-labelledby="registration-documents-heading">
+              <div class="document-section-heading">
+                <div><h3 id="registration-documents-heading">Supporting documents</h3><p>Upload the documents that apply to your HOA. Other supporting documents may be included when available.</p></div>
+                <span>PDF, JPG, or PNG · Up to 5 MB each</span>
+              </div>
+              <label class="document-upload" for="dhsud-certificate">
+                <span class="document-icon" aria-hidden="true">DOC</span>
+                <span><strong>DHSUD Certificate of Registration / Incorporation <i data-required-document="dhsud">*</i></strong><small data-document-help="dhsud">Required for DHSUD-registered HOAs.</small><em data-file-name="dhsud-certificate">Choose a file</em></span>
+                <input id="dhsud-certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+              </label>
+              <label class="document-upload" for="latest-gis">
+                <span class="document-icon" aria-hidden="true">GIS</span>
+                <span><strong>Latest General Information Sheet (GIS) <i data-required-document="gis">*</i></strong><small data-document-help="gis">Required for DHSUD-registered HOAs.</small><em data-file-name="latest-gis">Choose a file</em></span>
+                <input id="latest-gis" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+              </label>
+              <label class="document-upload" for="board-resolution">
+                <span class="document-icon" aria-hidden="true">DOC</span>
+                <span><strong>Board Resolution or Authorization Letter <i data-required-document="resolution">*</i></strong><small data-document-help="resolution">Required for authorized representatives and other officers.</small><em data-file-name="board-resolution">Choose a file</em></span>
+                <input id="board-resolution" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+              </label>
+              <label class="document-upload" for="other-document">
+                <span class="document-icon" aria-hidden="true">DOC</span>
+                <span><strong>Other supporting document <small>(optional)</small></strong><small>Include one additional supporting file if available.</small><em data-file-name="other-document">Choose a file</em></span>
+                <input id="other-document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+              </label>
+              <div class="privacy-notice">
+                <span aria-hidden="true">⌑</span>
+                <p><strong>Your documents are private.</strong> They are stored outside the public website and are available only to authorized reviewers. They will not appear on your community listing.</p>
+              </div>
+            </section>
+
+            <div class="registration-actions">
+              <button class="button button-outline" type="button" data-previous-registration-step="1">← Back</button>
+              <button class="button button-dark" type="button" data-next-registration-step="3">Review details <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="registration-panel" data-registration-panel="3" hidden>
+            <div class="registration-panel-heading">
+              <span class="registration-step-number">03</span>
+              <div><h2>Review your registration</h2><p>Check your applicant, HOA, subdivision, and document details before submitting.</p></div>
+            </div>
+            <div class="registration-review" id="registration-review-summary"></div>
+            <div class="registration-confirmations">
+              <label><input type="checkbox" name="privacy_consent" value="true" required><span>I understand my supporting documents will be used to verify this registration and reviewed by authorized KomunidadKo staff.</span></label>
+              <label><input type="checkbox" name="accuracy_confirmation" value="true" required><span>I confirm that the information and documents in this application are accurate and that I am authorized to submit them.</span></label>
+            </div>
+            <div class="review-outcome"><strong>What happens next?</strong><p>Our team will review your application. If approved, we’ll email a secure link to your address so you can set your password and sign in.</p></div>
+            <div class="registration-actions">
+              <button class="button button-outline" type="button" data-previous-registration-step="2">← Back</button>
+              <button class="button button-dark" type="submit" id="registration-submit">Submit registration <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+        </form>
+        <section class="registration-card verification-box" id="registration-verification" hidden aria-labelledby="registration-verification-title">
+          <div class="verification-copy">
+            <strong id="registration-verification-title">Verify your email address</strong>
+            <p id="registration-verification-description">We sent a six-digit code to your email address.</p>
+            <p id="registration-verification-email" class="verification-status"></p>
+          </div>
+          <button class="button button-outline" id="registration-resend-code" type="button">Send a new code</button>
+          <form id="registration-verification-form" class="verification-code-fields">
+            <label class="registration-field" for="registration-verification-code">
+              <span>Six-digit code <i aria-hidden="true">*</i></span>
+              <input id="registration-verification-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </label>
+            <button class="button button-dark" type="submit">Verify email</button>
+          </form>
+          <button class="button button-outline" id="registration-edit-details" type="button">Back to edit registration</button>
+          <p id="registration-verification-message" class="verification-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="registration-card registration-success" id="registration-success" hidden aria-live="polite">
+          <span class="registration-success-icon" aria-hidden="true">✓</span>
+          <div class="eyebrow">Registration received</div>
+          <h2>Your community is in review.</h2>
+          <p id="registration-success-message">Your email is verified. After approval, we’ll email a secure account activation link.</p>
+          <div class="registration-reference"><small>REFERENCE NUMBER</small><strong id="registration-reference"></strong></div>
+          <div class="registration-success-actions">
+            <a class="button button-dark" href="#">Return to KomunidadKo <span aria-hidden="true">→</span></a>
+            <button class="button button-outline" id="registration-new-application" type="button">Submit another registration</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand brand-footer" href="#" aria-label="KomunidadKo home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M5 18.5 20 7l15 11.5v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-14Z" fill="currentColor" opacity=".14"/><path d="M5 18.5 20 7l15 11.5M10 17v15.5h20V17M16 32.5V22h8v10.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">komunidad<span>ko</span></span></a>
+      <p>Better connected communities<br>start right at home.</p>
+      <div class="footer-links"><a href="#communities">Communities</a><a href="#platform">The platform</a><a href="#for-hoas">For HOAs</a></div>
+      <span class="footer-mark" aria-hidden="true">✳</span>
+    </div>
+    <div class="footer-bottom"><span>© 2026 KomunidadKo · A community-first platform concept</span><span>Made for neighborhoods, with care <b>♥</b></span></div>
+  </footer>
+
+</body>
+</html>

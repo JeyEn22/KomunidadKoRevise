@@ -1,0 +1,239 @@
+<div data-module-view>
+  <section class="module-page module-page--financial-reports financial-reports-page" aria-labelledby="financial-reports-title">
+    <div class="module-page-heading financial-reports-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> INSIGHTS &amp; SYSTEM</p>
+        <h1 id="financial-reports-title">Financial Reports</h1>
+        <p>Generate and review financial reports from recorded transactions.</p>
+      </div>
+      <label class="financial-report-role">
+        <span>Preview as</span>
+        <select class="form-select form-select-sm" aria-label="Preview as" data-report-role>
+          <option value="Treasurer">Treasurer</option>
+          <option value="Auditor">Auditor</option>
+          <option value="Officer">Officer</option>
+          <option value="Resident">Resident</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="alert alert-warning financial-report-access" role="alert" data-report-access hidden>
+      You don't have access to financial reports.
+    </div>
+
+    <div data-report-content>
+      <nav class="financial-report-tabs" role="tablist" aria-label="Financial report types">
+        <button class="financial-report-tab active" type="button" role="tab" id="financial-tab-collections" aria-controls="financial-panel-collections" aria-selected="true" data-report-tab="collections">Collections and balances</button>
+        <button class="financial-report-tab" type="button" role="tab" id="financial-tab-expenses" aria-controls="financial-panel-expenses" aria-selected="false" tabindex="-1" data-report-tab="expenses">Expense report</button>
+        <button class="financial-report-tab" type="button" role="tab" id="financial-tab-comparison" aria-controls="financial-panel-comparison" aria-selected="false" tabindex="-1" data-report-tab="comparison">Collections vs expenses</button>
+        <button class="financial-report-tab" type="button" role="tab" id="financial-tab-facilities" aria-controls="financial-panel-facilities" aria-selected="false" tabindex="-1" data-report-tab="facilities">Facility charges</button>
+      </nav>
+
+      <section class="card financial-report-filter-card" aria-label="Report filters">
+        <form class="financial-report-filter-form" data-report-filter-form>
+          <label>
+            <span>Period</span>
+            <select class="form-select" data-report-period>
+              <option>November 2026</option>
+              <option>October 2026</option>
+              <option>September 2026</option>
+              <option>Q4 2026</option>
+              <option>Year 2026</option>
+            </select>
+          </label>
+          <label data-block-filter>
+            <span>Block</span>
+            <select class="form-select" data-report-block>
+              <option>All blocks</option>
+              <option>Blocks 01 to 04</option>
+              <option>Blocks 05 to 08</option>
+              <option>Blocks 09 to 12</option>
+            </select>
+          </label>
+          <label data-method-filter>
+            <span>Payment method</span>
+            <select class="form-select" data-report-method>
+              <option>All</option>
+              <option>Cash</option>
+              <option>Bank transfer</option>
+              <option>E-wallet</option>
+            </select>
+          </label>
+          <label data-category-filter hidden>
+            <span>Category</span>
+            <select class="form-select" data-report-category>
+              <option>All categories</option>
+              <option>Security</option>
+              <option>Maintenance</option>
+              <option>Utilities</option>
+              <option>Garbage</option>
+              <option>Admin</option>
+            </select>
+          </label>
+          <div class="financial-report-filter-actions">
+            <button class="btn btn-primary" type="submit" data-generate-report>
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Generate report
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-pdf>
+              <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>PDF
+            </button>
+            <button class="btn btn-outline-secondary" type="button" data-report-csv>
+              <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>CSV
+            </button>
+          </div>
+        </form>
+        <div class="financial-report-filter-foot">
+          <span>Generated from confirmed payments only. Pending verification entries are excluded.</span>
+          <span data-block-filter-note hidden>Block filter applies to Collections and balances.</span>
+          <span data-period-coverage hidden></span>
+          <span class="financial-report-run-status" data-report-run-status role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div class="alert alert-warning financial-report-pending-alert" data-pending-warning role="status" hidden></div>
+
+      <section class="financial-report-panel" id="financial-panel-collections" role="tabpanel" aria-labelledby="financial-tab-collections" data-report-panel="collections">
+        <div class="row g-3 module-summary-row financial-report-summary" data-collection-summary></div>
+        <div class="row g-3 financial-report-grid">
+          <div class="col-12 col-xl-7">
+            <section class="card financial-report-card h-100" aria-labelledby="collections-block-title">
+              <header class="financial-report-card-header">
+                <div>
+                  <h2 id="collections-block-title">Collections by block</h2>
+                  <p>Confirmed dues summarized by account block.</p>
+                </div>
+                <a href="#financial/payments">View in Payment Records <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="table-responsive">
+                <table class="table financial-report-table mb-0" data-report-export-table="collections">
+                  <thead><tr><th scope="col">Block</th><th scope="col" class="text-end">Accounts</th><th scope="col" class="text-end">Billed</th><th scope="col" class="text-end">Collected</th><th scope="col" class="text-end">Rate</th></tr></thead>
+                  <tbody data-collections-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-5">
+            <section class="card financial-report-card h-100" aria-labelledby="aging-title">
+              <header class="financial-report-card-header">
+                <div>
+                  <h2 id="aging-title">Outstanding balances by days past due</h2>
+                  <p>Balances and account counts from billing records.</p>
+                </div>
+                <a href="#financial/dues">View in Association Dues &amp; Billing <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="financial-aging-grid" data-aging-cards></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="financial-report-panel" id="financial-panel-expenses" role="tabpanel" aria-labelledby="financial-tab-expenses" data-report-panel="expenses" hidden>
+        <div class="row g-3 module-summary-row financial-report-summary" data-expense-summary></div>
+        <div class="row g-3 financial-report-grid">
+          <div class="col-12 col-xl-5">
+            <section class="card financial-report-card h-100" aria-labelledby="expense-categories-title">
+              <header class="financial-report-card-header">
+                <div>
+                  <h2 id="expense-categories-title">Expenses by category</h2>
+                  <p>Expense amounts from recorded financial summaries.</p>
+                </div>
+                <a href="#financial/expenses">View in Expenses &amp; Financial Summaries <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </header>
+              <div class="financial-report-bars" data-expense-bars></div>
+            </section>
+          </div>
+          <div class="col-12 col-xl-7">
+            <section class="card financial-report-card h-100" aria-labelledby="expense-list-title">
+              <header class="financial-report-card-header">
+                <div>
+                  <h2 id="expense-list-title">Expense list</h2>
+                  <p>Sample entries; voided and rejected expenses are excluded.</p>
+                </div>
+              </header>
+              <div class="table-responsive">
+                <table class="table financial-report-table mb-0" data-report-export-table="expenses">
+                  <thead><tr><th scope="col">Expense no.</th><th scope="col">Payee</th><th scope="col">Category</th><th scope="col" class="text-end">Amount</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+                  <tbody data-expense-rows></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="financial-report-panel" id="financial-panel-comparison" role="tabpanel" aria-labelledby="financial-tab-comparison" data-report-panel="comparison" hidden>
+        <div class="row g-3 module-summary-row financial-report-summary" data-comparison-summary></div>
+        <section class="card financial-report-card financial-comparison-card" aria-labelledby="monthly-comparison-title">
+          <header class="financial-report-card-header">
+            <div>
+              <h2 id="monthly-comparison-title">Collections vs expenses</h2>
+              <p>Recorded monthly totals for the latest six months.</p>
+            </div>
+            <div class="financial-report-legend" aria-label="Chart legend">
+              <span><i class="financial-legend-collected"></i>Collected</span>
+              <span><i class="financial-legend-expenses"></i>Expenses</span>
+            </div>
+          </header>
+          <div class="financial-report-chart" data-financial-chart role="img" aria-label="Bar chart comparing collections and expenses for six months"></div>
+          <div class="table-responsive">
+            <table class="table financial-report-table mb-0" data-report-export-table="comparison">
+              <thead><tr><th scope="col">Month</th><th scope="col" class="text-end">Collected</th><th scope="col" class="text-end">Expenses</th><th scope="col" class="text-end">Difference</th></tr></thead>
+              <tbody data-comparison-rows></tbody>
+            </table>
+          </div>
+          <p class="financial-report-note mb-0">Summary only. This is not a general ledger or tax report.</p>
+        </section>
+      </section>
+
+      <section class="financial-report-panel" id="financial-panel-facilities" role="tabpanel" aria-labelledby="financial-tab-facilities" data-report-panel="facilities" hidden>
+        <div class="row g-3 module-summary-row financial-report-summary" data-facility-summary></div>
+        <section class="card financial-report-card" aria-labelledby="facility-charges-title">
+          <header class="financial-report-card-header">
+            <div>
+              <h2 id="facility-charges-title">Facility charges</h2>
+              <p>Completed reservations and charge payment status.</p>
+            </div>
+            <a href="#reservations/records">View in Reservation Records <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </header>
+          <div class="table-responsive">
+            <table class="table financial-report-table mb-0" data-report-export-table="facilities">
+              <thead><tr><th scope="col">Facility</th><th scope="col" class="text-end">Completed reservations</th><th scope="col" class="text-end">Charges</th><th scope="col" class="text-end">Payment recorded</th><th scope="col" class="text-end">Payment not yet recorded</th></tr></thead>
+              <tbody data-facility-rows></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <footer class="card financial-report-footer" data-report-footer>
+        <div class="financial-report-footer-copy">
+          <p data-report-generated>Generated — · Period: November 2026 · Prepared by: Treasurer</p>
+          <p data-report-reviewed>Reviewed by: Pending</p>
+          <div class="financial-report-history" data-report-history hidden></div>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" type="button" data-mark-reviewed hidden>
+          <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Mark as reviewed
+        </button>
+      </footer>
+      <p class="financial-report-disclaimer">Reports are based only on recorded transactions. Pending verification, voided, and rejected entries are excluded. This preview does not provide a general ledger, tax reporting, payroll, or income projections.</p>
+    </div>
+  </section>
+
+  <div class="modal fade financial-report-review-modal" id="financial-report-review-modal" tabindex="-1" aria-labelledby="financial-report-review-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="financial-report-review-title">Mark report as reviewed?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2" data-review-confirm-copy>Confirm review of this financial report.</p>
+          <p class="small text-muted mb-0">The reviewed version will be retained. Regenerating this report creates a new version with its own audit history.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="button" data-confirm-review>Confirm review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<section class="dashboard-page" aria-labelledby="page-title">
+  <div data-resident-dashboard hidden>
+    <section class="card resident-dashboard-message">
+      <div class="card-body">
+        <span class="stat-icon stat-icon-blue"><i class="bi bi-house-heart" aria-hidden="true"></i></span>
+        <h1>Residents use the homeowner dashboard.</h1>
+        <p>Switch back to Community Admin preview to return to the management workspace.</p>
+        <a class="btn btn-primary" href="../public/account/">Open homeowner dashboard</a>
+      </div>
+    </section>
+  </div>
+
+  <div data-admin-dashboard>
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> WORKSPACE</p>
+        <h1 id="page-title" data-greeting>Good morning, Maria</h1>
+        <p class="page-subtitle">Here is what needs your attention today, <time datetime="2026-12-09">Dec 9, 2026</time>.</p>
+      </div>
+    </header>
+
+    <nav class="dashboard-quick-actions" aria-label="Quick actions">
+      <button class="btn btn-outline-secondary" type="button" data-open-announcement><i class="bi bi-plus-lg" aria-hidden="true"></i> New announcement</button>
+      <a class="btn btn-outline-secondary" href="#financial/payments"><i class="bi bi-plus-lg" aria-hidden="true"></i> Record payment</a>
+      <a class="btn btn-outline-secondary" href="#residents/homeowners"><i class="bi bi-plus-lg" aria-hidden="true"></i> Register resident</a>
+      <a class="btn btn-outline-secondary" href="#visitors"><i class="bi bi-plus-lg" aria-hidden="true"></i> Log visitor</a>
+    </nav>
+
+    <section class="card election-dashboard-card mb-3" data-election-card aria-labelledby="dashboard-election-title"></section>
+    <section class="row g-3 g-xl-4 dashboard-summary-grid" data-dashboard-summaries aria-label="Community summary"></section>
+
+    <div class="row g-3 g-xl-4 dashboard-insights">
+      <div class="col-12 col-xl-5" data-dashboard-widget="attention">
+        <section class="card h-100 dashboard-panel" aria-labelledby="attention-title">
+          <div class="card-header panel-header"><div><h2 id="attention-title">Needs attention</h2><p>Items waiting for follow-up</p></div></div>
+          <ul class="attention-list" data-attention-list></ul>
+        </section>
+      </div>
+      <div class="col-12 col-xl-7" data-dashboard-widget="collections">
+        <section class="card h-100 dashboard-panel" aria-labelledby="collections-chart-title">
+          <div class="card-header panel-header"><div><h2 id="collections-chart-title">Collections vs expenses</h2><p>Last three months</p></div><a class="btn btn-link btn-sm fw-semibold p-0" href="#reports/financial">View financial reports</a></div>
+          <div class="card-body">
+            <div class="chart-legend"><span><i class="legend-collected"></i>Collected</span><span><i class="legend-expenses"></i>Expenses</span></div>
+            <div class="collection-chart" data-collections-chart role="img" aria-label="Collected dues compared with expenses for September through November 2026"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="row g-3 g-xl-4 dashboard-small-cards">
+      <div class="col-12 col-xl-4" data-dashboard-widget="concerns">
+        <section class="card dashboard-panel h-100" aria-labelledby="small-concerns-title">
+          <div class="card-header panel-header"><div><h2 id="small-concerns-title">Open concerns</h2></div><a class="btn btn-link btn-sm fw-semibold p-0" href="#concerns/maintenance">View all</a></div>
+          <ul class="compact-record-list" data-concerns-list></ul>
+        </section>
+      </div>
+      <div class="col-12 col-xl-4" data-dashboard-widget="reservations">
+        <section class="card dashboard-panel h-100" aria-labelledby="small-reservations-title">
+          <div class="card-header panel-header"><div><h2 id="small-reservations-title">Upcoming reservations</h2></div><a class="btn btn-link btn-sm fw-semibold p-0" href="#reservations/records">View all</a></div>
+          <ul class="compact-record-list" data-reservations-list></ul>
+        </section>
+      </div>
+      <div class="col-12 col-xl-4" data-dashboard-widget="announcements">
+        <section class="card dashboard-panel h-100" aria-labelledby="small-announcements-title">
+          <div class="card-header panel-header"><div><h2 id="small-announcements-title">Latest announcements</h2></div><a class="btn btn-link btn-sm fw-semibold p-0" href="#announcements/notices">View all</a></div>
+          <ul class="compact-record-list" data-announcements-list></ul>
+        </section>
+      </div>
+    </div>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>All figures are fictional sample data for this frontend prototype.</p>
+  </div>
+</section>

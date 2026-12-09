@@ -1,0 +1,104 @@
+<div data-module-view>
+  <section class="module-page module-page--reservation-requests" aria-labelledby="reservation-requests-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY SERVICES</p>
+        <h1 id="reservation-requests-title">Reservation Requests</h1>
+        <p>Review, approve, or decline facility bookings.</p>
+      </div>
+      <div class="reservation-heading-actions">
+        <label class="reservation-preview-role">Preview as
+          <select class="form-select form-select-sm" data-preview-role aria-label="Preview as">
+            <option value="admin">Admin / designated personnel</option>
+            <option value="resident">Resident · AG-114</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="button" data-request-add><i class="bi bi-plus-lg me-2" aria-hidden="true"></i><span data-request-add-label>Log reservation</span></button>
+      </div>
+    </div>
+
+    <div class="reservation-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">Designated personnel review booking requests. Charges are documentation only; payments are recorded separately in <a href="#financial/payments">Payment Records</a>. Facility condition and supervision remain with authorized community personnel.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row reservation-summary-row" aria-label="Reservation request summary">
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100 reservation-summary-warning"><div class="card-body">
+        <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span><span class="module-summary-label">Pending review</span><strong data-request-summary="pending">6</strong><small>Requests awaiting a decision</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-teal"><i class="bi bi-calendar-check" aria-hidden="true"></i></span><span class="module-summary-label">Approved, upcoming</span><strong data-request-summary="approved">9</strong><small>Reservations with an upcoming slot</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-calendar-x" aria-hidden="true"></i></span><span class="module-summary-label">Declined this month</span><strong data-request-summary="declined">2</strong><small>Decision records retained</small>
+      </div></article></div>
+      <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body">
+        <span class="module-summary-icon tint-blue"><i class="bi bi-receipt" aria-hidden="true"></i></span><span class="module-summary-label">Charges recorded</span><strong>₱18,400</strong><small>Payment recorded separately</small>
+      </div></article></div>
+    </div>
+
+    <section class="card module-list-card reservation-list-card" aria-labelledby="reservation-list-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="reservation-list-title">Reservation requests</h2><p>Review, approve, or decline facility bookings.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-request-export><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+      </div>
+      <div class="module-toolbar reservation-toolbar">
+        <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search requests</span><input type="search" class="form-control" placeholder="Search request, resident, facility…" data-request-search></label>
+        <select class="form-select reservation-filter" aria-label="Filter by facility" data-request-facility><option value="All">All facilities</option><option>Clubhouse</option><option>Swimming pool</option><option>Basketball court</option><option>Function hall</option><option>Pavilion</option></select>
+        <select class="form-select reservation-filter" aria-label="Filter by status" data-request-status><option value="All">All statuses</option><option>Pending</option><option>Approved</option><option>Declined</option><option>Cancelled</option><option>Completed</option></select>
+        <label class="reservation-date-filter"><span class="visually-hidden">Filter by date</span><input type="date" class="form-control" aria-label="Filter by date" data-request-date></label>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-request-clear><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 reservation-table">
+          <thead><tr>
+            <th><button class="table-sort" type="button" data-request-sort="id">Request<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-request-sort="accountId">Requested by<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-request-sort="facility">Facility<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-request-sort="date">Date and time<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-request-sort="chargeAmount">Charge<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th><button class="table-sort" type="button" data-request-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-request-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer"><span data-request-count></span><nav aria-label="Reservation request pages"><ul class="pagination pagination-sm mb-0">
+        <li class="page-item"><button class="page-link" type="button" data-request-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-request-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-request-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+      </ul></nav></div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database. Facility condition and supervision remain with authorized community personnel.</p>
+
+    <aside class="offcanvas offcanvas-end reservation-detail-drawer" tabindex="-1" id="reservation-detail-drawer" aria-labelledby="reservation-detail-title">
+      <div class="offcanvas-header reservation-drawer-header"><div data-request-detail-heading></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close reservation details"></button></div>
+      <div class="offcanvas-body reservation-drawer-body" data-request-detail-body></div>
+    </aside>
+
+    <div class="modal fade reservation-modal" id="request-log-modal" tabindex="-1" aria-labelledby="request-log-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><form class="modal-content" id="request-log-form" novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="request-log-title">Log reservation</h2><p class="text-secondary small mb-0 mt-1">Encode a resident's facility booking request.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close reservation form"></button></div>
+        <div class="modal-body"><div class="row g-3">
+          <div class="col-md-6" data-log-resident-wrap><label class="form-label fw-semibold small" for="request-resident">Resident</label><select class="form-select" id="request-resident" name="resident" required><option value="">Choose resident</option><option value="AG-114">Sofia Cruz · AG-114</option><option value="AG-115">James Reyes · AG-115</option><option value="AG-117">Grace Lim · AG-117</option><option value="AG-118">Marco Tan · AG-118</option><option value="AG-119">Anna Dela Cruz · AG-119</option><option value="AG-120">Ana Villanueva · AG-120</option><option value="AG-121">Rico Tan · AG-121</option><option value="AG-110">Resident · AG-110</option></select><div class="invalid-feedback" data-log-error="resident"></div></div>
+          <div class="col-md-6"><label class="form-label fw-semibold small" for="request-facility">Facility</label><select class="form-select" id="request-facility" name="facility" required><option value="">Choose facility</option><option>Clubhouse</option><option>Swimming pool</option><option>Basketball court</option><option>Function hall</option><option value="Multi-purpose pavilion">Pavilion</option></select><div class="invalid-feedback" data-log-error="facility"></div></div>
+          <div class="col-md-4"><label class="form-label fw-semibold small" for="request-date">Date</label><input class="form-control" id="request-date" name="date" type="date" required><div class="invalid-feedback" data-log-error="date"></div></div>
+          <div class="col-md-4"><label class="form-label fw-semibold small" for="request-start">Start time</label><input class="form-control" id="request-start" name="startTime" type="time" required><div class="invalid-feedback" data-log-error="startTime"></div></div>
+          <div class="col-md-4"><label class="form-label fw-semibold small" for="request-end">End time</label><input class="form-control" id="request-end" name="endTime" type="time" required><div class="invalid-feedback" data-log-error="endTime"></div></div>
+          <div class="col-md-4"><label class="form-label fw-semibold small" for="request-guests">Number of guests</label><input class="form-control" id="request-guests" name="guests" type="number" min="1" required><div class="invalid-feedback" data-log-error="guests"></div></div>
+          <div class="col-md-8"><label class="form-label fw-semibold small" for="request-purpose">Purpose</label><input class="form-control" id="request-purpose" name="purpose" required><div class="invalid-feedback" data-log-error="purpose"></div></div>
+          <div class="col-12"><label class="form-label fw-semibold small" for="request-notes">Notes <span class="text-secondary fw-normal">(optional)</span></label><textarea class="form-control" id="request-notes" name="notes" rows="2"></textarea></div>
+          <div class="col-12"><div class="request-live-check" data-log-live-check aria-live="polite">Choose a facility and booking time to check availability.</div><div class="request-live-charge" data-log-live-charge>Total charge: —</div></div>
+          <input type="hidden" name="accountId" value="">
+        </div></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save request</button></div>
+      </form></div>
+    </div>
+
+    <div class="modal fade reservation-modal" id="request-decision-modal" tabindex="-1" aria-labelledby="request-decision-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="request-decision-form" novalidate>
+        <div class="modal-header"><div><h2 class="modal-title fs-5" id="request-decision-title">Confirm decision</h2><p class="small text-secondary mb-0 mt-1" data-decision-description></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close decision"></button></div>
+        <div class="modal-body"><p class="request-decision-conflict" data-decision-conflict hidden></p><label class="form-label fw-semibold small" for="request-decision-reason" data-decision-reason-label>Reason <span class="text-secondary fw-normal">(required)</span></label><textarea class="form-control" id="request-decision-reason" name="reason" rows="3"></textarea><div class="invalid-feedback" data-decision-error></div><input type="hidden" name="requestId"><input type="hidden" name="action"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button><button type="submit" class="btn btn-primary" data-decision-submit>Confirm</button></div>
+      </form></div>
+    </div>
+  </section>
+</div>

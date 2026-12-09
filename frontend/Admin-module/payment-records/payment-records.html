@@ -1,0 +1,173 @@
+<div data-module-view>
+  <section class="module-page module-page--payment-records" aria-labelledby="payment-records-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> FINANCE &amp; COLLECTIONS</p>
+        <h1 id="payment-records-title">Payment Records</h1>
+        <p>Review recorded payments, confirmations, and acknowledgments.</p>
+      </div>
+      <button class="btn btn-primary" type="button" data-open-payment-form>
+        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Record payment
+      </button>
+    </div>
+
+    <div class="row g-3 module-summary-row payment-summary-row" aria-label="Payment summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Received this month</span><strong>₱842,600</strong><small>Recorded across all methods</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Confirmed payments</span><strong>341</strong><small>Reviewed and applied to invoices</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 payment-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Pending verification</span><strong>12</strong><small>Awaiting Treasurer confirmation</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100">
+          <div class="card-body">
+            <span class="module-summary-icon tint-red"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i></span>
+            <span class="module-summary-label">Voided entries</span><strong>4</strong><small>Retained with audit reasons</small>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="card module-list-card payment-records-card" aria-labelledby="payment-records-list-title">
+      <div class="card-header module-list-header">
+        <div>
+          <h2 id="payment-records-list-title">Payment records</h2>
+          <p>Payments are recorded by authorized personnel. Voided entries need a reason; records are never deleted.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-payment-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar payment-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search resident, acknowledgment, or reference</span>
+          <input type="search" class="form-control" placeholder="Search resident, acknowledgment, reference…" data-payment-search>
+        </label>
+        <select class="form-select module-status-filter" aria-label="Filter by payment status" data-payment-status>
+          <option>All</option>
+          <option>Confirmed</option>
+          <option>Pending verification</option>
+          <option>Voided</option>
+        </select>
+        <select class="form-select payment-method-filter" aria-label="Filter by payment method" data-payment-method>
+          <option>All</option>
+          <option>Cash</option>
+          <option>Bank transfer</option>
+          <option>E-wallet</option>
+        </select>
+        <select class="form-select payment-period-filter" aria-label="Filter by payment period" data-payment-period>
+          <option value="All periods">All periods</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-payment-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 payment-table">
+          <thead>
+            <tr>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="payer">Payer<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="acknowledgmentNo">Acknowledgment no.<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="invoiceNo">Invoice<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="amount">Amount<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="method">Method<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="dateReceived">Date received<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="recordedBy">Recorded by<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col"><button class="table-sort" type="button" data-payment-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody data-payment-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-payment-result-count></span>
+        <nav aria-label="Payment record pages">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item"><button class="page-link" type="button" data-payment-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+            <li class="page-item disabled"><span class="page-link" data-payment-page>1 / 2</span></li>
+            <li class="page-item"><button class="page-link" type="button" data-payment-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database. Residents can only view their own payment records.</p>
+
+    <aside class="offcanvas offcanvas-end payment-detail-drawer" tabindex="-1" id="payment-detail-drawer" aria-labelledby="payment-detail-title">
+      <div class="offcanvas-header payment-drawer-header">
+        <div class="payment-drawer-identity" data-payment-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close payment details"></button>
+      </div>
+      <div class="offcanvas-body payment-drawer-body" data-payment-detail-body></div>
+    </aside>
+
+    <div class="modal fade payment-records-modal" id="record-payment-modal" tabindex="-1" aria-labelledby="record-payment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="record-payment-form">
+          <div class="modal-header">
+            <div><h2 class="modal-title fs-5" id="record-payment-title">Record payment</h2><p class="text-secondary small mb-0 mt-1">Record an offline payment received by authorized HOA personnel.</p></div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-account">Account or payer</label><select class="form-select" id="records-payment-account" name="accountCode" required data-payment-account><option value="">Choose account</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-invoice">Invoice</label><select class="form-select" id="records-payment-invoice" name="invoiceNo" required data-payment-invoice><option value="">Choose invoice</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-payer-name">Payer name</label><input class="form-control" id="records-payment-payer-name" name="payer" maxlength="120" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-amount">Amount</label><input class="form-control" id="records-payment-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-method">Method</label><select class="form-select" id="records-payment-method" name="method" required><option>Cash</option><option>Bank transfer</option><option>E-wallet</option></select></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-reference">Reference number</label><input class="form-control" id="records-payment-reference" name="reference" maxlength="80" required></div>
+              <div class="col-12 col-md-6"><label class="form-label fw-semibold small" for="records-payment-date-received">Date received</label><input class="form-control" id="records-payment-date-received" name="dateReceived" type="date" required></div>
+              <div class="col-12 col-md-6 payment-confirm-immediately" data-confirm-immediately-wrap hidden>
+                <span class="form-label fw-semibold small d-block">Cash handling</span>
+                <div class="form-check"><input class="form-check-input" id="records-confirm-immediately" name="confirmImmediately" type="checkbox"><label class="form-check-label small" for="records-confirm-immediately">Confirm immediately (cash received by Treasurer)</label></div>
+              </div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="records-payment-notes">Notes</label><textarea class="form-control" id="records-payment-notes" name="notes" rows="2" maxlength="300" placeholder="Optional supporting reference or explanation"></textarea></div>
+              <div class="col-12"><label class="form-label fw-semibold small" for="records-payment-attachment">Supporting attachment (optional)</label><input class="form-control" id="records-payment-attachment" name="attachment" type="file" accept="image/*,.pdf"></div>
+            </div>
+            <p class="payment-form-note mt-3 mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>No payment is processed online. New entries remain pending verification unless the Treasurer confirms cash received immediately.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save payment record</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade payment-records-modal" id="void-payment-modal" tabindex="-1" aria-labelledby="void-payment-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="void-payment-form">
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="void-payment-title">Void payment entry</h2><p class="text-secondary small mb-0 mt-1" data-void-payment-label></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="small text-secondary">This record will remain in the payment history. If confirmed, the applied invoice amount will be reversed.</p>
+            <label class="form-label fw-semibold small" for="void-payment-reason">Reason (required)</label>
+            <textarea class="form-control" id="records-void-payment-reason" name="reason" rows="3" maxlength="300" required></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Void entry</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade payment-records-modal" id="payment-ack-modal" tabindex="-1" aria-labelledby="payment-ack-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5" id="payment-ack-title">Payment acknowledgment preview</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <article class="payment-acknowledgment" data-payment-acknowledgment></article>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-primary" data-print-acknowledgment><i class="bi bi-printer me-1" aria-hidden="true"></i>Print acknowledgment</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

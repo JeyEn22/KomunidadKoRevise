@@ -1,0 +1,104 @@
+<div data-module-view>
+  <section class="module-page homeowners-page" aria-labelledby="homeowners-title">
+    <header class="module-page-heading homeowners-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> PEOPLE &amp; HOUSEHOLDS</p>
+        <h1 id="homeowners-title">Homeowners &amp; Residents</h1>
+        <p>Manage homeowner profiles and the residents in their households.</p>
+      </div>
+      <div class="homeowners-heading-actions">
+        <label for="homeowners-preview-role">Preview as</label>
+        <select class="form-select form-select-sm" id="homeowners-preview-role" data-homeowners-role>
+          <option value="Community Admin">Community Admin</option>
+          <option value="Secretary">Secretary / Officer</option>
+          <option value="Treasurer">Treasurer</option>
+          <option value="Security">Security</option>
+          <option value="Maintenance">Maintenance staff</option>
+          <option value="Resident">Resident</option>
+        </select>
+        <button class="btn btn-primary" type="button" data-register-homeowner><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Register homeowner</button>
+      </div>
+    </header>
+
+    <div class="alert alert-warning homeowners-access-message" role="status" data-homeowners-access hidden></div>
+    <div data-homeowners-workspace>
+      <div class="row g-3 homeowners-summary" aria-label="Homeowner and resident summary">
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body"><span class="module-summary-icon tint-teal"><i class="bi bi-house-check" aria-hidden="true"></i></span><span class="module-summary-label">Property owners</span><strong>702</strong><small>Includes non-resident owners</small></div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body"><span class="module-summary-icon tint-blue"><i class="bi bi-people" aria-hidden="true"></i></span><span class="module-summary-label">Active residents</span><strong>1,284</strong><small>642 households</small></div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card h-100"><div class="card-body"><span class="module-summary-icon tint-violet"><i class="bi bi-person-dash" aria-hidden="true"></i></span><span class="module-summary-label">Non-resident owners</span><strong>74</strong><small>Do not reside on-site</small></div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card module-summary-card homeowners-warning-card h-100"><div class="card-body"><span class="module-summary-icon tint-amber"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></span><span class="module-summary-label">Pending verification</span><strong>5</strong><small>Owner records</small></div></article></div>
+      </div>
+
+      <section class="card module-list-card homeowners-directory" aria-labelledby="homeowners-directory-title">
+        <div class="card-header module-list-header">
+          <div><h2 id="homeowners-directory-title">Homeowner directory</h2><p>Owner and occupant roles are recorded independently.</p></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-export-homeowners><i class="bi bi-download me-2" aria-hidden="true"></i>Export</button>
+        </div>
+        <div class="module-toolbar homeowners-toolbar">
+          <label class="module-search"><i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search homeowners</span><input type="search" class="form-control" id="homeowners-search" name="homeownersSearch" placeholder="Search name, property, contact" data-homeowners-search></label>
+          <label class="visually-hidden" for="homeowners-status-filter" data-treasurer-hide>Filter by status</label>
+          <select class="form-select" id="homeowners-status-filter" data-homeowners-status data-treasurer-hide><option>All</option><option>Active</option><option>Pending verification</option><option>Inactive</option></select>
+          <label class="visually-hidden" for="homeowners-residence-filter" data-treasurer-hide>Filter by residence type</label>
+          <select class="form-select" id="homeowners-residence-filter" data-homeowners-residence data-treasurer-hide><option>All</option><option>Owner-resident</option><option>Non-resident owner</option></select>
+          <button class="btn btn-outline-secondary btn-sm" type="button" data-clear-homeowners><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table module-table align-middle mb-0 homeowners-table">
+            <thead><tr>
+              <th><button class="table-sort" type="button" data-sort-homeowners="name">Homeowner <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></button></th>
+              <th data-treasurer-hide><button class="table-sort" type="button" data-sort-homeowners="residenceType">Residence <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></button></th>
+              <th data-treasurer-hide>Properties</th><th data-treasurer-hide>Household</th>
+              <th data-treasurer-hide><button class="table-sort" type="button" data-sort-homeowners="status">Status <i class="bi bi-arrow-down-up ms-1" aria-hidden="true"></i></button></th>
+              <th data-treasurer-only hidden>Dues balance</th>
+              <th class="text-end">Action</th>
+            </tr></thead>
+            <tbody data-homeowners-rows></tbody>
+          </table>
+        </div>
+        <div class="module-table-footer"><span data-homeowners-count></span><nav aria-label="Homeowner directory pages"><ul class="pagination pagination-sm mb-0"><li class="page-item"><button class="page-link" type="button" data-homeowners-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li><li class="page-item disabled"><span class="page-link" data-homeowners-page>1 / 1</span></li><li class="page-item"><button class="page-link" type="button" data-homeowners-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li></ul></nav></div>
+      </section>
+      <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+      <p class="homeowners-privacy-note">Administrative reference only; these records do not establish legal ownership or land title. Collect only what is needed for HOA administration. This prototype is not connected to government registries, Pag-IBIG, or developer databases.</p>
+    </div>
+    <section class="card homeowners-role-message" data-homeowners-role-message hidden></section>
+  </section>
+
+  <div class="offcanvas offcanvas-end homeowners-drawer" tabindex="-1" id="homeowner-detail-drawer" aria-labelledby="homeowner-detail-title">
+    <div class="offcanvas-header">
+      <div><p class="eyebrow mb-1">HOMEOWNER PROFILE</p><h2 class="offcanvas-title" id="homeowner-detail-title" data-homeowner-detail-title></h2><p class="small text-secondary mb-0" data-homeowner-detail-subtitle></p></div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" data-homeowner-detail-body></div>
+  </div>
+
+  <div class="modal fade" id="homeowner-register-modal" tabindex="-1" aria-labelledby="homeowner-register-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" data-register-form novalidate>
+      <div class="modal-header"><div><h2 class="modal-title fs-5" id="homeowner-register-title">Register homeowner</h2><p class="small text-secondary mb-0 mt-1">New records are pending verification until reviewed by authorized personnel.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-name">Full name</label><input class="form-control" id="register-homeowner-name" name="name" maxlength="120" required></div>
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-mobile">Mobile number</label><input class="form-control" id="register-homeowner-mobile" name="mobile" type="tel" placeholder="+63 917 555 0142" required></div>
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-email">Email (optional)</label><input class="form-control" id="register-homeowner-email" name="email" type="email" maxlength="190"></div>
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-residence">Residence type</label><select class="form-select" id="register-homeowner-residence" name="residenceType" data-register-residence required><option value="">Select residence type</option><option>Owner-resident</option><option>Non-resident owner</option></select></div>
+        </div>
+        <fieldset class="homeowners-property-fieldset mt-3"><legend>Property <span class="text-danger">*</span></legend><div data-register-properties></div><button class="btn btn-outline-secondary btn-sm mt-2" type="button" data-add-property><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add another property</button><div class="invalid-feedback d-block" data-register-property-error hidden></div></fieldset>
+        <div class="row g-3 mt-1">
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-emergency">Emergency contact (optional)</label><input class="form-control" id="register-homeowner-emergency" name="emergencyContact" maxlength="120"></div>
+          <div class="col-md-6"><label class="form-label" for="register-homeowner-document">Supporting document (optional)</label><input class="form-control" id="register-homeowner-document" name="document" type="file" accept="image/*,.pdf"></div>
+        </div>
+        <section class="homeowners-register-members mt-3" data-register-members-section hidden><h3>Household members <span class="text-secondary small">(optional)</span></h3><div data-register-members></div><button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-add-register-member><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Add household member</button></section>
+        <div class="alert alert-danger mt-3 mb-0" data-register-error hidden></div>
+        <p class="small text-secondary mt-3 mb-0">Collect only what is needed for HOA administration.</p>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Register homeowner</button></div>
+    </form></div>
+  </div>
+
+  <div class="modal fade" id="homeowner-action-modal" tabindex="-1" aria-labelledby="homeowner-action-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><form class="modal-content" data-homeowner-action-form novalidate>
+      <div class="modal-header"><h2 class="modal-title fs-5" id="homeowner-action-title" data-action-title></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" data-action-body></div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-action-submit>Save</button></div>
+    </form></div>
+  </div>
+</div>

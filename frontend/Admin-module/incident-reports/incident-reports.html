@@ -1,0 +1,247 @@
+<div data-module-view>
+  <section class="module-page module-page--incidents" aria-labelledby="incident-page-title">
+    <div class="module-page-heading">
+      <div>
+        <p class="eyebrow mb-2"><span class="eyebrow-dot"></span> COMMUNITY COMMUNICATION</p>
+        <h1 id="incident-page-title">Community Incident Reports</h1>
+        <p>Review and document security-related reports and actions taken.</p>
+      </div>
+      <div class="incident-header-actions">
+        <label class="incident-role-control" for="incident-preview-role">
+          <span>Preview as</span>
+          <select class="form-select form-select-sm" id="incident-preview-role" data-incident-role>
+            <option value="admin">Admin or officer</option>
+            <option value="security">Security personnel · Carlos Mendoza</option>
+            <option value="resident">Resident · Sofia Cruz</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="button" data-incident-primary>
+          <i class="bi bi-plus-lg me-2" aria-hidden="true"></i><span data-incident-primary-label>Log incident</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="incident-info-banner" role="note">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <p class="mb-0">This page documents reports and actions taken. It isn't an emergency channel. For emergencies, contact security or local authorities directly.</p>
+    </div>
+
+    <div class="row g-3 module-summary-row incident-summary-row" aria-label="Incident report summary">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Reported this month</span><strong data-incident-summary="reported">14</strong><small>Reports logged this month</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100 incident-summary-card--warning"><div class="card-body">
+          <span class="module-summary-icon tint-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Under review</span><strong data-incident-summary="review">4</strong><small>Awaiting documented follow-up</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-blue"><i class="bi bi-journal-check" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Action recorded</span><strong data-incident-summary="action">6</strong><small>Actions documented</small>
+        </div></article>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <article class="card module-summary-card h-100"><div class="card-body">
+          <span class="module-summary-icon tint-teal"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+          <span class="module-summary-label">Closed</span><strong data-incident-summary="closed">4</strong><small>Closure reason recorded</small>
+        </div></article>
+      </div>
+    </div>
+
+    <section class="card module-list-card incident-list-card" aria-labelledby="incident-list-title">
+      <div class="card-header module-list-header">
+        <div><h2 id="incident-list-title" data-incident-list-title>Incident reports</h2><p data-incident-list-description>Review and document security-related reports.</p></div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-incident-export>
+          <i class="bi bi-download me-2" aria-hidden="true"></i>Export
+        </button>
+      </div>
+      <div class="module-toolbar incident-toolbar">
+        <label class="module-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search incident, location, or reporter</span>
+          <input type="search" class="form-control" placeholder="Search incident, location, reporter…" data-incident-search>
+        </label>
+        <select class="form-select incident-filter" aria-label="Filter by incident type" data-incident-type>
+          <option value="All">All types</option><option>Suspicious activity</option><option>Theft</option><option>Vandalism</option><option>Trespassing</option><option>Noise</option><option>Parking violation</option><option>Fire or hazard</option><option>Other</option>
+        </select>
+        <select class="form-select incident-filter" aria-label="Filter by severity" data-incident-severity>
+          <option value="All">All severities</option><option>High</option><option>Medium</option><option>Low</option>
+        </select>
+        <select class="form-select incident-filter" aria-label="Filter by status" data-incident-status>
+          <option value="All">All statuses</option><option>Reported</option><option>Under review</option><option>Action recorded</option><option>Closed</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" type="button" data-incident-clear>
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Clear filters
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table module-table align-middle mb-0 incident-table">
+          <thead><tr>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="incidentNo">Report<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="title">Incident<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="location">Location<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="occurredAt">Date and time<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="severity">Severity<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col"><button class="table-sort" type="button" data-incident-sort="status">Status<i class="bi bi-arrow-down-up ms-2" aria-hidden="true"></i></button></th>
+            <th scope="col" class="text-end">Action</th>
+          </tr></thead>
+          <tbody data-incident-rows></tbody>
+        </table>
+      </div>
+      <div class="module-table-footer">
+        <span data-incident-result-count></span>
+        <nav aria-label="Incident report pages"><ul class="pagination pagination-sm mb-0">
+          <li class="page-item"><button class="page-link" type="button" data-incident-prev aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></button></li>
+          <li class="page-item disabled"><span class="page-link" data-incident-page>1 / 2</span></li>
+          <li class="page-item"><button class="page-link" type="button" data-incident-next aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></li>
+        </ul></nav>
+      </div>
+    </section>
+    <p class="prototype-note mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Sample records only. Actions in this frontend preview are not saved to a database.</p>
+
+    <aside class="offcanvas offcanvas-end incident-detail-drawer" tabindex="-1" id="incident-detail-drawer" aria-labelledby="incident-detail-title">
+      <div class="offcanvas-header incident-drawer-header">
+        <div class="incident-detail-identity" data-incident-detail-heading></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close incident details"></button>
+      </div>
+      <div class="offcanvas-body incident-drawer-body" data-incident-detail-body></div>
+    </aside>
+
+    <div class="modal fade incident-modal" id="incident-log-modal" tabindex="-1" aria-labelledby="incident-log-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="incident-log-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="incident-log-title">Log incident</h2><p class="text-secondary small mb-0 mt-1" data-incident-form-intro>Record a security-related report and documented details.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close incident form"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="incident-form-title">Title</label>
+                <input class="form-control" id="incident-form-title" name="title" maxlength="120" required aria-describedby="incident-title-error">
+                <div class="invalid-feedback" id="incident-title-error" data-incident-error="title"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="incident-form-type">Type</label>
+                <select class="form-select" id="incident-form-type" name="type" required aria-describedby="incident-type-error">
+                  <option value="">Choose type</option><option>Suspicious activity</option><option>Theft</option><option>Vandalism</option><option>Trespassing</option><option>Noise</option><option>Parking violation</option><option>Fire or hazard</option><option>Other</option>
+                </select>
+                <div class="invalid-feedback" id="incident-type-error" data-incident-error="type"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="incident-form-severity">Severity</label>
+                <select class="form-select" id="incident-form-severity" name="severity" required aria-describedby="incident-severity-error">
+                  <option value="">Choose severity</option><option>High</option><option>Medium</option><option>Low</option>
+                </select>
+                <div class="invalid-feedback" id="incident-severity-error" data-incident-error="severity"></div>
+              </div>
+              <div class="col-12 col-md-6" data-reporter-field>
+                <label class="form-label fw-semibold small" for="incident-form-reporter">Reported by</label>
+                <select class="form-select" id="incident-form-reporter" name="reporterId" required aria-describedby="incident-reporter-error">
+                  <option value="">Choose resident or security personnel</option><option value="security-carlos">Security personnel · Carlos Mendoza</option><option value="resident-sofia">Sofia Cruz · AG-114</option><option value="resident-james">James Reyes · AG-115</option><option value="resident-marco">Marco Tan · AG-118</option><option value="resident-grace">Grace Lim · AG-117</option><option value="resident-anna">Anna Dela Cruz · AG-119</option>
+                </select>
+                <div class="invalid-feedback" id="incident-reporter-error" data-incident-error="reporterId"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="incident-form-location">Location</label>
+                <input class="form-control" id="incident-form-location" name="location" maxlength="120" required aria-describedby="incident-location-error">
+                <div class="invalid-feedback" id="incident-location-error" data-incident-error="location"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small" for="incident-form-date">Date and time</label>
+                <input class="form-control" id="incident-form-date" name="occurredAt" type="datetime-local" required aria-describedby="incident-date-error">
+                <div class="invalid-feedback" id="incident-date-error" data-incident-error="occurredAt"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="incident-form-description">Description</label>
+                <textarea class="form-control" id="incident-form-description" name="description" rows="3" maxlength="1200" required aria-describedby="incident-description-error"></textarea>
+                <div class="invalid-feedback" id="incident-description-error" data-incident-error="description"></div>
+              </div>
+              <div class="col-12 col-md-6" data-person-field>
+                <label class="form-label fw-semibold small" for="incident-form-person">Person involved (optional)</label>
+                <input class="form-control" id="incident-form-person" name="personInvolved" maxlength="120">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small" for="incident-form-attachments">Attachments (optional)</label>
+                <input class="form-control" id="incident-form-attachments" name="attachments" type="file" accept="image/*" multiple>
+                <div class="form-text">Images only. This preview stores filenames, not files or video footage.</div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" data-incident-save>Save report</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade incident-modal" id="incident-action-modal" tabindex="-1" aria-labelledby="incident-action-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="incident-action-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="incident-action-title">Add action</h2><p class="text-secondary small mb-0 mt-1">Record an action taken; this does not dispatch a response.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close action form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="incidentId">
+            <label class="form-label fw-semibold small" for="incident-action-summary">Action taken</label>
+            <input class="form-control mb-3" id="incident-action-summary" name="action" maxlength="160" required>
+            <label class="form-label fw-semibold small" for="incident-action-person">Responded by</label>
+            <select class="form-select mb-3" id="incident-action-person" name="respondedBy" required><option value="">Choose responder</option><option>Carlos Mendoza</option><option>Rogelio Cruz</option><option>Edgar Santos</option><option>Maria Lopez</option><option>Security team</option></select>
+            <label class="form-label fw-semibold small" for="incident-action-date">Date and time</label>
+            <input class="form-control mb-3" id="incident-action-date" name="at" type="datetime-local" required>
+            <label class="form-label fw-semibold small" for="incident-action-note">Officer note (required)</label>
+            <textarea class="form-control" id="incident-action-note" name="note" rows="3" maxlength="800" required></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save action</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade incident-modal" id="incident-status-modal" tabindex="-1" aria-labelledby="incident-status-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="incident-status-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="incident-status-title">Update status</h2><p class="text-secondary small mb-0 mt-1">Status changes and reasons appear in the report history.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close status form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="incidentId">
+            <label class="form-label fw-semibold small" for="incident-next-status">New status</label>
+            <select class="form-select mb-3" id="incident-next-status" name="status"><option>Reported</option><option>Under review</option><option>Action recorded</option><option>Closed</option></select>
+            <label class="form-label fw-semibold small" for="incident-status-reason">Reason or resolution summary <span data-status-reason-optional>(optional unless closing)</span></label>
+            <textarea class="form-control" id="incident-status-reason" name="reason" rows="3" maxlength="800" aria-describedby="incident-status-error"></textarea>
+            <div class="invalid-feedback" id="incident-status-error" data-status-error></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save status</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade incident-modal" id="incident-assign-modal" tabindex="-1" aria-labelledby="incident-assign-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="incident-assign-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="incident-assign-title">Assign incident</h2><p class="text-secondary small mb-0 mt-1">Record who is responsible for documenting follow-up.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close assignment form"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="incidentId">
+            <label class="form-label fw-semibold small" for="incident-assigned-to">Assigned to</label>
+            <select class="form-select mb-3" id="incident-assigned-to" name="assignedTo" required><option value="">Choose security personnel or officer</option><option>Carlos Mendoza</option><option>Rogelio Cruz</option><option>Edgar Santos</option><option>Maria Lopez</option><option>Security team</option></select>
+            <label class="form-label fw-semibold small" for="incident-assignment-note">Assignment note (optional)</label>
+            <textarea class="form-control" id="incident-assignment-note" name="note" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save assignment</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade incident-modal" id="incident-maintenance-modal" tabindex="-1" aria-labelledby="incident-maintenance-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="incident-maintenance-form" novalidate>
+          <div class="modal-header"><div><h2 class="modal-title fs-5" id="incident-maintenance-title">Move to Maintenance Requests?</h2><p class="text-secondary small mb-0 mt-1">Use this only when the report concerns a repair instead.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close referral confirmation"></button></div>
+          <div class="modal-body">
+            <input type="hidden" name="incidentId">
+            <p class="small text-secondary" data-maintenance-summary-text></p>
+            <label class="form-label fw-semibold small" for="incident-maintenance-reason">Reason for referral</label>
+            <textarea class="form-control" id="incident-maintenance-reason" name="reason" rows="3" maxlength="800" required aria-describedby="incident-maintenance-error"></textarea>
+            <div class="invalid-feedback" id="incident-maintenance-error" data-maintenance-error></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Confirm referral</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
