@@ -23,7 +23,6 @@ if ($ledgerExists === false || $ledgerExists === null) {
 }
 
 $requiredTables = [
-    'account_registration_requests',
     'audit_logs',
     'owner_registration_batches',
     'subdivision_application_details',
